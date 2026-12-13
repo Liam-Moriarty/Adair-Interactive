@@ -1,0 +1,10 @@
+
+
+# Check if package-lock.json changed
+CHANGED=$(git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD)
+
+if echo "$CHANGED" | grep -q "package-lock.json"; then
+  echo "📦 package-lock.json changed. Reinstalling dependencies..."
+  npm install
+  echo "✅ Dependencies updated!"
+fi
