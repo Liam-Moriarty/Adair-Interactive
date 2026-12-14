@@ -7,6 +7,7 @@ import { loadSiteDetail } from '@/features/site/load';
 import { formatDate, todayIso } from '@/features/site/format';
 import { fullAddress } from '@/features/sites/address';
 import { PrintButton } from '@/features/site/components/print-button';
+import { reportItems } from '@/features/site/report';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -29,32 +30,7 @@ export default async function AnnualReportPage({ params }: Props) {
   if (!detail) notFound();
   const today = todayIso();
   const { site, compliance } = detail;
-  const doc = (k: 'diagram' | 'manual') =>
-    compliance.documents.find((d) => d.kind === k);
-  const row = (k: 'training' | 'exercise') =>
-    compliance.trainings.find((t) => t.kind === k);
-  const items: Array<[string, boolean, string]> = [
-    [
-      'Diagrams are valid within a 5 year period',
-      Boolean(doc('diagram') && doc('diagram')!.validUntil >= today),
-      doc('diagram')?.validUntil ?? '',
-    ],
-    [
-      'Emergency manual is valid within a 5 year period',
-      Boolean(doc('manual') && doc('manual')!.validUntil >= today),
-      doc('manual')?.validUntil ?? '',
-    ],
-    [
-      'Training has been conducted on site',
-      Boolean(row('training')?.nextDue && row('training')!.nextDue! >= today),
-      row('training')?.lastDone ?? '',
-    ],
-    [
-      'Evacuation exercise has been conducted on site',
-      Boolean(row('exercise')?.nextDue && row('exercise')!.nextDue! >= today),
-      row('exercise')?.lastDone ?? '',
-    ],
-  ];
+  const items = reportItems(compliance, today);
 
   return (
     <main className="mx-auto max-w-3xl bg-surface px-6 py-8 print:max-w-none print:px-0 print:py-0">
@@ -121,21 +97,21 @@ export default async function AnnualReportPage({ params }: Props) {
               scope="col"
               className="border-b border-border py-2 text-left font-display text-key text-muted-foreground uppercase"
             >
-              Date
+              Valid until
             </th>
           </tr>
         </thead>
         <tbody>
-          {items.map(([label, ok, date], i) => (
+          {items.map(({ label, met, validUntil }, i) => (
             <tr key={label} className="border-b border-border">
               <td className="py-2.5 pr-4">
                 {i + 1}. {label}
               </td>
               <td className="py-2.5 pr-4">
-                <Tick ok={ok} />
+                <Tick ok={met} />
               </td>
               <td className="py-2.5 tabular-nums">
-                {date ? formatDate(date) : 'None on record'}
+                {validUntil ? formatDate(validUntil) : 'None on record'}
               </td>
             </tr>
           ))}
