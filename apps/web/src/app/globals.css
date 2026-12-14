@@ -106,6 +106,16 @@
   box-shadow: inset 2px 0 0 var(--color-primary);
 }
 
+/* Label and value pairs, labels as wide as the longest. */
+@utility grid-label-value {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+/* A visit row: date column, details, stage. */
+@utility grid-visit {
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;

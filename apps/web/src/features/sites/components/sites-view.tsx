@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CheckKey, Site } from '@/lib/data/types';
+import { SITES_ADDRESS_KEY } from '@/features/site/components/back-to-sites';
 import { csvFileName, sitesToCsv } from '../csv';
 import {
   filterSites,
@@ -82,6 +83,12 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         '',
         `${window.location.pathname}${search}`
       );
+    }
+    // Remembered so a site page's "Back to Sites" returns to this view.
+    try {
+      window.sessionStorage.setItem(SITES_ADDRESS_KEY, search);
+    } catch {
+      // Storage can be unavailable (private mode); the link then goes to /sites.
     }
   }, [state]);
 
