@@ -12,15 +12,6 @@ const sites = [...mockSites];
 afterEach(() => window.history.replaceState(null, '', '/'));
 
 describe('SitesView, after review', () => {
-  it('drops the index column when the index is not shown', () => {
-    const { container } = render(
-      <SitesView sites={sites.slice(0, 5)} initial={ALL} />
-    );
-    expect(container.querySelector('.sites-layout')?.classList).toContain(
-      'no-index'
-    );
-  });
-
   it('lists a small portfolio in name order', () => {
     const few = sites.slice(0, 5);
     render(<SitesView sites={few} initial={ALL} />);

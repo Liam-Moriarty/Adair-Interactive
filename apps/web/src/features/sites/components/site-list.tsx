@@ -129,9 +129,7 @@ export function SiteList({
             >
               <h2
                 id={suburbAnchor(group.suburb)}
-                tabIndex={-1}
-                data-suburb={group.suburb}
-                className="flex scroll-mt-24 items-baseline gap-3 border-b border-border px-4 pt-4 pb-2 font-display text-headline font-semibold"
+                className="flex items-baseline gap-3 border-b border-border px-4 pt-4 pb-2 font-display text-headline font-semibold"
               >
                 {group.suburb}
                 <span className="font-sans text-sm font-normal text-muted-foreground tabular-nums">

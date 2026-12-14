@@ -530,12 +530,6 @@ with data that miss it. Pressed, it inverts to the inverse surface. A total
 of zero reads "No sites missing it" and cannot be pressed. Stacked below
 768px.
 
-### Suburb index
-
-A list of jump links: suburb name, and how many of its sites need work in
-Orange Ink (zero in Subtle Ink). The current entry has a Surface fill and
-the 2px purple marker. Shown from 1280px only.
-
 ### Site panel
 
 A sheet beside the list (360px, 416px from 1536px), shown only once a site

@@ -48,8 +48,9 @@ describe('SitesView on a wide screen', () => {
     expect(window.location.search).not.toContain('site=');
   });
 
-  it('has no Jump to suburb select', () => {
+  it('has no suburb index or suburb select', () => {
     render(<SitesView sites={sites} initial={ALL} />);
+    expect(screen.queryByRole('navigation', { name: 'Suburbs' })).toBeNull();
     expect(
       screen.queryByRole('combobox', { name: /Jump to suburb/ })
     ).toBeNull();

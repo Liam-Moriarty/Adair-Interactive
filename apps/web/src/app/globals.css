@@ -115,8 +115,8 @@
   }
 }
 
-/* The Sites page's work areas: list and panel from 1024px, with the suburb
-   index from 1280px (widths from the Sites page design). */
+/* The Sites page's work areas: the list, with the chosen site's panel beside
+   it from 1024px (widths from the Sites page design). */
 @layer components {
   .sites-layout {
     display: grid;
@@ -127,39 +127,14 @@
       grid-template-columns: minmax(0, 1fr) 22.5rem;
     }
 
-    @media (min-width: 1280px) {
-      grid-template-columns: 13.5rem minmax(0, 1fr) 22.5rem;
-    }
-
     @media (min-width: 1536px) {
-      grid-template-columns: 13.5rem minmax(0, 1fr) 26rem;
+      grid-template-columns: minmax(0, 1fr) 26rem;
     }
 
     /* Until a site is chosen there is no panel column. */
     &.no-panel {
       @media (min-width: 1024px) {
         grid-template-columns: minmax(0, 1fr);
-      }
-
-      @media (min-width: 1280px) {
-        grid-template-columns: 13.5rem minmax(0, 1fr);
-      }
-    }
-
-    &.no-panel.no-index {
-      @media (min-width: 1280px) {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* Small or single-suburb portfolios have no index column. */
-    &.no-index {
-      @media (min-width: 1280px) {
-        grid-template-columns: minmax(0, 1fr) 22.5rem;
-      }
-
-      @media (min-width: 1536px) {
-        grid-template-columns: minmax(0, 1fr) 26rem;
       }
     }
   }

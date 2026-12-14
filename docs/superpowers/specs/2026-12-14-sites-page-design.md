@@ -23,7 +23,7 @@ where. Then they take the answer out as a spreadsheet, or open a site.
   N-04).
 - Find a site by name or site ID (US-07, N-01).
 - Show only incomplete, complete or no-data sites (N-02).
-- See sites grouped by suburb and jump to a suburb (new, N-05).
+- See sites grouped by suburb (new, N-05).
 - See a site's details beside the list without leaving the page (new, N-06),
   and open the site (US-10).
 - Export the sites on screen as CSV (US-08, N-03).
@@ -99,9 +99,10 @@ From 1280px wide. Narrower screens are under "Responsive".
 +------------------------+--------------------------------+-+------------------+-+
 ```
 
-Three work areas sit under the toolbar: the suburb index (216px), the site
-list (the rest) and the site panel (416px; 360px below 1536px). The index and
-the panel stay in view while the list scrolls. The toolbar stays at the top of
+Under the toolbar sit the site list and, once a site is chosen, the site
+panel beside it (416px; 360px below 1536px). The panel stays in view while
+the list scrolls. (The suburb index down the left was removed on 15 Dec 2026
+by the project owner: the current portal has none.) The toolbar stays at the top of
 the window once the page scrolls past it.
 
 ## Parts
@@ -151,17 +152,6 @@ sites with data that are missing it.
   cannot be pressed. A chip and a search together can match nothing; the "No
   results" state covers that.
 - **Export CSV.** A secondary button at the right.
-
-### Suburb index
-
-A list of the suburbs that have sites in the current result, A to Z, under the
-headings "Suburb" and "Needs work". The number beside a suburb is how many of
-its listed sites have a check missing, in Orange Ink; zero is in Subtle Ink.
-
-- Pressing a suburb scrolls the list to that suburb's heading and moves
-  keyboard focus to it.
-- The suburb whose group is at the top of the list is marked as current.
-- The index is for moving around. It does not filter.
 
 ### Site list
 
@@ -260,20 +250,19 @@ The prototype can show the first three on demand with `?simulate=loading`,
 
 The extra parts appear only when they help:
 
-- With fewer than 8 sites there are no totals, search, chips, index or suburb
+- With fewer than 8 sites there are no totals, search, chips or suburb
   headings: only the sentence, a flat list in name order, the panel and
   Export.
-- With 8 or more sites that are all in one suburb, the index and the suburb
-  headings are left out and the list is flat.
+- With 8 or more sites that are all in one suburb, the suburb headings are left
+  out and the list is flat.
 
 ## Responsive
 
-| Width          | Layout                                                                                                                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| From 1280px    | Index, list and panel side by side                                                                                                                                                      |
-| 1024 to 1279px | List and panel. The index is not shown (the "Jump to suburb" select was removed on 15 Dec 2026)                                                                                         |
-| 768 to 1023px  | One column. The totals stay three across. A row shows the name, the street and ID, and three labelled marks. Choosing a site shows its panel in place of the list, with "Back to sites" |
-| Below 768px    | As above, with the totals stacked as three rows, the search field full width, the chips scrolling sideways and Export full width                                                        |
+| Width         | Layout                                                                                                                                                                                  |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From 1024px   | List, and the chosen site's panel beside it                                                                                                                                             |
+| 768 to 1023px | One column. The totals stay three across. A row shows the name, the street and ID, and three labelled marks. Choosing a site shows its panel in place of the list, with "Back to sites" |
+| Below 768px   | As above, with the totals stacked as three rows, the search field full width, the chips scrolling sideways and Export full width                                                        |
 
 At every width, no site is selected until the person chooses one.
 
@@ -341,7 +330,7 @@ The mock data is invented and has the real proportions (counts only):
 | US-10 (list part) | "Open site" and the placeholder page |
 | N-02              | State chips                          |
 | N-04 (new)        | Check totals as filters              |
-| N-05 (new)        | Suburb groups and the index          |
+| N-05 (new)        | Suburb groups                        |
 | N-06 (new)        | Site panel                           |
 
 N-04, N-05 and N-06 come from the layout the project owner chose. Their data
@@ -389,9 +378,9 @@ before the page can be built. Both are done at the scaffold step.
 
 Made with the build, once this design is approved:
 
-- New components: the check totals (toggle buttons with a bar), the index
-  (a list of jump links with a count), the site panel, and the selected row.
-- The three-area layout and its widths.
+- New components: the check totals (toggle buttons with a bar), the site
+  panel, and the selected row.
+- The list-and-panel layout and its widths.
 
 ## Left to the builder
 

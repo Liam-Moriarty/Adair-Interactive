@@ -19,11 +19,10 @@ import {
 } from '../url-state';
 import { CheckTotals } from './check-totals';
 import { StatusMark } from './marks';
-import { SiteList, suburbAnchor } from './site-list';
+import { SiteList } from './site-list';
 import { SitePanel } from './site-panel';
 import { NoResults, PageHead } from './sites-states';
 import { ExportButton, SearchField, StateChips } from './toolbar';
-import { SuburbIndex } from './suburb-index';
 import { useWideScreen } from './use-wide-screen';
 
 /** Below this many sites the totals, search, chips and index are left out. */
@@ -50,7 +49,6 @@ type SitesViewProps = { sites: Site[]; initial: SitesUrlState };
 export function SitesView({ sites, initial }: SitesViewProps) {
   const [state, setState] = useState(initial);
   const [exported, setExported] = useState<number | null>(null);
-  const [currentSuburb, setCurrentSuburb] = useState<string | null>(null);
   const wide = useWideScreen();
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -112,47 +110,9 @@ export function SitesView({ sites, initial }: SitesViewProps) {
     link?.focus({ preventScroll: true });
   });
 
-  // Mark the suburb whose group is at the top of the list as current.
-  useEffect(() => {
-    if (!showGroups) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const headings =
-        listRef.current?.querySelectorAll<HTMLElement>('[data-suburb]');
-      let current: string | null = headings?.[0]?.dataset.suburb ?? null;
-      for (const h of headings ?? []) {
-        if (h.getBoundingClientRect().top <= 140)
-          current = h.dataset.suburb ?? current;
-      }
-      setCurrentSuburb(current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [showGroups, groups]);
-
   const update = useCallback((next: Partial<SitesUrlState>) => {
     setExported(null);
     setState((prev) => ({ ...prev, ...next }));
-  }, []);
-
-  const jumpTo = useCallback((suburb: string) => {
-    const heading = document.getElementById(suburbAnchor(suburb));
-    const reduce = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    heading?.scrollIntoView?.({
-      behavior: reduce ? 'auto' : 'smooth',
-      block: 'start',
-    });
-    heading?.focus({ preventScroll: true });
   }, []);
 
   const selectSite = (id: number) => {
@@ -274,17 +234,8 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         <SitePanel site={chosen} onBack={closePanel} />
       ) : (
         <div
-          className={`sites-layout pb-12${showGroups ? '' : ' no-index'}${wide && selected ? '' : ' no-panel'}`}
+          className={`sites-layout pb-12${wide && selected ? '' : ' no-panel'}`}
         >
-          {showGroups && (
-            <div className="hidden self-start xl:sticky xl:top-20 xl:block">
-              <SuburbIndex
-                groups={groups}
-                current={currentSuburb}
-                onJump={jumpTo}
-              />
-            </div>
-          )}
           <div ref={listRef} className="min-w-0">
             <SiteList
               groups={groups}
