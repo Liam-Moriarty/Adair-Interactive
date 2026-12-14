@@ -23,7 +23,7 @@ import { SiteList, suburbAnchor } from './site-list';
 import { SitePanel } from './site-panel';
 import { NoResults, PageHead } from './sites-states';
 import { ExportButton, SearchField, StateChips } from './toolbar';
-import { SuburbIndex, SuburbSelect } from './suburb-index';
+import { SuburbIndex } from './suburb-index';
 import { useWideScreen } from './use-wide-screen';
 
 /** Below this many sites the totals, search, chips and index are left out. */
@@ -69,7 +69,8 @@ export function SitesView({ sites, initial }: SitesViewProps) {
     !small && new Set(sites.map((s) => s.address.suburb)).size > 1;
 
   const chosen = visible.find((s) => s.id === state.site) ?? null;
-  const selected = chosen ?? (wide ? (visible[0] ?? null) : null);
+  // No site is selected until the person chooses one.
+  const selected = chosen;
 
   // A chosen site that drops out of the result is forgotten, so clearing the
   // search later does not jump the panel back to it.
@@ -272,7 +273,9 @@ export function SitesView({ sites, initial }: SitesViewProps) {
       ) : panelOnly && chosen ? (
         <SitePanel site={chosen} onBack={closePanel} />
       ) : (
-        <div className={`sites-layout pb-12${showGroups ? '' : ' no-index'}`}>
+        <div
+          className={`sites-layout pb-12${showGroups ? '' : ' no-index'}${wide && selected ? '' : ' no-panel'}`}
+        >
           {showGroups && (
             <div className="hidden self-start xl:sticky xl:top-20 xl:block">
               <SuburbIndex
@@ -283,11 +286,6 @@ export function SitesView({ sites, initial }: SitesViewProps) {
             </div>
           )}
           <div ref={listRef} className="min-w-0">
-            {showGroups && (
-              <div className="mb-3 xl:hidden">
-                <SuburbSelect groups={groups} onJump={jumpTo} />
-              </div>
-            )}
             <SiteList
               groups={groups}
               showGroups={showGroups}
@@ -297,7 +295,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
           </div>
           {wide && selected && (
             <div className="self-start lg:sticky lg:top-20">
-              <SitePanel site={selected} />
+              <SitePanel site={selected} onClose={closePanel} />
             </div>
           )}
         </div>

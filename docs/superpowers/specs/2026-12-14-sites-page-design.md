@@ -170,7 +170,8 @@ its listed sites have a check missing, in Orange Ink; zero is in Subtle Ink.
 - Rows in name order within a suburb. A row holds the site's name, then
   "street · Site 10388", then the three marks under their keys. Each mark has
   a text equivalent such as "Emergency manual: missing".
-- The name is a link that selects the site. The selected row has a Canvas
+- Clicking anywhere on a row selects the site; for the keyboard, the name
+  is the link that does it. The selected row has a Canvas
   fill, a 2px purple marker on its left edge and is marked as current.
 - A row shows the three marks, not the word Complete or Incomplete. The word
   is in the panel, and in the row's text for screen readers ("Incomplete, 2
@@ -179,8 +180,10 @@ its listed sites have a check missing, in Orange Ink; zero is in Subtle Ink.
 
 ### Site panel
 
-Shows the selected site. On a wide screen the first site in the list is
-selected when none is chosen, so the panel is never empty.
+Shows the selected site. No site is selected until the person chooses one,
+so the panel is not shown at first and the list takes its width. From
+1024px the panel has a Close button (✕) that hides it again. (Changed 15 Dec
+2026 by the project owner; earlier the first site was selected by default.)
 
 - The key "Site 10388", the name as a heading, and the address in full.
 - The state badge (Complete, Incomplete or No data) with "2 of 3 checks met"
@@ -218,8 +221,8 @@ The page has one view at a time:
 - The view, the search text and the selected site live in the address bar
   (`/sites?view=missing-training&q=park&site=10388`), so a view can be
   bookmarked, shared and reloaded. An unknown value falls back to the default.
-- If the selected site drops out of the result, the first listed site is
-  selected.
+- If the selected site drops out of the result, it is deselected and the
+  panel closes.
 
 ## Export
 
@@ -268,11 +271,11 @@ The extra parts appear only when they help:
 | Width          | Layout                                                                                                                                                                                  |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | From 1280px    | Index, list and panel side by side                                                                                                                                                      |
-| 1024 to 1279px | List and panel. The index becomes a "Jump to suburb" select above the list                                                                                                              |
+| 1024 to 1279px | List and panel. The index is not shown (the "Jump to suburb" select was removed on 15 Dec 2026)                                                                                         |
 | 768 to 1023px  | One column. The totals stay three across. A row shows the name, the street and ID, and three labelled marks. Choosing a site shows its panel in place of the list, with "Back to sites" |
 | Below 768px    | As above, with the totals stacked as three rows, the search field full width, the chips scrolling sideways and Export full width                                                        |
 
-Below 1024px no site is selected until the person chooses one.
+At every width, no site is selected until the person chooses one.
 
 ## Accessibility
 

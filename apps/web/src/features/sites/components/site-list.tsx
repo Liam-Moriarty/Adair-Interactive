@@ -31,9 +31,14 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
   return (
     <li
       className={cn(
-        'flex flex-col gap-2 border-b border-border px-4 py-3 last:border-b-0 hover:bg-background md:flex-row md:items-center',
+        'relative flex cursor-pointer flex-col gap-2 border-b border-border px-4 py-3 last:border-b-0 hover:bg-background md:flex-row md:items-center',
         selected && 'bg-background selected-marker'
       )}
+      // The whole row opens the site. Keyboard users reach the same action
+      // through the name's link, so the row itself needs no key handler.
+      onClick={(e) => {
+        if (!(e.target as Element).closest('a')) onSelect(site.id);
+      }}
     >
       <div className="min-w-0 flex-1">
         <a
@@ -44,7 +49,7 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
             e.preventDefault();
             onSelect(site.id);
           }}
-          className="font-medium text-foreground hover:underline"
+          className="font-medium text-foreground after:absolute after:inset-0 hover:underline"
         >
           {site.name}
         </a>

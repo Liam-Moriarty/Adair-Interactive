@@ -534,11 +534,12 @@ of zero reads "No sites missing it" and cannot be pressed. Stacked below
 
 A list of jump links: suburb name, and how many of its sites need work in
 Orange Ink (zero in Subtle Ink). The current entry has a Surface fill and
-the 2px purple marker. Below 1280px it becomes a "Jump to suburb" select.
+the 2px purple marker. Shown from 1280px only.
 
 ### Site panel
 
-A sheet beside the list (360px, 416px from 1536px) that stays in view while
+A sheet beside the list (360px, 416px from 1536px), shown only once a site
+is chosen, with a Close button (✕) at its top right. It stays in view while
 the list scrolls: the site ID in Key type, the name as a Headline, the
 address, the state badge with "2 of 3 checks met", one line per check, the
 managers, and the primary button. Below 1024px it replaces the list, with a

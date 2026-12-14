@@ -135,6 +135,23 @@
       grid-template-columns: 13.5rem minmax(0, 1fr) 26rem;
     }
 
+    /* Until a site is chosen there is no panel column. */
+    &.no-panel {
+      @media (min-width: 1024px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      @media (min-width: 1280px) {
+        grid-template-columns: 13.5rem minmax(0, 1fr);
+      }
+    }
+
+    &.no-panel.no-index {
+      @media (min-width: 1280px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     /* Small or single-suburb portfolios have no index column. */
     &.no-index {
       @media (min-width: 1280px) {

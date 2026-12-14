@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
 import { checksMet, siteState } from '../logic';
 import { CHECK_LABELS, StateBadge, StatusMark } from './marks';
@@ -63,9 +63,15 @@ export function CheckLines({ site }: { site: Site }) {
   );
 }
 
-type SitePanelProps = { site: Site; onBack?: () => void };
+type SitePanelProps = {
+  site: Site;
+  /** Below 1024px, where the panel replaces the list. */
+  onBack?: () => void;
+  /** From 1024px, where the panel sits beside the list. */
+  onClose?: () => void;
+};
 
-export function SitePanel({ site, onBack }: SitePanelProps) {
+export function SitePanel({ site, onBack, onClose }: SitePanelProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   // Where the panel replaces the list, move focus to it so keyboard and
   // screen reader users land on what they opened.
@@ -77,8 +83,18 @@ export function SitePanel({ site, onBack }: SitePanelProps) {
   return (
     <section
       aria-label="Site details"
-      className="rounded-lg border border-border bg-surface px-6 pt-5 pb-6"
+      className="relative rounded-lg border border-border bg-surface px-6 pt-5 pb-6"
     >
+      {onClose && (
+        <button
+          type="button"
+          aria-label="Close site details"
+          onClick={onClose}
+          className="absolute top-3 right-3 flex size-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        </button>
+      )}
       {onBack && (
         <button
           type="button"
@@ -94,6 +110,7 @@ export function SitePanel({ site, onBack }: SitePanelProps) {
       </p>
       <h2
         ref={heading}
+        data-panel-heading
         tabIndex={-1}
         className="mt-1 font-display text-headline font-semibold focus:outline-none"
       >

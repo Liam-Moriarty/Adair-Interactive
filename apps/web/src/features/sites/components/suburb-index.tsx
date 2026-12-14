@@ -49,31 +49,3 @@ export function SuburbIndex({ groups, current, onJump }: SuburbNavProps) {
     </nav>
   );
 }
-
-/** Below 1280px the index becomes a select above the list. */
-export function SuburbSelect({
-  groups,
-  onJump,
-}: Omit<SuburbNavProps, 'current'>) {
-  return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium md:flex-row md:items-center md:gap-3">
-      Jump to suburb
-      <select
-        defaultValue=""
-        onChange={(e) => {
-          if (e.target.value) onJump(e.target.value);
-        }}
-        className="h-11 w-full rounded-md border border-input bg-surface px-3 text-base font-normal md:h-10 md:w-auto"
-      >
-        <option value="" disabled>
-          Choose a suburb
-        </option>
-        {groups.map((g) => (
-          <option key={g.suburb} value={g.suburb}>
-            {g.suburb} ({g.needsWork} need work)
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-}
