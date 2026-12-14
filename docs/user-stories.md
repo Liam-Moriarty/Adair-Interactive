@@ -193,9 +193,65 @@ live portal, and settles the US-10 disagreement.
 - The list and the compliance calls have no error handling: if a call fails,
   the page keeps showing its loading spinner.
 
+# Site page and its tiles
+
+**Checked:** 2026-12-15, live portal, read only · **Decision:** waiting for the
+project owner's go-ahead
+
+One site of the client owner login was opened, then each page its tiles link
+to. Pages were only opened: no button was pressed, no form submitted, no file
+downloaded. Evidence: `ev_5cc7ddb5…` (the site page) and `ev_60f9f5dc…` (the
+nine linked pages and their data calls). Counts and structure only.
+
+The site page loaded this time. On 14 Dec another site's page returned a
+server error (`report §3.4`); that site was not retried.
+
+## Stories
+
+| ID                         | Story                                                       | Status               | Evidence                                            | Notes                                                                                                                                                                                                                                                                                                                              |
+| -------------------------- | ----------------------------------------------------------- | -------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-10 (OWN-09)             | Open one page per site with everything about it             | **Validated**        | `/site/show/{ID}`                                   | Tiles: compliance snapshot (the files and training behind the score, and the score), annual compliance report, completed training (last two dates), manual and diagram, facility (number of levels and units), tenants (count), wardens (count), equipment (count installed), recent contacts (two), documents (list with folders) |
+| US-11 (OWN-10)             | See the dates behind each check                             | **Validated**        | `/site/compliance/show/{ID}`                        | Two tables. Diagrams: type, file name, upload date, validity date, compliant yes/no (a row for the evacuation diagram, a row for the emergency manual). Trainings: title, last training, frequency, next due, compliant yes/no (a row for training, a row for an exercise)                                                         |
+| US-12 (OWN-11)             | Download the annual compliance report                       | **Unverifiable**     | link `/site/annual-compliance-report/download/{ID}` | The link exists. The file was not downloaded, so its content is not known                                                                                                                                                                                                                                                          |
+| US-13 (OWN-12)             | See the last and next training visits                       | **Validated**        | `/site/training/show/{ID}`                          | Next scheduled visits: date, time, status, job number, the full job description from the job system, and the technician. Search by training name and a CSV export (`type=simpro-download-trainings-{ID}`). The job description holds internal booking notes and service levels                                                     |
+| US-15 (OWN-14)             | See the current diagram and manual                          | **Validated**        | `/site/diagram-manual/show/{ID}`                    | Two sections, evacuation diagrams and emergency procedures manual; each file is shown in the page as a PDF                                                                                                                                                                                                                         |
+| US-16 (OWN-15)             | Upload a new diagram or manual                              | **Unverifiable**     | —                                                   | Not pressed (read-only rule)                                                                                                                                                                                                                                                                                                       |
+| US-17 (OWN-16)             | Describe the building                                       | **Validated (view)** | `/site/settings/show/{ID}`                          | A facility settings page with an Edit link and a link to add fire control systems. Editing not tested                                                                                                                                                                                                                              |
+| US-18 (OWN-17)             | See the tenants                                             | **Validated (view)** | `/site/tenant/show/{ID}`                            | Card or table view; per tenant: business name, contact name, level or unit. Create, Edit and Delete buttons (not pressed)                                                                                                                                                                                                          |
+| US-21 (OWN-19)             | See the wardens                                             | **Validated (view)** | `/site/warden/show/{ID}`                            | Card or table view in two groups: Emergency Management Team (chief warden, deputy chief warden) and Emergency Control Organisation by tenancy. Create, Edit and Delete buttons (not pressed)                                                                                                                                       |
+| US-24 (OWN-21)             | Record the building's safety equipment                      | **Validated (view)** | `/site/equipment-service/show/{ID}`                 | About 45 tick boxes with a Save button (not pressed); the tile counts the ticked ones                                                                                                                                                                                                                                              |
+| US-25 (OWN-22)             | See the site's contacts                                     | **Validated (view)** | `/site/contact/show/{ID}`                           | Contacts with their position, for example building manager. A Create Site Contact button (not pressed)                                                                                                                                                                                                                             |
+| US-27 (OWN-23)             | Get a site's documents                                      | **Validated (view)** | `/site/document/{ID}`                               | Search by document name, files grouped in folders by year and kind, a download link per file. Upload (Choose File, Upload) not pressed                                                                                                                                                                                             |
+| US-19, US-22, US-26, US-28 | Add, change or remove tenants, wardens, contacts, documents | **Unverifiable**     | —                                                   | Not pressed. Contacts and documents come from the job system, so changing them could write to it                                                                                                                                                                                                                                   |
+
+## Where the data comes from
+
+Each page loads its data from the portal's own API after it opens:
+`site/show/{ID}`, `site/site-building/{ID}`, `site/site-tenant/{ID}`,
+`site/site-warden/{ID}` and `warden/{ID}` (by position),
+`site/site-equipment/{ID}`, `site/contact/{ID}` and `site/attachment/{ID}`, and
+`job` and `schedule` for training. The last four pass a job-system query, as on
+the Sites page.
+
+## Questions before building
+
+1. **Can clients change anything in the new portal?** Tenants, wardens,
+   equipment, contacts and documents all have create, edit or delete controls
+   today. The brief has not decided this. Suggested: the prototype shows them
+   read only.
+2. **What does the training check count?** The compliance report has two
+   training rows (training, and an exercise) but the score is out of 3. Is the
+   third check met only when both are current?
+3. **Can I download one annual compliance report** (a read-only file view) to
+   see what it holds? Suggested: yes, one file, nothing saved in the repo.
+4. **The training page shows the full job description** from the job system,
+   including internal notes. Suggested: the new portal shows chosen fields
+   only (date, time, kind of training, technician, status).
+
 ## Not validated yet
 
-The vault's other 34 stories (US-01 to US-04 and US-11 to US-40) belong to
-other screens: sign-in and account, one site's pages, managers, documents,
-reports, knowledge base and help. Each is validated when its screen comes up.
+The remaining vault stories (US-01 to US-04, US-14, US-20, US-23 and US-29 to
+US-40) belong to other screens: sign-in and account, notifications, managers,
+company documents, reports, knowledge base and help. Each is validated when its
+screen comes up.
 Nothing is built for them.
