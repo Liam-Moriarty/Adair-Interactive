@@ -226,9 +226,10 @@ export function generateMockSites(): Site[] {
     random
   );
   const patterns = shuffle(checkPatterns(), random);
-  const people = GIVEN.flatMap((g) => FAMILY.map((f) => `${g} ${f}`)).slice(
-    0,
-    55
+  // 13 given and 15 family names pair up uniquely for the first 55 people.
+  const people = Array.from(
+    { length: 55 },
+    (_, i) => `${GIVEN[i % GIVEN.length]} ${FAMILY[i % FAMILY.length]}`
   );
 
   const usedNames = new Set(SPECIAL_NAMES.values());
@@ -256,7 +257,9 @@ export function generateMockSites(): Site[] {
     const managerCount = NO_MANAGERS.has(i) ? 0 : 2 + Math.floor(random() * 14);
     const managers = Array.from(
       { length: managerCount },
-      (_, k) => people[(managerOffset + k) % people.length]!
+      // A stride of 8 (coprime with 55) keeps each site's managers distinct
+      // and mixed.
+      (_, k) => people[(managerOffset + k * 8) % people.length]!
     );
     managerOffset += managerCount;
 

@@ -101,6 +101,42 @@
   --text-key--letter-spacing: 0.06em;
 }
 
+/* The 2px purple marker on a selected row or current index entry. */
+@utility selected-marker {
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+/* A row that scrolls sideways on phones without showing a scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The Sites page's work areas: list and panel from 1024px, with the suburb
+   index from 1280px (widths from the Sites page design). */
+@layer components {
+  .sites-layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: minmax(0, 1fr) 22.5rem;
+    }
+
+    @media (min-width: 1280px) {
+      grid-template-columns: 13.5rem minmax(0, 1fr) 22.5rem;
+    }
+
+    @media (min-width: 1536px) {
+      grid-template-columns: 13.5rem minmax(0, 1fr) 26rem;
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
