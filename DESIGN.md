@@ -521,6 +521,34 @@ on one line, and the list below keeps the full width.
   reports whether it is open, and the logo becomes the "Ai" mark.
 - The first focusable element on every page is a "Skip to content" link.
 
+### Check totals
+
+One toggle button per check, side by side on a sheet: the check's name in
+Key type, the number of sites missing it in Figure type with "sites missing
+it" in Orange Ink, and a 6px bar whose orange part is the share of sites
+with data that miss it. Pressed, it inverts to the inverse surface. A total
+of zero reads "No sites missing it" and cannot be pressed. Stacked below
+768px.
+
+### Suburb index
+
+A list of jump links: suburb name, and how many of its sites need work in
+Orange Ink (zero in Subtle Ink). The current entry has a Surface fill and
+the 2px purple marker. Below 1280px it becomes a "Jump to suburb" select.
+
+### Site panel
+
+A sheet beside the list (360px, 416px from 1536px) that stays in view while
+the list scrolls: the site ID in Key type, the name as a Headline, the
+address, the state badge with "2 of 3 checks met", one line per check, the
+managers, and the primary button. Below 1024px it replaces the list, with a
+"Back to sites" link.
+
+### Selected row
+
+Canvas fill and a 2px purple marker on the left edge
+(`selected-marker`), with `aria-current` on its link.
+
 ### Popovers and tooltips
 
 - **Popover** (`popover`): Surface, hairline border, `rounded.lg`, the

@@ -34,7 +34,7 @@ builds.
 6. **Only the client owner's view is built** for now. Manager and tenant views
    wait for those logins.
 7. **The CSV adds the score and the state** to today's 7 columns.
-8. **New stories N-01, N-02 and N-03 are approved.**
+8. **New stories N-01, N-02 and N-03 are approved.** N-04, N-05 and N-06 came with the layout chosen the same day (Sites page design, 14 Dec 2026). N-02 filters by state or by missing check, not by score.
 
 ## Where the evidence comes from
 
@@ -132,11 +132,14 @@ Drafted from the improvements asked for in the task brief. The current portal
 has none of these, so they cannot be validated as features. What is checked is
 that the data they need exists.
 
-| ID   | Story                                                                                                      | Evidence that the data exists                      | Status                          |
-| ---- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------- |
-| N-01 | As a client user, I search by site ID as well as by name                                                   | `HAR #23`: every site has an ID and a name         | Data validated; approved 14 Dec |
-| N-02 | As a client owner, I filter the list to the sites that are not complete, or to one score                   | `HAR #24–#245`: a score from 0 to 3 for 215 sites  | Data validated; approved 14 Dec |
-| N-03 | As a client owner, the spreadsheet I download holds the sites I am looking at (search and filters applied) | `HAR #23`, `#24–#245`; today it ignores the search | Data validated; approved 14 Dec |
+| ID   | Story                                                                                                      | Evidence that the data exists                      | Status                                        |
+| ---- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------------------------------- |
+| N-01 | As a client user, I search by site ID as well as by name                                                   | `HAR #23`: every site has an ID and a name         | Data validated; approved 14 Dec               |
+| N-02 | As a client owner, I filter the list to the sites that are not complete, or to one score                   | `HAR #24–#245`: a score from 0 to 3 for 215 sites  | Data validated; approved 14 Dec               |
+| N-03 | As a client owner, the spreadsheet I download holds the sites I am looking at (search and filters applied) | `HAR #23`, `#24–#245`; today it ignores the search | Data validated; approved 14 Dec               |
+| N-04 | As a client owner, I see how many sites are missing each check and show only those sites                   | `HAR #24–#245` (a result per check, decision 4)    | Added with the chosen layout; approved 14 Dec |
+| N-05 | As a client owner, I see my sites grouped by suburb and jump to a suburb                                   | `HAR #23`: every site has a suburb                 | Added with the chosen layout; approved 14 Dec |
+| N-06 | As a client owner, I see a site's details beside the list without leaving the page                         | `HAR #23`, `#24–#245`                              | Added with the chosen layout; approved 14 Dec |
 
 Built in without a story of their own, as asked in the brief:
 
