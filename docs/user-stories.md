@@ -248,6 +248,54 @@ the Sites page.
    including internal notes. Suggested: the new portal shows chosen fields
    only (date, time, kind of training, technician, status).
 
+## Answers (15 Dec 2026)
+
+**1. Editing.** The project owner agreed: the prototype shows tenants,
+wardens, equipment, contacts and documents read only. (This is about the new
+portal; the live portal is never changed.)
+
+**2. What the training check counts.** Checked read-only on the compliance
+reports of 25 sites, against each site's score from the 13 Dec capture.
+Evidence: `ev_4c7f1ed4…`. Counts only:
+
+| What the compliance report showed                         | Sites | Score                                |
+| --------------------------------------------------------- | ----- | ------------------------------------ |
+| Diagram, manual, training and exercise all Yes            | 3     | 3 of 3                               |
+| Diagram and manual Yes; training No, exercise Yes         | 3     | 2 of 3                               |
+| Diagram and manual Yes; training not stated, exercise Yes | 1     | 2 of 3                               |
+| Diagram and manual Yes; no training or exercise on record | 7     | 2 of 3                               |
+| Diagram No, manual Yes; training No, exercise Yes         | 2     | 1 of 3                               |
+| No diagram or manual file; training and exercise Yes      | 1     | 1 of 3                               |
+| No diagram or manual file; training and exercise Yes      | 1     | 0 of 3 (likely changed since 13 Dec) |
+
+So the score counts the diagram, the manual and the training row. A site
+with an exercise but no current training loses the point. No sampled site
+had current training without a current exercise, so whether a missing
+exercise also loses the point is still not shown.
+
+The annual compliance report (a PDF the owner supplied, not kept in the
+repo) lists four items with a tick or cross each: diagrams valid within 5
+years, emergency manual valid within 5 years, training done (annually) and
+evacuation exercise done (annually), with a date for each. For one site it
+marked the exercise as not done while the compliance page said Yes, so the
+two pages may use different rules.
+
+**3. Annual compliance report.** Supplied by the owner; see question 2.
+
+**4. Training page fields.** The page reads two job-system calls. Field names
+only:
+
+- `job`: ID, Name, Description, Site (ID, Name), Stage, DueDate,
+  CompletedDate.
+- `schedule`: ID, Type, Reference, TotalHours, Staff (ID, Name, Type), Date,
+  Blocks (StartTime, EndTime, Hrs, ScheduleRate), Project (ProjectID,
+  SectionID, CostCenterID).
+
+The free text the page prints in full is the job's Description. Suggested
+fields for the new portal: date, start and end time, job number, the job's
+name (kind of training), technician, stage, due date and completed date. Left
+out: Description, hours, rates and cost centre.
+
 ## Not validated yet
 
 The remaining vault stories (US-01 to US-04, US-14, US-20, US-23 and US-29 to
