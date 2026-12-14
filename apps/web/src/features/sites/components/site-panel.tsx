@@ -5,14 +5,8 @@ import { useEffect, useRef } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
 import { checksMet, siteState } from '../logic';
+import { fullAddress } from '../address';
 import { CHECK_LABELS, StateBadge, StatusMark } from './marks';
-
-export function fullAddress(site: Site): string {
-  const { street, suburb, state, postcode } = site.address;
-  return [street.replace(/\n/g, ', '), `${suburb} ${state} ${postcode}`.trim()]
-    .filter(Boolean)
-    .join(', ');
-}
 
 /** The three checks in words, used by the panel and the site page. */
 export function CheckLines({ site }: { site: Site }) {
