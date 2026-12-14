@@ -39,10 +39,10 @@ jobs:
       - name: Build
         run: npx turbo run build --filter=${{ env.APP_NAME }}
         env:
-          VITE_APP_ENV: development
-          VITE_API_URL: ${{ secrets.DEV_API_URL }}
+          NEXT_PUBLIC_APP_ENV: development
+          NEXT_PUBLIC_API_URL: ${{ secrets.DEV_API_URL }}
           # Add more env vars here as needed
-          # VITE_FIREBASE_KEY: ${{ secrets.DEV_FIREBASE_KEY }}
+          # NEXT_PUBLIC_FIREBASE_KEY: ${{ secrets.DEV_FIREBASE_KEY }}
 
       # -------------------------------------------------------
       # DEPLOY STEP — replace this block with your platform

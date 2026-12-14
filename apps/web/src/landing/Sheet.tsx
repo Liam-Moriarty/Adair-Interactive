@@ -27,18 +27,18 @@ const TitleBlock = ({ id }: { id: SheetId }) => (
   <div className="border-t-[1.5px] border-text lg:border-t-0 lg:border-l-[1.5px]">
     <dl className="grid grid-cols-2 lg:sticky lg:top-0 lg:grid-cols-1">
       <div className="border-b border-border p-4 max-lg:border-r">
-        <dt className="text-xs text-muted">Project</dt>
+        <dt className="text-xs text-muted-foreground">Project</dt>
         <dd className="mt-1 font-display text-sm">npm monorepo template</dd>
       </div>
       <div className="border-b border-border p-4">
-        <dt className="text-xs text-muted">Sheet</dt>
+        <dt className="text-xs text-muted-foreground">Sheet</dt>
         <dd className="mt-1 font-display text-lg leading-tight">
           {sheetName(id)}
         </dd>
       </div>
       {id !== 'plan' && (
         <div className="border-border p-4 max-lg:border-r lg:border-b">
-          <dt className="text-xs text-muted">Key plan</dt>
+          <dt className="text-xs text-muted-foreground">Key plan</dt>
           <dd className="mt-2">
             <KeyPlan sheet={id} />
           </dd>
@@ -48,7 +48,7 @@ const TitleBlock = ({ id }: { id: SheetId }) => (
         <dt className="sr-only">Sheet number</dt>
         <dd className="sheet-number inline-block px-1 font-display font-light font-stretch-expanded">
           <span className="text-6xl">{sheetNumber(id)}</span>
-          <span className="ml-2 text-muted">of {sheetCount}</span>
+          <span className="ml-2 text-muted-foreground">of {sheetCount}</span>
         </dd>
       </div>
     </dl>
@@ -67,8 +67,8 @@ export const SubHeading = ({ children }: { children: ReactNode }) => (
 
 // Pass <li> elements: the margin notes a drafter adds beside a drawing.
 export const Notes = ({ children }: { children: ReactNode }) => (
-  <aside className="max-w-prose border-l-[1.5px] border-dashed border-muted pl-5">
+  <aside className="max-w-prose border-l-[1.5px] border-dashed border-muted-foreground pl-5">
     <h3 className="font-display text-sm font-medium">Notes</h3>
-    <ul className="mt-2 space-y-2 text-sm text-muted">{children}</ul>
+    <ul className="mt-2 space-y-2 text-sm text-muted-foreground">{children}</ul>
   </aside>
 );

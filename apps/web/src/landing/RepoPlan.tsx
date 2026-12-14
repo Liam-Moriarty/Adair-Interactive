@@ -20,8 +20,8 @@ export const RepoPlan = ({ drawn }: { drawn: boolean }) => (
             className="room drawn flex h-full flex-col gap-1 bg-background p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span className="font-mono text-sm">{room.path}</span>
-            <span className="text-sm text-muted">{room.note}</span>
-            <span className="mt-auto flex size-7 shrink-0 items-center justify-center self-end rounded-full border border-muted font-display text-xs text-muted">
+            <span className="text-sm text-muted-foreground">{room.note}</span>
+            <span className="mt-auto flex size-7 shrink-0 items-center justify-center self-end rounded-full border border-muted-foreground font-display text-xs text-muted-foreground">
               <span className="sr-only">Sheet </span>
               {sheetNumber(room.sheet)}
             </span>

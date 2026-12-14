@@ -1,8 +1,8 @@
 # npm React TypeScript monorepo template
 
 A starting point for React apps that need a real toolchain from day one: a
-npm and Turborepo monorepo with React 19, Vite 8, TypeScript 7, Tailwind CSS
-4 and Vitest 5, shared lint and TypeScript configs, git hooks that enforce
+npm and Turborepo monorepo with React 19, Next.js 16, TypeScript 7, Tailwind
+CSS 4, shadcn/ui and Vitest 5, shared lint and TypeScript configs, git hooks that enforce
 conventional commits, Changesets, and GitHub Actions for CI, pull request
 previews and per-branch deploys.
 
@@ -36,7 +36,7 @@ git clone <your-repo-url> my-app
 cd my-app
 nvm use
 npm install   # also installs the git hooks
-npm run dev       # web app on http://localhost:5173
+npm run dev       # web app on http://localhost:3000
 ```
 
 The page it opens is a quick guide to the repo, drawn as a blueprint: where
@@ -74,7 +74,7 @@ everything lives, setup, scripts, the daily workflow and the rules.
 ```text
 .
 ├── apps/
-│   ├── web/                 React 19 + Vite 8 + Tailwind CSS 4 single-page app
+│   ├── web/                 Next.js 16 (App Router) + Tailwind CSS 4 + shadcn/ui
 │   └── server/              placeholder, not a workspace package yet
 ├── packages/
 │   ├── ui/                  @repo/ui: shared React components
@@ -92,8 +92,8 @@ everything lives, setup, scripts, the daily workflow and the rules.
 | Area         | Tools                                                                                            |
 | ------------ | ------------------------------------------------------------------------------------------------ |
 | Monorepo     | npm workspaces, Turborepo 2                                                                      |
-| Frontend     | React 19, Vite 8, `@vitejs/plugin-react` 6                                                       |
-| Styling      | Tailwind CSS 4 with `@tailwindcss/vite`, configured in CSS (no `tailwind.config.js`)             |
+| Frontend     | React 19, Next.js 16 (App Router), shadcn/ui components in `apps/web/src/components/ui`          |
+| Styling      | Tailwind CSS 4 with `@tailwindcss/postcss`, configured in CSS (no `tailwind.config.js`)          |
 | Language     | TypeScript 7                                                                                     |
 | Testing      | Vitest 5, Testing Library, jsdom                                                                 |
 | Code quality | ESLint 10 (flat config) with typescript-eslint 8 and react-hooks rules, Prettier 3, EditorConfig |
@@ -177,18 +177,18 @@ generated file. When it reaches `main`, the release workflow opens a
 ## Environment variables
 
 - Local values go in `apps/web/.env.local`, which git ignores. Read them in
-  code with `import.meta.env.VITE_*`.
-- **Anything prefixed `VITE_` is built into the browser bundle and is
+  code with `process.env.NEXT_PUBLIC_*`.
+- **Anything prefixed `NEXT_PUBLIC_` is built into the browser bundle and is
   public.** Never put a secret in one; secrets belong in server-side code.
-- The CD workflows pass `VITE_APP_ENV` and `VITE_API_URL` to the build.
-- Turborepo runs tasks in strict env mode. A variable that isn't `VITE_*` must
+- The CD workflows pass `NEXT_PUBLIC_APP_ENV` and `NEXT_PUBLIC_API_URL` to the build.
+- Turborepo runs tasks in strict env mode. A variable that isn't `NEXT_PUBLIC_*` must
   be listed in `turbo.json` (`env` or `globalEnv`), or the build won't see it.
 
 ## Dependency versions
 
 npm has no version catalog, so any dependency used by more than one package
 is written with the same version range in each `package.json`. Keep them
-matched: to upgrade React, TypeScript, Vite, Vitest or ESLint, change the range
+matched: to upgrade React, TypeScript, Vitest or ESLint, change the range
 in every package that lists it and run `npm install`. Dependabot's grouped
 minor and patch PR updates them together.
 
@@ -199,7 +199,8 @@ inside `@repo/eslint-config` use TypeScript 6. Without it npm hoists
 ## Changing the shared UI package
 
 `@repo/ui` ships as source. Its `exports` point at `.ts` and `.tsx` files,
-`web` depends on it as `"*"` (npm links workspace packages), and Vite compiles it as part of the app. So
+`web` depends on it as `"*"` (npm links workspace packages), and Next.js compiles it as part of the app (`transpilePackages` in
+`apps/web/next.config.ts`). So
 there's no build step, and edits in `packages/ui` show up in `web` straight
 away.
 
@@ -209,19 +210,38 @@ to it, and export it from `components/index.ts`. A change there can break
 
 Components are styled with Tailwind classes. Tailwind only generates the
 classes it finds in the files it scans, and it skips `node_modules`, where
-`web` links `@repo/ui`. So [`apps/web/src/style.css`](apps/web/src/style.css)
+`web` links `@repo/ui`. So [`apps/web/src/app/globals.css`](apps/web/src/app/globals.css)
 points it at the package source:
 
 ```css
 @import 'tailwindcss';
-@source '../../../packages/ui';
+@source '../../../../packages/ui';
 ```
 
 A new app that uses `@repo/ui` needs the same two lines, or the components
-render unstyled. Colours, fonts and other design tokens go in an `@theme`
-block in that file; see the [design brief](docs/04-design-brief.md). The
+render unstyled. Colours, fonts and other design tokens live in that file: the
+values in `:root`, mapped to Tailwind utilities in the `@theme inline` block;
+see the [design brief](docs/04-design-brief.md). The
 sample components use those tokens too (`bg-surface`, `border-primary`,
 `font-display`), so an app that uses them defines the same token names.
+
+### shadcn/ui
+
+`apps/web` is set up for [shadcn/ui](https://ui.shadcn.com) (Base UI
+primitives, config in `apps/web/components.json`). Components are copied into
+`apps/web/src/components/ui` as source you own; `Button` is there already.
+Add another from `apps/web`:
+
+```sh
+cd apps/web
+npx shadcn@latest add card
+```
+
+The shadcn colour tokens (`--primary`, `--muted-foreground`, `--border` and
+the rest) are the same ones the page uses, so a new component picks up the
+theme without extra CSS. If the CLI fails while installing packages, install
+the ones it names from the repo root with `npm install -w web <packages>` and
+run it again.
 
 ## Adding Supabase
 
@@ -231,8 +251,8 @@ add it when the first feature needs it, following
 
 - Install `@supabase/supabase-js` in `apps/web` and create the client in a
   single module.
-- Put `VITE_SUPABASE_URL` and the publishable (anon) key in `.env.local`. The
-  `service_role` / secret key never goes in a `VITE_` variable or in
+- Put `NEXT_PUBLIC_SUPABASE_URL` and the publishable (anon) key in `.env.local`. The
+  `service_role` / secret key never goes in a `NEXT_PUBLIC_` variable or in
   `apps/web`.
 - Keep schema changes as SQL migrations in `supabase/migrations/`, with
   row-level security on every table.

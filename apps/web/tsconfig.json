@@ -1,8 +1,10 @@
 {
-  "extends": "@repo/typescript-config/vite.json",
-  "include": ["src"],
+  "extends": "@repo/typescript-config/nextjs.json",
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"],
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "strictNullChecks": true
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   }
 }

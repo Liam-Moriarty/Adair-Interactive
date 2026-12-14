@@ -104,9 +104,9 @@ in that form:
 
 - Never commit secrets. `.env` and `*.local` are git-ignored; keep local
   secrets in `.env.local`.
-- Every `VITE_*` variable is compiled into the public JS bundle. Only public
+- Every `NEXT_PUBLIC_*` variable is compiled into the public JS bundle. Only public
   values go there (Supabase URL, anon/publishable key). The Supabase
-  `service_role`/secret key, and any other secret, never gets a `VITE_` prefix
+  `service_role`/secret key, and any other secret, never gets a `NEXT_PUBLIC_` prefix
   and never appears under `apps/web`.
 - Local development never points at a production database.
 
@@ -256,7 +256,8 @@ in that form:
 
 ## Repo map
 
-- `apps/web`: React SPA built with Vite and styled with Tailwind CSS 4. The
+- `apps/web`: Next.js 16 app (App Router, routes in `src/app`) styled with
+  Tailwind CSS 4, with shadcn/ui components in `src/components/ui`. The
   only app with code. Its landing page (`src/landing`) is a quick guide to
   this template and repeats the README's setup, scripts and workflow: when you
   change one, change the other.
@@ -288,17 +289,29 @@ npm run format                                      # whole repo; not inside a f
 
 - `@repo/ui` is a source-only internal package: its `exports` point at `.ts`
   and `.tsx` files, apps depend on it as `"*"` (npm links workspace
-  packages), and each app's Vite build
-  compiles it. It has no build step and no `dist/`. New shared packages follow
-  the same pattern. A change in `packages/ui` can break `web`, so check both.
+  packages), and each app compiles it (`transpilePackages` in
+  `next.config.ts`). It has no build step and no `dist/`. New shared packages
+  follow the same pattern. A change in `packages/ui` can break `web`, so check both.
 - Tailwind CSS 4 is configured in CSS, with no `tailwind.config.js`.
-  `apps/web/src/style.css` imports it, and design tokens go in an `@theme`
-  block there (see `docs/04-design-brief.md`); no one-off colours, arbitrary
+  `apps/web/src/app/globals.css` imports it, and design tokens go there: values
+  in `:root`, mapped to utilities in `@theme inline` (see
+  `docs/04-design-brief.md`); no one-off colours, arbitrary
   values like `bg-[#123456]` included. Tailwind skips `node_modules`, where
-  `@repo/ui` is linked, so that file has `@source '../../../packages/ui'`.
+  `@repo/ui` is linked, so that file has `@source '../../../../packages/ui'`.
   An app that uses `@repo/ui` without that line renders its components
   unstyled. `@repo/ui` components use the same tokens (`bg-surface`,
   `text-primary`), so an app that uses them defines the same token names.
+- shadcn/ui components live in `apps/web/src/components/ui` (config in
+  `apps/web/components.json`, Base UI primitives). Add one with
+  `npx shadcn@latest add <name>` from `apps/web`; they are generated source, so
+  keep their class lists as generated. The token names in `globals.css` are
+  shadcn's (`primary`, `muted-foreground`, `border`), plus `surface` and
+  `text`. The CLI's own `npm install` can crash inside a workspace; install
+  the packages it names from the root with `npm install -w web` and rerun.
+- Next.js can't type-check with TypeScript 7 (no JS compiler API), so
+  `next.config.ts` sets `typescript.ignoreBuildErrors`; `npm run typecheck`
+  is the type check, and turbo runs it before every build. Components that
+  use state, effects or browser APIs need `'use client'`.
 - ESLint 10 with flat config. Each package's `eslint.config.js` re-exports
   `@repo/eslint-config/react` (React code: react-hooks rules, browser globals)
   or `@repo/eslint-config` (Node and tooling code; the root `eslint.config.mjs`
@@ -308,7 +321,7 @@ npm run format                                      # whole repo; not inside a f
 - Turbo's `build` depends on `typecheck` and `test`, so `npm run build` runs the
   tests.
 - Turbo 2 runs in strict env mode: a variable read during build or test must be
-  declared in `turbo.json` (`env`/`globalEnv`) or turbo strips it. `VITE_*`
+  declared in `turbo.json` (`env`/`globalEnv`) or turbo strips it. `NEXT_PUBLIC_*`
   passes through automatically.
 - Use the versions in the repo, not assumed ones. A dependency used by more
   than one package has the same version range in every `package.json`

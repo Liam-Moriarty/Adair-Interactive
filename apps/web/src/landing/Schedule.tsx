@@ -20,7 +20,7 @@ export const Schedule = ({ caption, head, rows }: ScheduleProps) => (
           <th
             key={label}
             scope="col"
-            className="border border-border bg-surface px-3 py-2 font-display font-medium text-muted"
+            className="border border-border bg-surface px-3 py-2 font-display font-medium text-muted-foreground"
           >
             {label}
           </th>
@@ -39,7 +39,7 @@ export const Schedule = ({ caption, head, rows }: ScheduleProps) => (
           >
             {first}
           </th>
-          <td className="border border-border px-3 py-2 align-top text-muted max-sm:block max-sm:border-0">
+          <td className="border border-border px-3 py-2 align-top text-muted-foreground max-sm:block max-sm:border-0">
             {second}
           </td>
         </tr>

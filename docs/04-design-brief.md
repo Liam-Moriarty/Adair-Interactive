@@ -15,15 +15,17 @@ How every screen should look, so the tenth screen is as on-brand as the first.
 
 ## Colours
 
-Defined once in the `@theme` block of `apps/web/src/style.css`. Tailwind turns
-each token into a CSS variable and a set of utilities: `--color-primary` gives
+Defined once in `apps/web/src/app/globals.css`: the values in `:root`
+(`--primary`), mapped to Tailwind in the `@theme inline` block
+(`--color-primary`). The names follow shadcn/ui, so its components pick up the
+theme. Tailwind turns each token into utilities: `--color-primary` gives
 `bg-primary`, `text-primary` and `border-primary`. Use those everywhere. No
 one-off colour values in components, Tailwind arbitrary values like
 `bg-[#1d4ed8]` included.
 
 The template ships blueprint values for these tokens, used by its landing page
 and the sample `@repo/ui` components. They're placeholders: replace them with
-the values below. It also defines `--color-muted` for secondary text and
+the values below. It also defines `--color-muted-foreground` for secondary text and
 `--color-grid` for the landing page's graph paper.
 
 | Token                | Value | Used for                    |

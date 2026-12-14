@@ -11,7 +11,7 @@
     "build": {
       "dependsOn": ["^build", "typecheck", "test"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**"]
+      "outputs": [".next/**", "!.next/cache/**"]
     },
 
     "dev": {

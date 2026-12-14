@@ -58,8 +58,8 @@ jobs:
       - name: Build
         run: npx turbo run build --filter=${{ env.APP_NAME }}
         env:
-          VITE_APP_ENV: staging
-          VITE_API_URL: ${{ secrets.STAGE_API_URL }}
+          NEXT_PUBLIC_APP_ENV: staging
+          NEXT_PUBLIC_API_URL: ${{ secrets.STAGE_API_URL }}
 
       # -------------------------------------------------------
       # DEPLOY STEP — replace with your platform (same options as cd-dev.yml)

@@ -1,4 +1,5 @@
 import { Counter } from '@repo/ui';
+import { Button } from '@/components/ui/button';
 import { CopyableCode } from './CopyableCode';
 import { Schedule } from './Schedule';
 import { Notes, Sheet, SheetHeading, SubHeading } from './Sheet';
@@ -31,7 +32,7 @@ export const SetupSheet = () => (
         {
           text: (
             <>
-              Start the app. It runs on <code>http://localhost:5173</code>.
+              Start the app. It runs on <code>http://localhost:3000</code>.
             </>
           ),
           command: 'npm run dev',
@@ -258,10 +259,10 @@ export const SharedUiSheet = () => (
     <p>
       <code>@repo/ui</code> ships as source. Its exports point at{' '}
       <code>.tsx</code> files, <code>web</code> links it with{' '}
-      <code>&quot;*&quot;</code> (npm workspaces), and Vite compiles it with the
-      app. There&apos;s no build step, so edits show up straight away.
+      <code>&quot;*&quot;</code> (npm workspaces), and Next.js compiles it with
+      the app. There&apos;s no build step, so edits show up straight away.
     </p>
-    <figure className="flex flex-wrap items-center gap-6 border border-dashed border-muted p-5">
+    <figure className="flex flex-wrap items-center gap-6 border border-dashed border-muted-foreground p-5">
       <span
         aria-hidden="true"
         className="grid size-14 shrink-0 grid-rows-2 overflow-hidden rounded-full border-[1.5px] border-text text-center font-display text-sm leading-none"
@@ -270,7 +271,7 @@ export const SharedUiSheet = () => (
         <span className="pt-1">05</span>
       </span>
       <Counter />
-      <figcaption className="max-w-xs text-sm text-muted">
+      <figcaption className="max-w-xs text-sm text-muted-foreground">
         Detail A: a live component from <code>packages/ui</code>. Click it. The
         page title on sheet 01 comes from the same package.
       </figcaption>
@@ -310,11 +311,11 @@ export const SharedUiSheet = () => (
       Tailwind CSS 4 is configured in CSS, with no{' '}
       <code>tailwind.config.js</code>. It doesn&apos;t scan{' '}
       <code>node_modules</code>, where <code>web</code> links{' '}
-      <code>@repo/ui</code>, so <code>apps/web/src/style.css</code> points it at
-      the package:
+      <code>@repo/ui</code>, so <code>apps/web/src/app/globals.css</code> points
+      it at the package:
     </p>
     <CopyableCode
-      code={"@import 'tailwindcss';\n@source '../../../packages/ui';"}
+      code={"@import 'tailwindcss';\n@source '../../../../packages/ui';"}
     />
     <Notes>
       <li>
@@ -331,6 +332,25 @@ export const SharedUiSheet = () => (
         is why <code>pre-push</code> and CI check both.
       </li>
     </Notes>
+    <SubHeading>shadcn/ui components</SubHeading>
+    <p>
+      <code>apps/web</code> is set up for shadcn/ui. Components are copied into{' '}
+      <code>apps/web/src/components/ui</code> as source you own, and they use
+      the same colour tokens as the rest of the page. <code>Button</code> is
+      already there:
+    </p>
+    <div className="flex flex-wrap items-center gap-3 border border-dashed border-muted-foreground p-5">
+      <Button>Default</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="destructive">Destructive</Button>
+      <Button variant="link">Link</Button>
+    </div>
+    <p>
+      Add another from <code>apps/web</code>:
+    </p>
+    <CopyableCode code="npx shadcn@latest add card" />
   </Sheet>
 );
 
@@ -338,36 +358,37 @@ export const EnvSheet = () => (
   <Sheet id="env">
     <SheetHeading>Keep secrets out of the browser</SheetHeading>
     <p className="revision-cloud text-lg">
-      Anything prefixed <code>VITE_</code> is built into the browser bundle and
-      is public. Never put a secret in one.
+      Anything prefixed <code>NEXT_PUBLIC_</code> is built into the browser
+      bundle and is public. Never put a secret in one.
     </p>
-    <ul className="max-w-prose list-[square] space-y-3 pl-5 marker:text-muted">
+    <ul className="max-w-prose list-[square] space-y-3 pl-5 marker:text-muted-foreground">
       <li>
         <span>
           Local values go in <code>apps/web/.env.local</code>, which git
-          ignores. Read them in code with <code>import.meta.env.VITE_*</code>.
-        </span>
-      </li>
-      <li>
-        <span>
-          Secrets belong in server-side code. They never get the{' '}
-          <code>VITE_</code> prefix and never appear under <code>apps/web</code>
+          ignores. Read them in code with <code>process.env.NEXT_PUBLIC_*</code>
           .
         </span>
       </li>
       <li>
         <span>
-          The CD workflows pass <code>VITE_APP_ENV</code> and{' '}
-          <code>VITE_API_URL</code> to the build.
+          Secrets belong in server-side code. They never get the{' '}
+          <code>NEXT_PUBLIC_</code> prefix and never appear under{' '}
+          <code>apps/web</code>.
+        </span>
+      </li>
+      <li>
+        <span>
+          The CD workflows pass <code>NEXT_PUBLIC_APP_ENV</code> and{' '}
+          <code>NEXT_PUBLIC_API_URL</code> to the build.
         </span>
       </li>
     </ul>
     <Notes>
       <li>
         Turborepo runs tasks in strict env mode. A variable that isn&apos;t{' '}
-        <code>VITE_*</code> must be listed in <code>turbo.json</code>, under{' '}
-        <code>env</code> or <code>globalEnv</code>, or the build won&apos;t see
-        it.
+        <code>NEXT_PUBLIC_*</code> must be listed in <code>turbo.json</code>,
+        under <code>env</code> or <code>globalEnv</code>, or the build
+        won&apos;t see it.
       </li>
     </Notes>
   </Sheet>
@@ -393,9 +414,9 @@ export const SupabaseSheet = () => (
         {
           text: (
             <>
-              Put <code>VITE_SUPABASE_URL</code> and the publishable key in{' '}
-              <code>.env.local</code>. The <code>service_role</code> key never
-              goes in a <code>VITE_</code> variable or anywhere in{' '}
+              Put <code>NEXT_PUBLIC_SUPABASE_URL</code> and the publishable key
+              in <code>.env.local</code>. The <code>service_role</code> key
+              never goes in a <code>NEXT_PUBLIC_</code> variable or anywhere in{' '}
               <code>apps/web</code>.
             </>
           ),

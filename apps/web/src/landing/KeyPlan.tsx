@@ -18,7 +18,7 @@ export const KeyPlan = ({ sheet }: { sheet: SheetId }) => (
           key={room.path}
           style={{ '--area': room.area } as CSSProperties}
           data-here={room.sheet === sheet ? '' : undefined}
-          className={`border [grid-area:var(--area)] group-hover:border-primary data-here:border-primary data-here:[background-image:var(--hatch)] ${room.planned ? 'border-dashed border-muted' : 'border-text'}`}
+          className={`border [grid-area:var(--area)] group-hover:border-primary data-here:border-primary data-here:[background-image:var(--hatch)] ${room.planned ? 'border-dashed border-muted-foreground' : 'border-text'}`}
         />
       ))}
     </span>

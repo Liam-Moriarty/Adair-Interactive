@@ -12,16 +12,16 @@ this document first.
 The template already makes these choices. Confirm each one, or record why
 you're changing it in the decision log at the end.
 
-| Area              | Choice                         | Notes                                                   |
-| ----------------- | ------------------------------ | ------------------------------------------------------- |
-| Frontend          | React 19, Vite 8, TypeScript 7 | Single-page app in `apps/web`                           |
-| Styling           | Tailwind CSS 4                 | Configured in `apps/web/src/style.css`, no config file  |
-| Monorepo          | npm workspaces, Turborepo 2    |                                                         |
-| Runtime           | Node.js 26                     | Pinned in `.nvmrc`                                      |
-| Testing           | Vitest 5, Testing Library      |                                                         |
-| Database and auth | Supabase                       | TODO: confirm, or write "not needed"                    |
-| Hosting           | Vercel                         | PR previews are wired up. TODO: confirm production host |
-| Server code       | None yet                       | TODO: only if something needs a server (webhooks, keys) |
+| Area              | Choice                             | Notes                                                        |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------ |
+| Frontend          | React 19, Next.js 16, TypeScript 7 | App Router app in `apps/web`; shadcn/ui components           |
+| Styling           | Tailwind CSS 4                     | Configured in `apps/web/src/app/globals.css`, no config file |
+| Monorepo          | npm workspaces, Turborepo 2        |                                                              |
+| Runtime           | Node.js 26                         | Pinned in `.nvmrc`                                           |
+| Testing           | Vitest 5, Testing Library          |                                                              |
+| Database and auth | Supabase                           | TODO: confirm, or write "not needed"                         |
+| Hosting           | Vercel                             | PR previews are wired up. TODO: confirm production host      |
+| Server code       | None yet                           | TODO: only if something needs a server (webhooks, keys)      |
 
 ## Project stage
 
@@ -52,14 +52,14 @@ third-party APIs.
 
 ## Configuration and secrets
 
-Anything prefixed `VITE_` is built into the browser bundle and is public.
+Anything prefixed `NEXT_PUBLIC_` is built into the browser bundle and is public.
 Secrets never get that prefix.
 
-| Name           | Public?       | Where it's set                | Purpose                            |
-| -------------- | ------------- | ----------------------------- | ---------------------------------- |
-| `VITE_APP_ENV` | Yes           | CD workflows                  | Which environment the build is for |
-| `VITE_API_URL` | Yes (bundled) | GitHub secret per environment | TODO                               |
-| TODO           | TODO          | TODO                          | TODO                               |
+| Name                  | Public?       | Where it's set                | Purpose                            |
+| --------------------- | ------------- | ----------------------------- | ---------------------------------- |
+| `NEXT_PUBLIC_APP_ENV` | Yes           | CD workflows                  | Which environment the build is for |
+| `NEXT_PUBLIC_API_URL` | Yes (bundled) | GitHub secret per environment | TODO                               |
+| TODO                  | TODO          | TODO                          | TODO                               |
 
 ## Targets
 

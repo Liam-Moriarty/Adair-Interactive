@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 // Base rules for every package. React code uses ./react.js, which builds on these.
 export default defineConfig(
-  globalIgnores(['**/dist/']),
+  globalIgnores(['**/dist/', '**/.next/', '**/next-env.d.ts']),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

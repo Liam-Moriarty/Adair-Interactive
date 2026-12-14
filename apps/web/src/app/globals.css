@@ -1,19 +1,68 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
 
 /* Tailwind skips node_modules, where @repo/ui is linked, so point it at the
    package source or its components' classes never make it into the build. */
-@source '../../../packages/ui';
+@source '../../../../packages/ui';
 
 /* Blueprint placeholders for the tokens in docs/04-design-brief.md. Change the
-   values when the design brief is filled in. */
-@theme {
-  --color-background: #173b6c;
-  --color-surface: #0f2d57;
-  --color-text: #e3ecf8;
-  --color-muted: #9db8dc;
-  --color-border: #6f93c4;
-  --color-primary: #ffc861;
+   values when the design brief is filled in. The names are the ones shadcn/ui
+   components expect, so `npx shadcn add` works without touching this file;
+   surface and text are this template's own. */
+:root {
+  --background: #173b6c;
+  --foreground: #e3ecf8;
+  --surface: #0f2d57;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: #ffc861;
+  --primary-foreground: var(--background);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --muted-foreground: #9db8dc;
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --destructive: #ff8a80;
+  --border: #6f93c4;
+  --input: var(--border);
+  --ring: var(--primary);
+  /* Square corners, like everything else on a drawing sheet. */
+  --radius: 0rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-text: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-grid: rgb(227 236 248 / 0.07);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 
   --font-sans:
     'Atkinson Hyperlegible Next', ui-sans-serif, system-ui, sans-serif;
@@ -64,6 +113,9 @@
     background-color: var(--color-primary);
     color: var(--color-background);
   }
+  * {
+    @apply border-border outline-ring/50;
+  }
 }
 
 @layer components {
@@ -103,7 +155,7 @@
     transition: background-size 300ms ease-out;
 
     &[data-planned] {
-      --line: var(--color-muted);
+      --line: var(--color-muted-foreground);
       --line-style: dashed;
     }
 
@@ -295,7 +347,7 @@
       margin-top: 0.3em;
       width: 0.9em;
       height: 0.9em;
-      border: 1.5px solid var(--color-muted);
+      border: 1.5px solid var(--color-muted-foreground);
     }
   }
 }
