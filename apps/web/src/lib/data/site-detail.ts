@@ -342,8 +342,14 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
       visits.push({
         jobNumber: jobNumber++,
         date: toIso(date),
-        start: pick(['08:00', '09:30', '13:00'], random),
-        end: pick(['11:30', '12:00', '15:30'], random),
+        ...pick(
+          [
+            { start: '08:00', end: '11:30' },
+            { start: '09:30', end: '12:00' },
+            { start: '13:00', end: '15:30' },
+          ],
+          random
+        ),
         kind: pick(VISIT_KINDS, random),
         technician: pick(TECHNICIANS, random),
         stage: 'Scheduled',
@@ -457,11 +463,12 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
     (_, i) => {
       const folder = folders[i % folders.length]!;
       const docYear = Number(folder.match(/\d{4}/)![0]);
-      const date = new Date(docYear, between(0, 11), between(1, 28));
+      const drawn = new Date(docYear, between(0, 11), between(1, 28));
+      const date = drawn > day ? day : drawn;
       return {
         folder,
         name: `${code}_${pick(['TRGATT', 'EVAC', 'EPM', 'YAH', 'CERT'], random)}_${toIso(date)}_${between(1, 99)}.pdf`,
-        date: toIso(date > day ? day : date),
+        date: toIso(date),
         sizeKb: between(80, 9000),
       };
     }
@@ -486,3 +493,15 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
 }
 
 export { parseIso, toIso };
+
+/** Today's date in Sydney, as a local midnight Date. The portal's clients are
+ * in New South Wales, so the server's own time zone must not decide the day. */
+export function todayInSydney(now: Date = new Date()): Date {
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Australia/Sydney',
+  })
+    .format(now)
+    .split('-')
+    .map(Number);
+  return new Date(y!, m! - 1, d!);
+}

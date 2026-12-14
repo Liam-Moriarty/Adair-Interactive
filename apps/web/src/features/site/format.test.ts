@@ -137,3 +137,14 @@ describe('nextVisit', () => {
     expect(nextVisit([v('2026-01-01', 'Complete')], TODAY)).toBeUndefined();
   });
 });
+
+describe('todayIso', () => {
+  it('uses the date in Sydney, not the server clock', async () => {
+    const { todayIso } = await import('./format');
+    // 20:00 UTC on 14 Dec is 07:00 on 15 Dec in Sydney (summer time).
+    expect(todayIso(new Date('2026-12-14T20:00:00Z'))).toBe('2026-12-15');
+    expect(todayIso(new Date('2026-12-15T05:00:00Z'))).toBe('2026-12-15');
+    // 14:30 UTC on 14 Dec is 01:30 on 15 Dec in Sydney but 22:30 on 14 Dec here.
+    expect(todayIso(new Date('2026-12-14T14:30:00Z'))).toBe('2026-12-15');
+  });
+});

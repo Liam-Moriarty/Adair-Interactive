@@ -73,3 +73,21 @@ describe('getSiteDetail', () => {
     expect(await getSiteDetail(-1, TODAY)).toBeUndefined();
   });
 });
+
+describe('after review', () => {
+  it('never ends a visit before it starts', () => {
+    for (const d of details) {
+      for (const v of d.visits) expect(v.start < v.end).toBe(true);
+    }
+  });
+
+  it('never names a document with a date after today', () => {
+    for (const d of details) {
+      for (const doc of d.documents) {
+        const named = doc.name.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? '';
+        expect(named <= today).toBe(true);
+        expect(named).toBe(doc.date);
+      }
+    }
+  });
+});

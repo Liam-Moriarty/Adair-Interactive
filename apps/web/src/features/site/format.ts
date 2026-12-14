@@ -5,6 +5,7 @@ import type {
   SiteDocument,
   Visit,
 } from '@/lib/data/site-detail';
+import { toIso, todayInSydney } from '@/lib/data/site-detail';
 
 const MONTHS = [
   'Jan',
@@ -27,9 +28,9 @@ export function formatDate(iso: IsoDate): string {
   return `${d} ${MONTHS[Number(m) - 1]} ${y}`;
 }
 
-/** Today as YYYY-MM-DD in local time. */
-export function todayIso(date: Date = new Date()): IsoDate {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+/** Today in Sydney as YYYY-MM-DD. */
+export function todayIso(now: Date = new Date()): IsoDate {
+  return toIso(todayInSydney(now));
 }
 
 export function describeDocument(

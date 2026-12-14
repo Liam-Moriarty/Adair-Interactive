@@ -1,5 +1,5 @@
 import { mockSites } from './mock-sites';
-import { buildSiteDetail, type SiteDetail } from './site-detail';
+import { buildSiteDetail, todayInSydney, type SiteDetail } from './site-detail';
 import type { Site } from './types';
 
 // The only way the app reads site data. Swap the bodies for an API or
@@ -10,7 +10,7 @@ export async function getSites(): Promise<Site[]> {
 
 export async function getSiteDetail(
   id: number,
-  today: Date = new Date()
+  today: Date = todayInSydney()
 ): Promise<SiteDetail | undefined> {
   const site = mockSites.find((s) => s.id === id);
   return site ? buildSiteDetail(structuredClone(site), today) : undefined;
