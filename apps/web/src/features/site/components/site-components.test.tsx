@@ -6,6 +6,7 @@ import { SitesView } from '@/features/sites/components/sites-view';
 import { BackToSites, SITES_ADDRESS_KEY } from './back-to-sites';
 import { checkLines } from './check-list';
 import { SiteTabs } from './site-tabs';
+import { Table } from './section';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/sites/9107/training',
@@ -83,5 +84,32 @@ describe('checkLines', () => {
     expect(lines.every((l) => l.status === null && l.text === 'No data')).toBe(
       true
     );
+  });
+});
+
+describe('Table', () => {
+  it('keeps a short table to its own width', () => {
+    render(
+      <Table layout="fit" head={['Day', 'Hours']} rows={[['Mon', '9–5']]} />
+    );
+    expect(screen.getByRole('table').className).not.toContain('min-w-xl');
+  });
+
+  it('also lists each row as label and value pairs for small screens', () => {
+    const { container } = render(
+      <Table
+        layout="stack"
+        head={['Name', 'Phone']}
+        rows={[['Ana', '02 1234 5678']]}
+      />
+    );
+    const terms = [...container.querySelectorAll('dl dt')].map(
+      (d) => d.textContent
+    );
+    const values = [...container.querySelectorAll('dl dd')].map(
+      (d) => d.textContent
+    );
+    expect(terms).toEqual(['Name', 'Phone']);
+    expect(values).toEqual(['Ana', '02 1234 5678']);
   });
 });

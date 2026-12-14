@@ -25,11 +25,37 @@ export function Empty({ children }: { children: ReactNode }) {
   return <p className="py-2 text-sm text-muted-foreground">{children}</p>;
 }
 
-/** A plain table: header keys in the Key style, hairlines between rows. */
-export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
-  return (
-    <div className="-mx-5 overflow-x-auto">
-      <table className="w-full min-w-xl border-collapse text-sm">
+/**
+ * A plain table: header keys in the Key style, hairlines between rows.
+ * - default: keeps a readable width and scrolls sideways on small screens
+ * - fit: a short table that never needs to scroll
+ * - stack: below 1024px each row becomes label and value pairs instead,
+ *   for tables too wide to read by scrolling (people, with phone and email)
+ */
+export function Table({
+  head,
+  rows,
+  layout,
+}: {
+  head: string[];
+  rows: ReactNode[][];
+  layout?: 'fit' | 'stack';
+}) {
+  const table = (
+    <div
+      className={
+        layout === 'stack'
+          ? '-mx-5 hidden overflow-x-auto lg:block'
+          : '-mx-5 overflow-x-auto'
+      }
+    >
+      <table
+        className={
+          layout === 'fit'
+            ? 'w-full border-collapse text-sm'
+            : 'w-full min-w-xl border-collapse text-sm'
+        }
+      >
         <thead>
           <tr>
             {head.map((h) => (
@@ -56,6 +82,26 @@ export function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
         </tbody>
       </table>
     </div>
+  );
+  if (layout !== 'stack') return table;
+  return (
+    <>
+      {table}
+      <ul className="divide-y divide-border lg:hidden">
+        {rows.map((row, i) => (
+          <li key={i} className="py-3">
+            <dl className="grid grid-label-value gap-x-6 gap-y-1.5 text-sm">
+              {row.map((cell, j) => (
+                <div key={j} className="contents">
+                  <dt className="text-muted-foreground">{head[j]}</dt>
+                  <dd className="min-w-0">{cell}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 

@@ -37,6 +37,7 @@ export default async function BuildingPage({ params }: Props) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Section title="Operating hours">
           <Table
+            layout="fit"
             head={['Day', 'Hours']}
             rows={facility.hours.map((h) => [
               h.day,

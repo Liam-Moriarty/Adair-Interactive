@@ -23,6 +23,7 @@ const Email = ({ e }: { e: string }) => (
 function WardenTable({ wardens }: { wardens: Warden[] }) {
   return (
     <Table
+      layout="stack"
       head={[
         'Position',
         'Name',
@@ -87,6 +88,7 @@ export default async function PeoplePage({ params }: Props) {
       <Section title="Tenants">
         {detail.tenants.length ? (
           <Table
+            layout="stack"
             head={['Business', 'Level or unit', 'Contact', 'Phone', 'Email']}
             rows={detail.tenants.map((t) => [
               <span key="n" className="font-medium">
@@ -106,6 +108,7 @@ export default async function PeoplePage({ params }: Props) {
       <Section title="Site contacts">
         {detail.contacts.length ? (
           <Table
+            layout="stack"
             head={['Name', 'Position', 'Department', 'Phone', 'Email']}
             rows={detail.contacts.map((c) => [
               <span key="n" className="font-medium">
