@@ -1,10 +1,7 @@
 import { cn } from '@/lib/utils';
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
-import { checksMet, siteState, type SuburbGroup } from '../logic';
+import { checksMet, siteState } from '../logic';
 import { CHECK_LABELS, STATE_LABELS, StatusMark } from './marks';
-
-export const suburbAnchor = (suburb: string) =>
-  `suburb-${suburb.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 const CHECK_SHORT = {
   diagram: 'Diagram',
@@ -54,8 +51,8 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
           {site.name}
         </a>
         <p className="text-sm text-muted-foreground">
-          {site.address.street.replace(/\n/g, ', ')} · Site{' '}
-          <span className="tabular-nums">{site.id}</span>
+          {site.address.street.replace(/\n/g, ', ')}, {site.address.suburb} ·
+          Site <span className="tabular-nums">{site.id}</span>
           <span className="sr-only">. {summary(site)}</span>
         </p>
       </div>
@@ -83,31 +80,12 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
 }
 
 type SiteListProps = {
-  groups: SuburbGroup[];
-  showGroups: boolean;
+  sites: Site[];
   selectedId: number | null;
   onSelect: (id: number) => void;
 };
 
-export function SiteList({
-  groups,
-  showGroups,
-  selectedId,
-  onSelect,
-}: SiteListProps) {
-  const rows = (sites: Site[]) => (
-    <ul>
-      {sites.map((site) => (
-        <SiteRow
-          key={site.id}
-          site={site}
-          selected={site.id === selectedId}
-          onSelect={onSelect}
-        />
-      ))}
-    </ul>
-  );
-
+export function SiteList({ sites, selectedId, onSelect }: SiteListProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-border bg-surface">
       <div
@@ -121,30 +99,16 @@ export function SiteList({
           </span>
         ))}
       </div>
-      {showGroups
-        ? groups.map((group) => (
-            <section
-              key={group.suburb}
-              aria-labelledby={suburbAnchor(group.suburb)}
-            >
-              <h2
-                id={suburbAnchor(group.suburb)}
-                className="flex items-baseline gap-3 border-b border-border px-4 pt-4 pb-2 font-display text-headline font-semibold"
-              >
-                {group.suburb}
-                <span className="font-sans text-sm font-normal text-muted-foreground tabular-nums">
-                  {group.sites.length}{' '}
-                  {group.sites.length === 1 ? 'site' : 'sites'}
-                </span>
-              </h2>
-              {rows(group.sites)}
-            </section>
-          ))
-        : rows(
-            groups
-              .flatMap((g) => g.sites)
-              .sort((a, b) => a.name.localeCompare(b.name, 'en-AU'))
-          )}
+      <ul>
+        {sites.map((site) => (
+          <SiteRow
+            key={site.id}
+            site={site}
+            selected={site.id === selectedId}
+            onSelect={onSelect}
+          />
+        ))}
+      </ul>
     </div>
   );
 }

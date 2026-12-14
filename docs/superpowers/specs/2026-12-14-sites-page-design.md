@@ -23,7 +23,7 @@ where. Then they take the answer out as a spreadsheet, or open a site.
   N-04).
 - Find a site by name or site ID (US-07, N-01).
 - Show only incomplete, complete or no-data sites (N-02).
-- See sites grouped by suburb (new, N-05).
+- See every site in one list in name order (N-05 was dropped on 15 Dec 2026).
 - See a site's details beside the list without leaving the page (new, N-06),
   and open the site (US-10).
 - Export the sites on screen as CSV (US-08, N-03).
@@ -156,9 +156,9 @@ sites with data that are missing it.
 ### Site list
 
 - A header with the keys Site, Diagram, Manual, Training.
-- A heading per suburb with the number of its sites listed.
-- Rows in name order within a suburb. A row holds the site's name, then
-  "street · Site 10388", then the three marks under their keys. Each mark has
+- One list of every site in name order, with no suburb headings (changed
+  15 Dec 2026 by the project owner, to match the current portal). A row holds the site's name, then
+  "street, suburb · Site 10388", then the three marks under their keys. Each mark has
   a text equivalent such as "Emergency manual: missing".
 - Clicking anywhere on a row selects the site; for the keyboard, the name
   is the link that does it. The selected row has a Canvas
@@ -216,8 +216,7 @@ The page has one view at a time:
 
 ## Export
 
-Exports every site in the current view and search, in list order, whichever
-suburb is in view. The file is made in the browser.
+Exports every site in the current view and search, in list order. The file is made in the browser.
 
 - **File name:** `adair-sites-2026-12-14.csv`, with the day's date.
 - **Columns:** ID, Description, Address, City, State, Postal Code, Country,
@@ -250,11 +249,8 @@ The prototype can show the first three on demand with `?simulate=loading`,
 
 The extra parts appear only when they help:
 
-- With fewer than 8 sites there are no totals, search, chips or suburb
-  headings: only the sentence, a flat list in name order, the panel and
-  Export.
-- With 8 or more sites that are all in one suburb, the suburb headings are left
-  out and the list is flat.
+- With fewer than 8 sites there are no totals, search or chips: only the
+  sentence, the list, the panel and Export.
 
 ## Responsive
 
@@ -275,8 +271,6 @@ WCAG 2.2 AA, as in `DESIGN.md`. For this page in particular:
 - The list is a real table or list with headings; each mark has its text
   equivalent; the selected row is marked as current.
 - The result sentence and the export message are announced when they change.
-- Moving to a suburb moves focus as well as the scroll position.
-- With reduced motion, scrolling to a suburb is instant.
 
 ## Data
 
@@ -330,7 +324,7 @@ The mock data is invented and has the real proportions (counts only):
 | US-10 (list part) | "Open site" and the placeholder page |
 | N-02              | State chips                          |
 | N-04 (new)        | Check totals as filters              |
-| N-05 (new)        | Suburb groups                        |
+| N-05 (dropped)    | (suburb groups removed 15 Dec)       |
 | N-06 (new)        | Site panel                           |
 
 N-04, N-05 and N-06 come from the layout the project owner chose. Their data
@@ -348,10 +342,8 @@ this design is approved.
 3. **No Help or Account control** until their stories are validated.
 4. **The CSV gains five columns, not two:** the three checks as well as the
    score and the state, because the page now shows each check.
-5. **Fewer than 8 sites** is where the totals, search, chips and index drop
-   away.
-6. **The order is fixed:** suburbs A to Z, names A to Z within a suburb. There
-   is no sort control.
+5. **Fewer than 8 sites** is where the totals, search and chips drop away.
+6. **The order is fixed:** names A to Z. There is no sort control.
 7. **A row shows the three marks, not the state word.** US-05a has each site
    show COMPLETED or INCOMPLETE. Here the word is in the panel and in the
    chips, as in the chosen sketch; a row has no room for it beside the marks.

@@ -4,7 +4,6 @@ import type { Site } from '@/lib/data/types';
 import {
   checksMet,
   filterSites,
-  groupBySuburb,
   inView,
   matchesSearch,
   missingCounts,
@@ -107,32 +106,23 @@ describe('counts on the sample portfolio', () => {
   });
 });
 
-describe('sortSites and groupBySuburb', () => {
-  const a = site({
-    id: 1,
-    name: 'Zeta Park',
-    address: { ...site().address, suburb: 'Albion Park' },
-  });
-  const b = site({
-    id: 2,
-    name: 'Alpha Park',
-    address: { ...site().address, suburb: 'Albion Park' },
-  });
-  const c = site({
-    id: 3,
-    name: 'Beta Park',
-    address: { ...site().address, suburb: 'Alexandria' },
-    checks: missingTraining.checks,
-  });
-
-  it('orders by suburb, then by name', () => {
-    expect(sortSites([c, a, b]).map((s) => s.id)).toEqual([2, 1, 3]);
-  });
-
-  it('groups by suburb with how many need work', () => {
-    expect(groupBySuburb([c, a, b])).toEqual([
-      { suburb: 'Albion Park', sites: [b, a], needsWork: 0 },
-      { suburb: 'Alexandria', sites: [c], needsWork: 1 },
-    ]);
+describe('sortSites', () => {
+  it('orders by name only, whatever the suburb', () => {
+    const a = site({
+      id: 1,
+      name: 'Zeta Park',
+      address: { ...site().address, suburb: 'Albion Park' },
+    });
+    const b = site({
+      id: 2,
+      name: 'Alpha Park',
+      address: { ...site().address, suburb: 'Yennora' },
+    });
+    const c = site({
+      id: 3,
+      name: 'Beta Park',
+      address: { ...site().address, suburb: 'Alexandria' },
+    });
+    expect(sortSites([a, b, c]).map((s) => s.id)).toEqual([2, 3, 1]);
   });
 });

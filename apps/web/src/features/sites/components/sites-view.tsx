@@ -5,7 +5,6 @@ import type { CheckKey, Site } from '@/lib/data/types';
 import { csvFileName, sitesToCsv } from '../csv';
 import {
   filterSites,
-  groupBySuburb,
   missingCounts,
   missingView,
   stateCounts,
@@ -62,9 +61,6 @@ export function SitesView({ sites, initial }: SitesViewProps) {
     () => filterSites(sites, view, query),
     [sites, view, query]
   );
-  const groups = useMemo(() => groupBySuburb(visible), [visible]);
-  const showGroups =
-    !small && new Set(sites.map((s) => s.address.suburb)).size > 1;
 
   const chosen = visible.find((s) => s.id === state.site) ?? null;
   // No site is selected until the person chooses one.
@@ -238,8 +234,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         >
           <div ref={listRef} className="min-w-0">
             <SiteList
-              groups={groups}
-              showGroups={showGroups}
+              sites={visible}
               selectedId={selected?.id ?? null}
               onSelect={selectSite}
             />

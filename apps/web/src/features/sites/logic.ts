@@ -101,26 +101,7 @@ export function withData(sites: readonly Site[]): number {
 
 const collator = new Intl.Collator('en-AU', { sensitivity: 'base' });
 
+/** One list in name order, as the current portal shows it. */
 export function sortSites(sites: readonly Site[]): Site[] {
-  return [...sites].sort(
-    (a, b) =>
-      collator.compare(a.address.suburb, b.address.suburb) ||
-      collator.compare(a.name, b.name)
-  );
-}
-
-export type SuburbGroup = { suburb: string; sites: Site[]; needsWork: number };
-
-export function groupBySuburb(sites: readonly Site[]): SuburbGroup[] {
-  const groups: SuburbGroup[] = [];
-  for (const s of sortSites(sites)) {
-    let group = groups.at(-1);
-    if (group?.suburb !== s.address.suburb) {
-      group = { suburb: s.address.suburb, sites: [], needsWork: 0 };
-      groups.push(group);
-    }
-    group.sites.push(s);
-    if (siteState(s) === 'incomplete') group.needsWork += 1;
-  }
-  return groups;
+  return [...sites].sort((a, b) => collator.compare(a.name, b.name));
 }

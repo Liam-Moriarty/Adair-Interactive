@@ -56,3 +56,28 @@ describe('SitesView on a wide screen', () => {
     ).toBeNull();
   });
 });
+
+describe('SitesView list', () => {
+  it('shows every site in one list in name order, with no suburb headings', () => {
+    render(<SitesView sites={sites} initial={ALL} />);
+    expect(screen.queryByRole('heading', { name: /Albion Park/ })).toBeNull();
+    const names = screen
+      .getAllByRole('link')
+      .map((a) => a.textContent ?? '')
+      .filter((t) => sites.some((s) => s.name === t));
+    expect(names).toHaveLength(222);
+    expect(names).toEqual(
+      [...names].sort((a, b) =>
+        a.localeCompare(b, 'en-AU', { sensitivity: 'base' })
+      )
+    );
+  });
+});
+
+describe('SitesView rows', () => {
+  it('show the suburb with the street, now that there are no suburb headings', () => {
+    render(<SitesView sites={sites} initial={ALL} />);
+    const row = screen.getByRole('link', { name: target.name }).closest('li')!;
+    expect(row.textContent).toContain(target.address.suburb);
+  });
+});

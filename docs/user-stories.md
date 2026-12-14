@@ -138,7 +138,7 @@ that the data they need exists.
 | N-02 | As a client owner, I filter the list to the sites that are not complete, or to one score                   | `HAR #24–#245`: a score from 0 to 3 for 215 sites  | Data validated; approved 14 Dec               |
 | N-03 | As a client owner, the spreadsheet I download holds the sites I am looking at (search and filters applied) | `HAR #23`, `#24–#245`; today it ignores the search | Data validated; approved 14 Dec               |
 | N-04 | As a client owner, I see how many sites are missing each check and show only those sites                   | `HAR #24–#245` (a result per check, decision 4)    | Added with the chosen layout; approved 14 Dec |
-| N-05 | As a client owner, I see my sites grouped by suburb (the suburb index was removed 15 Dec)                  | `HAR #23`: every site has a suburb                 | Added with the chosen layout; approved 14 Dec |
+| N-05 | Dropped 15 Dec: sites are no longer grouped by suburb; one list in name order, as in the current portal    | `HAR #23`: every site has a suburb                 | Dropped by the project owner, 15 Dec          |
 | N-06 | As a client owner, I see a site's details beside the list without leaving the page                         | `HAR #23`, `#24–#245`                              | Added with the chosen layout; approved 14 Dec |
 
 Built in without a story of their own, as asked in the brief:
