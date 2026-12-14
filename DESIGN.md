@@ -14,7 +14,7 @@ colors:
   ink: '#12203D'
   ink-muted: '#47526A'
   ink-subtle: '#5D677F'
-  canvas: '#F5F6F9'
+  canvas: '#F8F9FB'
   surface: '#FFFFFF'
   surface-sunken: '#ECEEF3'
   surface-inverse: '#12203D'
@@ -24,8 +24,8 @@ colors:
   control-border: '#7D859C'
   positive: '#1B7447'
   positive-soft: '#E4F2EA'
-  critical: '#BE2A22'
-  critical-soft: '#FBEAE8'
+  critical: '#B4233A'
+  critical-soft: '#FBE9EC'
 
 typography:
   display:
@@ -247,10 +247,11 @@ job.
 ### Attention
 
 - **Adair Orange** (`attention`, #F26222): the colour of what needs the
-  client's attention: a missing or out-of-date check, a count of sites that
-  need work. Used as a fill or a mark on white or on navy.
+  client's attention. It is the fill of the "missing" mark, so a check that is
+  missing or out of date is the strongest thing in a row. Used only as a
+  filled shape, on Surface, Canvas or navy.
 - **Orange Ink** (`attention-ink`, #B03C0B): the same hue, dark enough to
-  read. Used for words and small icons that carry the attention meaning.
+  read. Used for words and line icons that carry the attention meaning.
 - **Orange Wash** (`attention-soft`, #FDEEE5): the background of an
   "Incomplete" badge and of an inline warning.
 
@@ -262,7 +263,7 @@ job.
   column headings and helper text.
 - **Subtle Ink** (`ink-subtle`, #5D677F): placeholders and the least
   important text. It still passes for body text on every light surface.
-- **Canvas** (`canvas`, #F5F6F9): the page behind the content, and a row on
+- **Canvas** (`canvas`, #F8F9FB): the page behind the content, and a row on
   hover.
 - **Surface** (`surface`, #FFFFFF): content sheets, the top bar, inputs,
   popovers.
@@ -278,8 +279,9 @@ job.
 
 - **Positive** (`positive` #1B7447, `positive-soft` #E4F2EA): a check that is
   met, the "Complete" badge, a success message.
-- **Critical** (`critical` #BE2A22, `critical-soft` #FBEAE8): errors and
-  destructive actions only. It is not a compliance state today.
+- **Critical** (`critical` #B4233A, `critical-soft` #FBE9EC): errors and
+  destructive actions only. It is not a compliance state today. A cool
+  crimson, so it is never mistaken for Orange Ink.
 
 ### Named Rules
 
@@ -288,13 +290,17 @@ needs attention". Navy is ink. A colour never does another colour's job, so
 orange is never a button and purple is never a warning.
 
 **The Orange Is Never Text Rule.** Adair Orange measures 3.2:1 on white, which
-is enough for a shape and not enough for words. Words and small icons use
-Orange Ink. Adair Orange never sits on Canvas, where it measures 2.97:1 and
-falls just short of the 3:1 a shape needs; it sits on Surface or on navy.
+is enough for a filled shape and not enough for words or thin lines. Words and
+line icons use Orange Ink. Adair Orange is not placed on the Orange Wash,
+where it measures 2.8:1.
 
 **The Signal Pair Rule.** No state is shown by colour alone. A met check is a
-green circle with a tick and the word; a missing check is an orange mark with
-its own shape and the word.
+green ring with a tick and the word; a missing check is a filled orange disc
+with an exclamation mark and the word.
+
+**The Loudest Mark Rule.** The mark for what is missing is filled; the mark
+for what is fine is an outline. On a list of hundreds of sites the eye should
+land on the gaps.
 
 **The Flat Colour Rule.** No gradients, no tints of purple, no coloured
 shadows. Hover and selected states use the neutral surfaces.
@@ -304,19 +310,20 @@ shadows. Hover and selected states use the neutral surfaces.
 Measured with the WCAG 2.2 formula. Text needs 4.5:1; shapes and control
 outlines need 3:1.
 
-| Foreground       | On                            | Ratio              | Passes for |
-| ---------------- | ----------------------------- | ------------------ | ---------- |
-| `on-primary`     | `primary` / hover / pressed   | 10.0 / 12.2 / 14.5 | text       |
-| `ink`            | `surface` / `canvas`          | 16.2 / 15.0        | text       |
-| `ink-muted`      | `surface` / `canvas`          | 7.8 / 7.2          | text       |
-| `ink-subtle`     | `surface` / `surface-sunken`  | 5.7 / 4.9          | text       |
-| `primary`        | `surface` / `canvas`          | 10.0 / 9.3         | text       |
-| `attention-ink`  | `surface` / `attention-soft`  | 6.0 / 5.3          | text       |
-| `positive`       | `surface` / `positive-soft`   | 5.8 / 5.0          | text       |
-| `critical`       | `surface` / `critical-soft`   | 5.9 / 5.1          | text       |
-| `on-inverse`     | `surface-inverse`             | 16.2               | text       |
-| `attention`      | `surface` / `surface-inverse` | 3.2 / 5.0          | shapes     |
-| `control-border` | `surface` / `canvas`          | 3.7 / 3.4          | outlines   |
+| Foreground       | On                                       | Ratio              | Passes for    |
+| ---------------- | ---------------------------------------- | ------------------ | ------------- |
+| `on-primary`     | `primary` / hover / pressed              | 10.0 / 12.2 / 14.5 | text          |
+| `ink`            | `surface` / `canvas`                     | 16.2 / 15.3        | text          |
+| `ink-muted`      | `surface` / `canvas`                     | 7.8 / 7.4          | text          |
+| `ink-subtle`     | `surface` / `surface-sunken`             | 5.7 / 4.9          | text          |
+| `primary`        | `surface` / `canvas`                     | 10.0 / 9.5         | text          |
+| `attention-ink`  | `surface` / `attention-soft`             | 6.0 / 5.3          | text          |
+| `positive`       | `surface` / `positive-soft`              | 5.8 / 5.0          | text          |
+| `critical`       | `surface` / `critical-soft`              | 6.5 / 5.5          | text          |
+| `on-inverse`     | `surface-inverse`                        | 16.2               | text          |
+| `attention`      | `surface` / `canvas` / `surface-inverse` | 3.21 / 3.05 / 5.04 | filled shapes |
+| `ink`            | `attention` (the mark inside the disc)   | 5.0                | shapes        |
+| `control-border` | `surface` / `canvas`                     | 3.7 / 3.5          | outlines      |
 
 ## Typography
 
@@ -409,9 +416,9 @@ Crisp, with small corners: closer to a sign than to a bubble.
   popovers and dialogs; full (`rounded.full`) for filter chips and status
   marks.
 - **Borders:** 1px. Hairline for structure, Control Border for controls.
-- **Status marks** are circles, 20px in rows and 16px inside badges: a filled
-  circle with a tick (met), a circle with an exclamation mark (missing), a
-  dashed circle (no data).
+- **Status marks** are 20px circles: a ring with a tick (met), a filled disc
+  with an exclamation mark (missing), a dashed ring (no data). Three shapes
+  that stay distinct without colour.
 - **Icons:** Lucide, outline, 1.75px stroke, 16px in rows and 20px in
   controls. An icon sits next to a word. Only search, close and menu may stand
   alone, each with an accessible name.
@@ -481,9 +488,11 @@ The three checks behind a site's score are always shown in the same order and
 with the same marks, wherever they appear. A legend names them once per
 screen.
 
-- **Met:** a filled `positive` circle with a white tick.
-- **Missing:** an `attention-ink` circle outline with an exclamation mark.
-- **No data:** a dashed `ink-subtle` circle.
+- **Met:** a `positive` ring with a `positive` tick, 1.75px stroke. Quiet on
+  purpose.
+- **Missing:** a filled `attention` disc with an `ink` exclamation mark. The
+  word beside it is Orange Ink in Label weight.
+- **No data:** a dashed `ink-subtle` ring.
 
 Each mark has a text equivalent ("Evacuation diagram: met") for screen
 readers, and a visible word wherever space allows.
@@ -491,11 +500,13 @@ readers, and a visible word wherever space allows.
 ### State badges
 
 A small label for a whole site's state: Label type, `rounded.sm`, 2px by 8px
-padding, with a 16px status mark before the word.
+padding, with a 16px line icon before the word. The icon takes the badge's
+text colour; the filled orange disc is not used inside a badge.
 
-- **Complete** (`badge-complete`): Positive on its wash.
-- **Incomplete** (`badge-incomplete`): Orange Ink on Orange Wash.
-- **No data** (`badge-no-data`): Muted Ink on Sunken, with a dashed mark.
+- **Complete** (`badge-complete`): Positive on its wash, with a ticked ring.
+- **Incomplete** (`badge-incomplete`): Orange Ink on Orange Wash, with an
+  exclamation mark in a ring.
+- **No data** (`badge-no-data`): Muted Ink on Sunken, with a dashed ring.
 
 ### Navigation
 
@@ -559,7 +570,8 @@ happened, and one action.
   the large "Ai" mark, solid colour-filled site cards, brown photo overlays,
   text set in capitals, or orange buttons with white text.
 - **Don't** colour a whole row, card or page by status.
-- **Don't** use Adair Orange for text, or place it on Canvas.
+- **Don't** use Adair Orange for text or thin lines, or place it on the
+  Orange Wash.
 - **Don't** use gradients, purple tints, glows or decorative shadows.
 - **Don't** use emoji, stock photographs or illustrations as decoration.
 - **Don't** put a grid of interchangeable cards where a list would do.
