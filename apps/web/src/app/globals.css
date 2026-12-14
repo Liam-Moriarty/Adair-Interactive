@@ -134,6 +134,17 @@
     @media (min-width: 1536px) {
       grid-template-columns: 13.5rem minmax(0, 1fr) 26rem;
     }
+
+    /* Small or single-suburb portfolios have no index column. */
+    &.no-index {
+      @media (min-width: 1280px) {
+        grid-template-columns: minmax(0, 1fr) 22.5rem;
+      }
+
+      @media (min-width: 1536px) {
+        grid-template-columns: minmax(0, 1fr) 26rem;
+      }
+    }
   }
 }
 

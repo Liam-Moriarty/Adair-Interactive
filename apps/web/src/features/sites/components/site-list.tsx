@@ -137,7 +137,11 @@ export function SiteList({
               {rows(group.sites)}
             </section>
           ))
-        : rows(groups.flatMap((g) => g.sites))}
+        : rows(
+            groups
+              .flatMap((g) => g.sites)
+              .sort((a, b) => a.name.localeCompare(b.name, 'en-AU'))
+          )}
     </div>
   );
 }

@@ -12,7 +12,11 @@ import {
   withData,
   type View,
 } from '../logic';
-import { sitesUrlSearch, type SitesUrlState } from '../url-state';
+import {
+  parseSitesUrl,
+  sitesUrlSearch,
+  type SitesUrlState,
+} from '../url-state';
 import { CheckTotals } from './check-totals';
 import { StatusMark } from './marks';
 import { SiteList, suburbAnchor } from './site-list';
@@ -37,7 +41,8 @@ function downloadCsv(sites: Site[]) {
   link.href = url;
   link.download = csvFileName(new Date());
   link.click();
-  URL.revokeObjectURL(url);
+  // Safari needs the URL a moment after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 type SitesViewProps = { sites: Site[]; initial: SitesUrlState };
@@ -66,6 +71,13 @@ export function SitesView({ sites, initial }: SitesViewProps) {
   const chosen = visible.find((s) => s.id === state.site) ?? null;
   const selected = chosen ?? (wide ? (visible[0] ?? null) : null);
 
+  // A chosen site that drops out of the result is forgotten, so clearing the
+  // search later does not jump the panel back to it.
+  // (Adjusting state during render, as React recommends over an effect.)
+  if (state.site !== null && chosen === null) {
+    setState((prev) => ({ ...prev, site: null }));
+  }
+
   // Keep the address bar in step, so a view can be bookmarked and shared.
   useEffect(() => {
     const search = sitesUrlSearch(state);
@@ -77,6 +89,27 @@ export function SitesView({ sites, initial }: SitesViewProps) {
       );
     }
   }, [state]);
+
+  // The browser's Back button closes a panel opened on a narrow screen.
+  useEffect(() => {
+    const onPopState = () =>
+      setState(parseSitesUrl(new URLSearchParams(window.location.search)));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // After "Back to sites", return focus to the site's row.
+  const returnFocusTo = useRef<number | null>(null);
+  useEffect(() => {
+    const id = returnFocusTo.current;
+    if (id === null || state.site !== null) return;
+    returnFocusTo.current = null;
+    const link = listRef.current?.querySelector<HTMLElement>(
+      `a[href="?site=${id}"]`
+    );
+    link?.scrollIntoView?.({ block: 'center' });
+    link?.focus({ preventScroll: true });
+  });
 
   // Mark the suburb whose group is at the top of the list as current.
   useEffect(() => {
@@ -121,12 +154,33 @@ export function SitesView({ sites, initial }: SitesViewProps) {
     heading?.focus({ preventScroll: true });
   }, []);
 
+  const selectSite = (id: number) => {
+    // On a narrow screen the panel replaces the list, so it gets its own
+    // history entry for the Back button to close.
+    if (wide === false) {
+      window.history.pushState(
+        null,
+        '',
+        `${window.location.pathname}${sitesUrlSearch({ ...state, site: id })}`
+      );
+    }
+    update({ site: id });
+  };
+
+  const closePanel = () => {
+    returnFocusTo.current = state.site;
+    update({ site: null });
+  };
+
+  const sitesWord = (n: number) => `${n} ${n === 1 ? 'site' : 'sites'}`;
   const filtered = view !== 'all' || query.trim() !== '';
   const sentence = filtered
-    ? `Showing ${visible.length} of ${sites.length} sites`
+    ? `Showing ${visible.length} of ${sitesWord(sites.length)}`
     : counts.incomplete
-      ? `${sites.length} sites, ${counts.incomplete} with a check missing`
-      : `${sites.length} ${sites.length === 1 ? 'site' : 'sites'}, all complete`;
+      ? `${sitesWord(sites.length)}, ${counts.incomplete} with a check missing`
+      : counts['no-data']
+        ? `${sitesWord(sites.length)}, ${counts['no-data']} with no compliance data`
+        : `${sitesWord(sites.length)}, all complete`;
 
   const onExport = () => {
     downloadCsv(visible);
@@ -134,7 +188,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
   };
 
   // Below 1024px a chosen site's panel replaces the list.
-  const panelOnly = !wide && chosen !== null;
+  const panelOnly = wide === false && chosen !== null;
 
   return (
     <div>
@@ -216,9 +270,9 @@ export function SitesView({ sites, initial }: SitesViewProps) {
           onShowAll={() => update({ view: 'all', q: '' })}
         />
       ) : panelOnly && chosen ? (
-        <SitePanel site={chosen} onBack={() => update({ site: null })} />
+        <SitePanel site={chosen} onBack={closePanel} />
       ) : (
-        <div className="sites-layout pb-12">
+        <div className={`sites-layout pb-12${showGroups ? '' : ' no-index'}`}>
           {showGroups && (
             <div className="hidden self-start xl:sticky xl:top-20 xl:block">
               <SuburbIndex
@@ -238,7 +292,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
               groups={groups}
               showGroups={showGroups}
               selectedId={selected?.id ?? null}
-              onSelect={(id) => update({ site: id })}
+              onSelect={selectSite}
             />
           </div>
           {wide && selected && (

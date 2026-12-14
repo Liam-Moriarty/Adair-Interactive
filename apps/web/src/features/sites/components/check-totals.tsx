@@ -35,7 +35,7 @@ export function CheckTotals({
               'group flex flex-col gap-1 border-b border-border px-5 pt-3 pb-3.5 text-left transition-colors last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0',
               'focus-visible:-outline-offset-4 disabled:cursor-default',
               pressed
-                ? 'bg-inverse text-inverse-foreground'
+                ? 'bg-inverse text-inverse-foreground focus-visible:outline-inverse-foreground'
                 : 'hover:bg-background'
             )}
           >

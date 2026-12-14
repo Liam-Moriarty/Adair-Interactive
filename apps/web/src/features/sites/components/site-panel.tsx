@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
 import { checksMet, siteState } from '../logic';
@@ -63,6 +66,14 @@ export function CheckLines({ site }: { site: Site }) {
 type SitePanelProps = { site: Site; onBack?: () => void };
 
 export function SitePanel({ site, onBack }: SitePanelProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  // Where the panel replaces the list, move focus to it so keyboard and
+  // screen reader users land on what they opened.
+  const replacesList = onBack !== undefined;
+  useEffect(() => {
+    if (replacesList) heading.current?.focus();
+  }, [replacesList, site.id]);
+
   return (
     <section
       aria-label="Site details"
@@ -81,7 +92,11 @@ export function SitePanel({ site, onBack }: SitePanelProps) {
       <p className="font-display text-key text-muted-foreground uppercase">
         Site <span className="tabular-nums">{site.id}</span>
       </p>
-      <h2 className="mt-1 font-display text-headline font-semibold">
+      <h2
+        ref={heading}
+        tabIndex={-1}
+        className="mt-1 font-display text-headline font-semibold focus:outline-none"
+      >
         {site.name}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{fullAddress(site)}</p>
