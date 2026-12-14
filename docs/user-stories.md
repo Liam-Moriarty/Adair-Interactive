@@ -1,0 +1,188 @@
+# User stories: validation against the current portal
+
+**Screen covered:** Sites page (the first screen of the prototype) ·
+**Checked:** 2026-12-14 · **Decision:** waiting for the project owner's
+go-ahead
+
+Every user story is checked against what the current portal really does before
+any code is written for it. Only stories marked **Validated** get built.
+
+| Status           | Means                                                   | What happens next                        |
+| ---------------- | ------------------------------------------------------- | ---------------------------------------- |
+| **Validated**    | The current portal does this, and the evidence shows it | Can be built once approved               |
+| **Inaccurate**   | The story says something the evidence contradicts       | A correction is proposed; wait for a yes |
+| **Unverifiable** | Cannot be seen from the browser with the login we have  | Ask the project owner; nothing is built  |
+
+No customer, site, address or person values appear in this document. Figures
+are counts only.
+
+## Where the evidence comes from
+
+| Reference     | What it is                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| `report §n`   | Section n of `report.md`, the reverse-engineering report of the Sites page (14 Dec 2026) |
+| `HAR #n`      | Entry n (counting from 0) of `portal.har`, the network capture behind the report         |
+| `page source` | The Sites page's own HTML and inline script, as captured in `HAR #0`                     |
+| `vault 9 Dec` | The read-only walk-through notes of 9 Dec 2026 ("Adair Interactive portal" notes)        |
+| `ev_…`        | An evidence ID from the REA tool                                                         |
+
+`portal.har` holds real customer data. It stays on the local machine and is
+ignored by git.
+
+The counts quoted from the capture were recomputed from `portal.har` on 14 Dec
+and match the report: 222 sites, the score and status-code table in
+`report §6`, and one compliance call per site.
+
+Not rechecked here: the contents of the CSV file. The capture holds the
+download's headers (`HAR #248`) but not its body, so the column list and the
+record count rest on `report §3.3` and `report §5`.
+
+## Sites page stories from the vault
+
+IDs are the vault's (`US-…` from "Adair portal - User stories (current)", with
+the role card in brackets). `US-05` and `US-06` are split into parts because
+their parts have different outcomes.
+
+| ID                        | Story                                                                                                                               | Status           | Evidence                                                           | Notes                                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| US-05a (OWN-05)           | As a client owner, I see every site with its site ID, name, address, score out of 3, COMPLETED or INCOMPLETE, and its site managers | **Validated**    | `report §3.1`, `§3.2`, `§6`; page source; `HAR #23`, `#24–#245`    | 222 sites. COMPLETED shows only at 3 of 3 (46 sites). Details below                                     |
+| US-05b (OWN-05)           | 3/3 shows green; anything less shows red or orange                                                                                  | **Inaccurate**   | `report §6`; `HAR #24–#245`; vault note "Adair branding - Colours" | The colour follows a separate status code from the server, not the score. Correction below              |
+| US-05c (OWN-05)           | All sites load on one page; no paging                                                                                               | **Validated**    | `report §4` row 6; `HAR #23`                                       | True for 222 sites. The page asks for 250 per page, so a larger client would get pages (never seen run) |
+| US-06a (OWN-06)           | The score is out of three fixed checks                                                                                              | **Validated**    | `report §6`; page source                                           | "/3" is fixed in the page; the server sends a count from 0 to 3                                         |
+| US-06b (OWN-06)           | The three checks are: evacuation diagram, emergency manual, training on time                                                        | **Unverifiable** | `vault 9 Dec` only                                                 | Not visible on the Sites page. Seen on a site's own page on 9 Dec; the recheck was blocked              |
+| US-07 (OWN-07, MGR-05)    | As a client user, I search my sites by name to find one building among hundreds                                                     | **Validated**    | `report §4` rows 1–3; page source; `HAR #246`                      | Matches the site name only. A successful name match is not in the capture yet. Details below            |
+| US-08 (OWN-08)            | As a client owner, I download my site list as a spreadsheet                                                                         | **Validated**    | `report §3.3`, `§5`; `HAR #248`                                    | A CSV file with 7 columns. It always holds every site. Details below                                    |
+| US-09 (MGR-04)            | As a site manager, I see only the sites I look after                                                                                | **Unverifiable** | None                                                               | Only a client owner login was studied                                                                   |
+| US-10 (OWN-09), list part | As a client owner, I open a site from the list                                                                                      | **Validated**    | page source; `HAR #472`                                            | Each site links to its own page. The page itself is the next screen. Details below                      |
+| TEN-02                    | As a tenant, I see whether my building is compliant                                                                                 | **Unverifiable** | None                                                               | No tenant login. Not part of the owner's Sites page                                                     |
+
+### Details
+
+**US-05a.** For each site the page shows the site ID, the name, the address
+(street, state and postcode; the suburb is in the data but not shown), the
+score, the word Completed or Incomplete, and the site managers' names.
+
+- Managers per site: none on 3 sites, otherwise 2 to 15 names. 55 different
+  people appear in total, and 7 of them are on 50 or more sites.
+- 7 sites come back with no compliance data at all. The page shows them as
+  "0/3 Incomplete".
+- Site names are long: typically about 55 characters, up to 106.
+
+**US-06b.** The Sites page data holds the count and nothing about which check
+is met. The three names were seen on a site's own page on 9 Dec. They are not
+in `report.md` or in the capture.
+
+**US-07.** A box "Search site name..." and a Search button. The server does the
+matching, on the site name only, after the button is pressed; nothing happens
+while typing. Searching a site number finds nothing, and an empty result shows
+"No Site Available". The capture's only search used a number, so a search that
+finds sites by name has not been observed yet.
+
+**US-08.** Columns: ID, Description (the site name), Address, City, State,
+Postal Code, Country. The file holds all 222 sites whatever is in the search
+box. It has no score, state or manager columns.
+
+**US-09.** The owner's view lists each site's managers, which fits the story.
+What a manager sees after signing in has never been observed.
+
+**US-10.** The site page was seen working on 9 Dec (`vault 9 Dec`) and returned
+a server error for the one site opened on 14 Dec (`report §3.4`). Both are
+recorded here; the page is validated when its screen comes up.
+
+### Proposed correction (US-05b)
+
+Replace "3/3 shows green and COMPLETED; less shows red or orange and
+INCOMPLETE" with:
+
+> A site is COMPLETED when its score is 3 of 3 and INCOMPLETE otherwise. The
+> current portal also colours each site by a separate status code from the
+> server; what that code means is not known.
+
+Below 3 of 3, the capture shows status code 2 on 110 sites, code 1 on 37,
+code 4 on 22 and no code on 7.
+
+The new portal shows the score and the COMPLETED / INCOMPLETE state in words.
+It does not reuse the old colour-per-status scheme, and it does not use the
+status code until its meaning is confirmed.
+
+## New stories (not in the current portal)
+
+Drafted from the improvements asked for in the task brief. The current portal
+has none of these, so they cannot be validated as features. What is checked is
+that the data they need exists.
+
+| ID   | Story                                                                                                      | Evidence that the data exists                      | Status                               |
+| ---- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------ |
+| N-01 | As a client user, I search by site ID as well as by name                                                   | `HAR #23`: every site has an ID and a name         | Data validated; story needs approval |
+| N-02 | As a client owner, I filter the list to the sites that are not complete, or to one score                   | `HAR #24–#245`: a score from 0 to 3 for 215 sites  | Data validated; story needs approval |
+| N-03 | As a client owner, the spreadsheet I download holds the sites I am looking at (search and filters applied) | `HAR #23`, `#24–#245`; today it ignores the search | Data validated; story needs approval |
+
+Built in without a story of their own, as asked in the brief:
+
+- Sites and their compliance arrive in one data call. Today the page makes one
+  call for the list and one more per site: 223 calls for 222 sites
+  (`report §7` row 3).
+- Everything shown is escaped. Today names are pasted into the page as raw HTML
+  (`report §7` row 5), and 22 of the 222 site names contain `&`, `<`, `>` or a
+  quote mark.
+- The CSV quotes its fields properly: 88 site names contain a comma and 11
+  addresses contain a line break.
+
+## Open questions for the project owner
+
+Nothing is built on these until they are answered.
+
+1. **What do status codes 1, 2 and 4 mean?** The server sets them and the
+   browser only shows a colour. The answer decides whether the list can show
+   urgency, such as overdue or due soon. Suggested: leave the status code out
+   of the prototype until the Adair Interactive administrator explains it.
+2. **Are the three checks really evacuation diagram, emergency manual and
+   training (US-06b)?** The page would explain the score in these words.
+   Suggested: confirm from the 9 Dec walk-through, or let the live check run.
+3. **Should the list show which of the three checks each site is missing?** The
+   current list cannot, because it only has a count. The per-check result
+   exists on each site's compliance report page. The answer changes the list
+   design and the shape of the mock data. Suggested: yes, once question 2 is
+   confirmed.
+4. **7 sites come back with no compliance data.** The current page shows them
+   as "0/3 Incomplete". Is that right, or are they "no data yet"? The answer
+   decides their label and their filter group. Suggested: show them as their
+   own "No data" state until the Adair Interactive administrator answers.
+5. **Manager and tenant views (US-09, TEN-02)** cannot be checked without those
+   logins. Suggested: build the owner's view only for now.
+6. **Should the CSV keep today's 7 columns, or also carry the score and the
+   COMPLETED / INCOMPLETE state?** Suggested: add both, so the export matches
+   the list.
+
+## Live check (14 Dec 2026)
+
+Planned, read only: three short searches on the Sites page and opening one
+site. The searches were a word typed in lower case, part of a word, and a word
+that would trip the possible search fault in `report §4` row 5. The aim was to
+observe a successful name match, confirm or rule out that fault, and recheck
+the site page.
+
+Outcome: **not run.** At 09:40 the portal answered the first page load with a
+redirect to its login page, three hours after the capture was made, so the
+session had most likely timed out. No search was sent and nothing was opened.
+The browser tab was left on the login page. Evidence: `ev_85979799…` (the
+attempt) and `ev_08a8e6ac…` (the tab afterwards).
+
+To finish it: sign in again in the debug browser, then rerun the check. It
+settles the gap noted on US-07, question 2, and the US-10 disagreement.
+
+## Also found, not a story
+
+- The page source holds a commented-out form for choosing a training frequency
+  (semi-annually or annually) that would post to the server. It is not shown on
+  the page, was never called and is not part of any story.
+- The list is ordered by site ID. It has no sorting or filtering controls.
+- The list and the compliance calls have no error handling: if a call fails,
+  the page keeps showing its loading spinner.
+
+## Not validated yet
+
+The vault's other 34 stories (US-01 to US-04 and US-11 to US-40) belong to
+other screens: sign-in and account, one site's pages, managers, documents,
+reports, knowledge base and help. Each is validated when its screen comes up.
+Nothing is built for them.
