@@ -258,9 +258,8 @@ in that form:
 
 - `apps/web`: Next.js 16 app (App Router, routes in `src/app`) styled with
   Tailwind CSS 4, with shadcn/ui components in `src/components/ui`. The
-  only app with code. Its landing page (`src/landing`) is a quick guide to
-  this template and repeats the README's setup, scripts and workflow: when you
-  change one, change the other.
+  only app with code: the Adair Interactive portal prototype. `/` sends the
+  visitor to `/sites`.
 - `apps/server`: placeholder, one comment line and no `package.json`, so not a
   workspace package. Don't build a server until something needs one (holding a
   secret, webhooks, HttpOnly-cookie auth); try RLS, Postgres functions and

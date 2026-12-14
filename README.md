@@ -39,8 +39,8 @@ npm install   # also installs the git hooks
 npm run dev       # web app on http://localhost:3000
 ```
 
-The page it opens is a quick guide to the repo, drawn as a blueprint: where
-everything lives, setup, scripts, the daily workflow and the rules.
+The app opens on the Sites page of the Adair Interactive client portal
+prototype, which runs on invented sample data.
 
 ## Setting up a new project
 
@@ -48,8 +48,9 @@ everything lives, setup, scripts, the daily workflow and the rules.
 - [ ] Set the stage line in [`CLAUDE.md`](CLAUDE.md).
 - [ ] Rename the root package in `package.json` (it's still
       `with-vite-react`).
-- [ ] Replace the landing page in `apps/web/src/landing` and the sample
-      `Header` and `Counter` components, with their tests.
+- [x] Replace the template's guide page in `apps/web`.
+- [ ] Replace the sample `Header` and `Counter` components in `packages/ui`,
+      with their tests.
 - [ ] Put local settings in `apps/web/.env.local` (git-ignored). See
       [Environment variables](#environment-variables).
 - [ ] For pull request previews, add the repository secrets `VERCEL_TOKEN`,
