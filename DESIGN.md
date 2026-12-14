@@ -544,6 +544,26 @@ managers, and the primary button. Below 1024px it replaces the list, with a
 Canvas fill and a 2px purple marker on the left edge
 (`selected-marker`), with `aria-current` on its link.
 
+### Site head
+
+The same on every tab of a site: "Back to Sites", the site ID in Key type,
+the name as the Display title, the address in Muted Ink, the state badge with
+"x of 3 checks met", and a secondary "Annual compliance report" button at the
+right (full width under the head below 768px).
+
+### Site tab row
+
+A `nav` of links under the site head, Nav type, Muted Ink; the current tab is
+Navy Ink with the 2px purple marker under it, like the top bar. Below 768px
+it scrolls sideways without a scrollbar.
+
+### Check lines
+
+One line per check on a sheet: the status mark, the check's name in Title
+type, and its date in words at the right ("Valid until 05 Sep 2029", "Last
+done 24 Nov 2025 · next due 24 May 2026"). A missing check's words are Orange
+Ink in Label weight. Below 768px the words go under the name.
+
 ### Popovers and tooltips
 
 - **Popover** (`popover`): Surface, hairline border, `rounded.lg`, the
