@@ -12,3 +12,6 @@ public/dist
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# Network captures hold real customer data. Never commit them.
+*.har
