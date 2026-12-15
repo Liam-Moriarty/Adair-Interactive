@@ -150,6 +150,31 @@
   grid-column: 1 / -1;
 }
 
+/* A small control at the top right of a page-frame that takes no height. From
+   1280px it sits in the empty gutter, in line with the page bar's right edge
+   where the gutter is wide enough. Below that the gutter is too narrow, so it
+   overlays the corner of the page's first block. */
+@utility page-corner {
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+  align-self: start;
+  margin-top: 1.75rem;
+  margin-inline-end: 0.25rem;
+
+  @media (min-width: 1280px) {
+    grid-column: 3;
+    margin-top: 1.5rem;
+    margin-inline-end: clamp(2px, 100% - 30px, 2rem);
+  }
+
+  /* The page itself shares the row, or it would be pushed below. */
+  & + * {
+    grid-row: 2;
+  }
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;

@@ -18,7 +18,7 @@ export function MarksKey() {
         openOnHover
         delay={100}
         aria-label="What the marks mean"
-        className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground md:size-8"
+        className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground md:size-7"
       >
         <Info className="size-5" strokeWidth={1.75} aria-hidden="true" />
       </PopoverTrigger>

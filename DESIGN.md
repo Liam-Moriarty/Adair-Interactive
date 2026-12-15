@@ -501,7 +501,8 @@ Each mark has a text equivalent ("Evacuation diagram: met") for screen
 readers, and a visible word wherever space allows.
 
 **The key:** what the marks mean sits behind an info icon button at the top
-right of the page body. It opens on hover, and on press for touch and
+right of the page. From 1280px it is in the empty gutter beside the content;
+below that, in the blank corner of the totals. It never takes a row of its own. It opens on hover, and on press for touch and
 keyboard. Each mark still has its name read out, so nobody needs the key to
 use the list.
 

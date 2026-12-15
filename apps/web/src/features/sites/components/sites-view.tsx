@@ -179,12 +179,14 @@ export function SitesView({ sites, initial }: SitesViewProps) {
           ) : undefined
         }
       />
-      <div className={panelOnly ? 'pt-6' : 'pt-1 md:pt-2'}>
-        {!panelOnly && (
-          <div className="mb-1 flex justify-end">
-            <MarksKey />
-          </div>
-        )}
+      {!panelOnly && (
+        <div className="page-corner">
+          <MarksKey />
+        </div>
+      )}
+      {/* Without the totals there is no empty corner for the key on narrower
+          screens, so the page starts below it. */}
+      <div className={small ? 'pt-18 xl:pt-6' : 'pt-6'}>
         {!small && !panelOnly && (
           <CheckTotals
             missing={missing}
