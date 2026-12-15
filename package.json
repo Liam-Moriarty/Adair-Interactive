@@ -32,7 +32,7 @@
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
     "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@commitlint/config-conventional": "^21.3.0",
     "@repo/eslint-config": "*",
     "@types/node": "^26.6.6",
     "eslint": "^10.13.0",
