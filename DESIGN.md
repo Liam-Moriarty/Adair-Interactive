@@ -742,6 +742,8 @@ Motion shows a change of state and nothing else.
 
 - Colour changes on hover and press take 150ms with an ease-out curve.
   Popovers and menus fade and move 4px over 200ms.
+- The sidebar slides between its two widths over 250ms when it is collapsed or
+  expanded, and its new content fades in. The page beside it moves with it.
 - Nothing plays when a page loads, and nothing moves because the page
   scrolled.
 - With `prefers-reduced-motion: reduce`, transitions are instant.

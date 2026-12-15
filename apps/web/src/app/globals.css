@@ -175,6 +175,33 @@
   }
 }
 
+/* Collapsing and expanding the sidebar: the width slides while the new content
+   fades in. The two fades are the same; switching names is what makes the
+   browser play it again. */
+@utility sidebar-slide {
+  transition: width 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility sidebar-fade-rail {
+  animation: sidebar-fade-rail 250ms ease-out;
+}
+
+@utility sidebar-fade-wide {
+  animation: sidebar-fade-wide 250ms ease-out;
+}
+
+@keyframes sidebar-fade-rail {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sidebar-fade-wide {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;

@@ -233,6 +233,8 @@ export function PhoneMenu() {
 /** The portal's navigation from 768px. Below that, PhoneMenu. */
 export function Sidebar() {
   const [collapsed, setCollapsed] = useCollapsed();
+  // Set by the first toggle, so a remembered choice doesn't play on load.
+  const [toggled, setToggled] = useState(false);
   const layout: Layout = collapsed ? 'rail' : 'auto';
   const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
 
@@ -248,46 +250,61 @@ export function Sidebar() {
       <aside
         className={
           collapsed
-            ? 'sticky top-0 hidden h-dvh w-22 shrink-0 flex-col gap-3 border-r border-border bg-surface px-2 py-3 md:flex'
-            : 'sticky top-0 hidden h-dvh w-22 shrink-0 flex-col gap-3 border-r border-border bg-surface px-2 py-3 md:flex xl:w-64 xl:px-3'
+            ? `sticky top-0 hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block ${toggled ? 'sidebar-slide' : ''}`
+            : `sticky top-0 hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block xl:w-64 ${toggled ? 'sidebar-slide' : ''}`
         }
       >
+        {/* Already at its final width while the sidebar slides, so names are
+            uncovered instead of rewrapping on the way. */}
         <div
           className={
             collapsed
-              ? 'flex flex-col items-center gap-2 pt-1'
-              : 'flex flex-col items-center gap-2 pt-1 xl:flex-row xl:justify-between xl:pl-4'
+              ? `flex h-full w-22 flex-col gap-3 px-2 py-3 ${toggled ? 'sidebar-fade-rail' : ''}`
+              : `flex h-full w-22 flex-col gap-3 px-2 py-3 xl:w-64 xl:px-3 ${toggled ? 'sidebar-fade-wide' : ''}`
           }
         >
-          <Link href="/sites" className="rounded-sm">
-            {!collapsed && <FullLogo className="hidden h-9 w-auto xl:block" />}
-            <Mark
-              className={collapsed ? 'h-9 w-auto' : 'h-9 w-auto xl:hidden'}
-            />
-          </Link>
-          {/* Below 1280px the sidebar is always a rail, so there is nothing
-              to collapse. */}
-          <button
-            type="button"
-            aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
-            title={collapsed ? 'Expand menu' : 'Collapse menu'}
-            onClick={() => setCollapsed(!collapsed)}
-            className="hidden size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground xl:flex"
+          <div
+            className={
+              collapsed
+                ? 'flex flex-col items-center gap-2 pt-1'
+                : 'flex flex-col items-center gap-2 pt-1 xl:flex-row xl:justify-between xl:pl-4'
+            }
           >
-            <CollapseIcon
-              className="size-5"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </button>
-        </div>
-        {/* The links scroll between the logo and the card on short screens,
+            <Link href="/sites" className="rounded-sm">
+              {!collapsed && (
+                <FullLogo className="hidden h-9 w-auto xl:block" />
+              )}
+              <Mark
+                className={collapsed ? 'h-9 w-auto' : 'h-9 w-auto xl:hidden'}
+              />
+            </Link>
+            {/* Below 1280px the sidebar is always a rail, so there is nothing
+              to collapse. */}
+            <button
+              type="button"
+              aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
+              title={collapsed ? 'Expand menu' : 'Collapse menu'}
+              onClick={() => {
+                setToggled(true);
+                setCollapsed(!collapsed);
+              }}
+              className="hidden size-10 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground xl:flex"
+            >
+              <CollapseIcon
+                className="size-5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+          {/* The links scroll between the logo and the card on short screens,
             without a scrollbar, which would squeeze the rail.
             p-0.5 leaves room for the focus ring. */}
-        <div className="no-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0.5">
-          <Navigation layout={layout} />
+          <div className="no-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0.5">
+            <Navigation layout={layout} />
+          </div>
+          <Contact layout={layout} />
         </div>
-        <Contact layout={layout} />
       </aside>
     </>
   );

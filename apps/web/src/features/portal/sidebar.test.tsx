@@ -94,4 +94,23 @@ describe('Sidebar', () => {
     await user.click(screen.getByRole('button', { name: 'Expand menu' }));
     expect(screen.getByRole('button', { name: 'Collapse menu' })).toBeDefined();
   });
+
+  it('moves only when it is toggled, not when a page loads', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Sidebar />);
+    const aside = container.querySelector('aside')!;
+    const content = aside.firstElementChild!;
+    expect(aside.className).not.toContain('sidebar-slide');
+    expect(content.className).not.toContain('sidebar-fade');
+    await user.click(screen.getByRole('button', { name: 'Collapse menu' }));
+    expect(aside.className).toContain('sidebar-slide');
+    const collapsed = content.className.match(/sidebar-fade-\w+/)![0];
+    // Focus stays on the button, so it can be pressed again.
+    const expand = screen.getByRole('button', { name: 'Expand menu' });
+    expect(document.activeElement).toBe(expand);
+    await user.click(expand);
+    // A different animation name, or the browser would not play it again.
+    const expanded = content.className.match(/sidebar-fade-\w+/)![0];
+    expect(expanded).not.toBe(collapsed);
+  });
 });
