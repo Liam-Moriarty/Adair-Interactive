@@ -91,3 +91,18 @@ describe('after review', () => {
     }
   });
 });
+
+describe('list keys', () => {
+  const unique = (values: Array<string | number>) =>
+    new Set(values).size === values.length;
+
+  it('never repeats a key within one site', () => {
+    const today = new Date(2026, 11, 15);
+    for (const site of mockSites) {
+      const d = buildSiteDetail(site, today);
+      expect(unique(d.files.map((f) => f.fileName))).toBe(true);
+      expect(unique(d.documents.map((f) => f.name))).toBe(true);
+      expect(unique(d.visits.map((v) => v.jobNumber))).toBe(true);
+    }
+  });
+});

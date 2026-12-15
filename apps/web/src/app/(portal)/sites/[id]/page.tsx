@@ -85,8 +85,9 @@ export default async function OverviewPage({ params }: Props) {
       >
         {detail.contacts.length ? (
           <ul className="divide-y divide-border">
-            {detail.contacts.slice(0, 2).map((c) => (
-              <li key={c.email} className="py-2.5">
+            {detail.contacts.slice(0, 2).map((c, i) => (
+              // Two contacts can share an inbox, so the email is no key.
+              <li key={i} className="py-2.5">
                 <span className="font-medium">{c.name}</span>
                 <span className="block text-sm text-muted-foreground">
                   {c.position}
