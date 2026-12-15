@@ -146,9 +146,7 @@ Built in without a story of their own, as asked in the brief:
 - Sites and their compliance arrive in one data call. Today the page makes one
   call for the list and one more per site: 223 calls for 222 sites
   (`report §7` row 3).
-- Everything shown is escaped. Today names are pasted into the page as raw HTML
-  (`report §7` row 5), and 22 of the 222 site names contain `&`, `<`, `>` or a
-  quote mark.
+- Everything shown is escaped.
 - The CSV quotes its fields properly: 88 site names contain a comma and 11
   addresses contain a line break.
 
@@ -298,10 +296,11 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-14, US-20, US-23, US-29,
-US-30 and US-34 to US-40) belong to other screens: sign-in and account,
-notifications, company documents, reports, knowledge base and help. The
-managers stories (US-31 to US-33) are checked in the next section. Each is validated when its
+The remaining vault stories (US-01 to US-04, US-14, US-20, US-23 and US-34 to
+US-40) belong to other screens: sign-in and account, notifications, reports,
+knowledge base and help. The managers stories (US-31 to US-33) and the company
+documents stories (US-29 and US-30) are checked in the sections below. Each of
+the rest is validated when its
 screen comes up.
 Nothing is built for them.
 
@@ -386,3 +385,48 @@ Plus **Allow Login Access**, which the card shows as Enabled or Disabled.
 With these answers US-31, US-32, US-33, N-07 and N-08 can be built on sample
 data. **Built 15 Dec 2026** on sample data (`/managers`). Saving to a real system, the effect of each permission, and the 60-day
 deletion wait for the backend.
+
+# Documents page
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** waiting for the
+project owner's go-ahead
+
+The client owner login's `/document` page was opened once and left to load.
+Nothing was searched, chosen, uploaded or downloaded. How search, paging and
+the empty list work was read from the page's own script. Evidence:
+`ev_4c0e85e2…`. Counts and structure only.
+
+## Stories
+
+| ID             | Story                          | Status                                         | Evidence                                                | Notes                                                                                                                                                                                                                                                      |
+| -------------- | ------------------------------ | ---------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-29 (OWN-25) | Get my company-wide documents  | **Validated** · file content **Unverifiable**  | `/document`, `GET /api/v1/frontend/customer/attachment` | Title "Documents". A card per file: an icon for its type, the file name (cut off when long) and Download. This login has 3 files. Search by file name, on the server. Page links when there are more. "No File Available" when empty. Download not pressed |
+| US-30 (OWN-25) | Upload a company-wide document | **Validated (form)** · result **Unverifiable** | form posting to `/document/upload`                      | Choose File takes several files at once, then Upload. Not pressed, so limits and what happens after are not known. Files come from the job system, so an upload may write to it                                                                            |
+
+### Found on the way, not stories
+
+- **The upload's file picker only offers images** (`accept="image/*"`), but the
+  files I could identify on the page are PDFs. It looks like a mistake.
+- **Very little is shown per file:** the page asks for the ID, name and type
+  only. No date, size or who added it, and no folders.
+- **There is no delete button,** although managers have a "Delete Customer
+  Document" permission.
+
+## Questions before building
+
+1. **Upload:** should it work on the sample data in the browser (gone on
+   reload), as Add and Edit do for managers?
+2. **Date and size:** the current page shows neither. Should the new page show
+   the date added and the size, as the site's Documents tab does? The real
+   system would have to supply them.
+3. **Delete:** leave it out, as the current page does, or add it?
+
+## Answers (16 Dec 2026)
+
+The project owner said to start the page, so it follows the suggestions.
+**Built 16 Dec 2026** on sample data (`/documents`).
+
+1. **Upload works on the sample data** in the browser and is gone on reload.
+2. **Date added and size are shown.** Whether the job system can supply them is
+   still to be confirmed.
+3. **No delete,** as on the current page.

@@ -581,6 +581,29 @@ after. Names keep the current portal's title case. Above the list, three
 outline preset buttons after "Start from". Below 768px it is one column, and
 every tick is 44px tall.
 
+### File rows
+
+One row per file on a hairline-divided sheet, newest first: a 20px line icon
+for the type in Ink Muted, the full file name in Title type (it wraps, it is
+never cut off), then the type in a word, the date added and the size in Body
+Small. Download sits at the right, and under the name below 768px.
+
+### File drop area
+
+The page's one upload control: a 2px dashed box across the page, and a button,
+so it can be dropped on, clicked or used by keyboard. An upload icon in Purple,
+"Drag files here, or click to choose" in Label weight, then the accepted types
+and size. On hover the border turns Purple on Muted. The whole window takes a
+drop, not just the box. While files are over the page it says "Let go to add
+the files" and stays in view when the list is scrolled. Below 768px it says
+"Choose files to upload", since touch screens can't drag files in.
+
+### Upload result
+
+A line in Green says what was added ("2 documents added."). Files that could
+not be added are listed below it in a Critical Soft box, each with its name and
+what to do instead.
+
 ### Confirmation dialog
 
 For a change that takes something away (removing a manager). A modal on a

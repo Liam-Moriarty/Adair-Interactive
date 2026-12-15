@@ -1,12 +1,9 @@
 'use client';
 
 import type { SiteDocument } from '@/lib/data/site-detail';
-import { formatDate, groupDocuments } from '../format';
+import { formatDate, formatSize, groupDocuments } from '../format';
 import { FilteredList } from './filtered-list';
 import { FilesNote, UnavailableFileButton } from './unavailable-file-button';
-
-const size = (kb: number) =>
-  kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
 
 export function DocumentFolders({ documents }: { documents: SiteDocument[] }) {
   if (!documents.length) {
@@ -40,7 +37,7 @@ export function DocumentFolders({ documents }: { documents: SiteDocument[] }) {
                     <div className="min-w-0">
                       <p className="font-medium break-all">{f.name}</p>
                       <p className="text-sm text-muted-foreground">
-                        {formatDate(f.date)} · {size(f.sizeKb)}
+                        {formatDate(f.date)} · {formatSize(f.sizeKb)}
                       </p>
                     </div>
                     <UnavailableFileButton label="Download" fileName={f.name} />

@@ -31,4 +31,11 @@ describe('TopBar', () => {
     expect(current('Sites')).toBe('page');
     expect(current('Managers')).toBeNull();
   });
+
+  it('links to Documents and marks it current there', () => {
+    path.current = '/documents';
+    render(<TopBar />);
+    expect(current('Documents')).toBe('page');
+    expect(current('Managers')).toBeNull();
+  });
 });
