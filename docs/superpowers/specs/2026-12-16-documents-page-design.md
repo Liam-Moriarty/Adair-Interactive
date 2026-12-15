@@ -1,6 +1,6 @@
 # Documents page design
 
-**Status:** draft, waiting for the project owner's approval · **Date:**
+**Status:** approved by the project owner and built, 16 Dec 2026 · **Date:**
 2026-12-16 · **Stories:** US-29, US-30 (see `docs/user-stories.md`, "Documents
 page")
 
@@ -32,7 +32,7 @@ off and nothing says which file is newest.
 | B. Card grid                  | The current portal's layout; cuts names off; ruled out by the brief                                    |
 | C. List grouped by year       | Matches a site's folders, but the real files have no folders; mostly headings when there are few files |
 
-**Proposed:** A.
+**Chosen (project owner, 16 Dec 2026):** A.
 
 ## The page
 
@@ -60,7 +60,7 @@ Files are not available in the prototype...
 - Accepts PDF, Word, Excel and images (JPG, PNG), up to 20 MB each (my call;
   the current page's limits are not known, and its picker offers images only).
 - Files that pass go to the top of the list with today's date, and a status
-  line says "2 documents added."
+  line says "2 documents added.", or the file's name when there is only one.
 - Files that don't are listed with the reason: "notes.txt: use a PDF, Word,
   Excel, JPG or PNG file." or "plan.pdf: larger than 20 MB." The others are
   still added.
@@ -68,7 +68,7 @@ Files are not available in the prototype...
 
 ## States
 
-- None yet: "No documents yet" with Upload documents.
+- None yet: "No documents yet", pointing to Upload documents above.
 - No match: "No documents match" with Clear search.
 - Loading: a skeleton in the list's shape.
 

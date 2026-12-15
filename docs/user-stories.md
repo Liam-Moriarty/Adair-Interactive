@@ -423,7 +423,8 @@ the empty list work was read from the page's own script. Evidence:
 
 ## Answers (16 Dec 2026)
 
-The project owner said to start the page, so it follows the suggestions:
+The project owner said to start the page, so it follows the suggestions.
+**Built 16 Dec 2026** on sample data (`/documents`).
 
 1. **Upload works on the sample data** in the browser and is gone on reload.
 2. **Date added and size are shown.** Whether the job system can supply them is

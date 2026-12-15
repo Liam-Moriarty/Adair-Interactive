@@ -581,6 +581,19 @@ after. Names keep the current portal's title case. Above the list, three
 outline preset buttons after "Start from". Below 768px it is one column, and
 every tick is 44px tall.
 
+### File rows
+
+One row per file on a hairline-divided sheet, newest first: a 20px line icon
+for the type in Ink Muted, the full file name in Title type (it wraps, it is
+never cut off), then the type in a word, the date added and the size in Body
+Small. Download sits at the right, and under the name below 768px.
+
+### Upload result
+
+A line in Green says what was added ("2 documents added."). Files that could
+not be added are listed below it in a Critical Soft box, each with its name and
+what to do instead.
+
 ### Confirmation dialog
 
 For a change that takes something away (removing a manager). A modal on a
