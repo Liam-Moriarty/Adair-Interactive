@@ -18,7 +18,7 @@ import {
   type SitesUrlState,
 } from '../url-state';
 import { CheckTotals } from './check-totals';
-import { StatusMark } from './marks';
+import { MarksKey } from './marks-key';
 import { SiteList } from './site-list';
 import { SitePanel } from './site-panel';
 import { NoResults } from './sites-states';
@@ -179,7 +179,12 @@ export function SitesView({ sites, initial }: SitesViewProps) {
           ) : undefined
         }
       />
-      <div className="pt-6">
+      <div className={panelOnly ? 'pt-6' : 'pt-1 md:pt-2'}>
+        {!panelOnly && (
+          <div className="mb-1 flex justify-end">
+            <MarksKey />
+          </div>
+        )}
         {!small && !panelOnly && (
           <CheckTotals
             missing={missing}
@@ -219,23 +224,6 @@ export function SitesView({ sites, initial }: SitesViewProps) {
               />
             </div>
           </div>
-        )}
-
-        {!panelOnly && (
-          <ul
-            aria-label="Legend"
-            className="flex flex-wrap pb-3 gap-x-5 gap-y-1 text-sm text-muted-foreground"
-          >
-            <li className="flex items-center gap-2">
-              <StatusMark status="met" label="" /> Met
-            </li>
-            <li className="flex items-center gap-2">
-              <StatusMark status="missing" label="" /> Missing or out of date
-            </li>
-            <li className="flex items-center gap-2">
-              <StatusMark status={null} label="" /> No data
-            </li>
-          </ul>
         )}
 
         {visible.length === 0 ? (

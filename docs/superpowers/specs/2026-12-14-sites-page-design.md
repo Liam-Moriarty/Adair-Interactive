@@ -125,7 +125,9 @@ used as supplied.
   it reads "222 sites, all complete". While a view or a search is active it
   reads "Showing 12 of 222 sites", followed by a quiet "Clear filters" button.
   The sentence is announced to screen readers when it changes.
-- The legend at the right: Met, Missing or out of date, No data.
+- The legend (Met, Missing or out of date, No data) behind an info button at
+  the top right of the page body, shown on hover or press (owner, 16 Dec
+  2026).
 
 ### Check totals
 
