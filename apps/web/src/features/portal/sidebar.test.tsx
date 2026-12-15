@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { comingSoonTitle } from './links';
 import { Sidebar } from './sidebar';
 
 const path = vi.hoisted(() => ({ current: '/sites' }));
@@ -35,10 +36,51 @@ describe('Sidebar', () => {
     expect(current('Managers')).toBeNull();
   });
 
-  it('shows the sections that are not built, but not as links', () => {
+  it('sends the sections and links that are not ready to Coming soon', () => {
     render(<Sidebar />);
-    expect(screen.getByText('Reports')).toBeDefined();
-    expect(screen.queryByRole('link', { name: 'Reports' })).toBeNull();
+    const href = (name: string) =>
+      screen.getAllByRole('link', { name })[0]!.getAttribute('href');
+    expect(href('Reports')).toBe('/coming-soon/reports');
+    expect(href('Knowledge base')).toBe('/coming-soon/knowledge-base');
+    for (const link of [
+      'Brochures',
+      'Adair website',
+      'Adair College',
+      'Booking training',
+      'Virtual reality',
+      'Equipment',
+      'User guide',
+      'Contact us',
+      'Log out',
+    ])
+      expect(href(link)).toBe(
+        `/coming-soon/${link.toLowerCase().replace(/ /g, '-')}`
+      );
+  });
+
+  it('gives every Coming soon link a page with its name', () => {
+    render(<Sidebar />);
+    const slugs = screen
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href')!)
+      .filter((h) => h.startsWith('/coming-soon/'))
+      .map((h) => h.split('/')[2]!);
+    expect(slugs.length).toBeGreaterThanOrEqual(11);
+    for (const slug of slugs) expect(comingSoonTitle(slug)).toBeDefined();
+    expect(comingSoonTitle('nonsense')).toBeUndefined();
+  });
+
+  it('folds the Adair links away and back', async () => {
+    const user = userEvent.setup();
+    render(<Sidebar />);
+    const toggle = screen.getByRole('button', { name: 'Adair links' });
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    await user.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('link', { name: 'Brochures' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Sites' })).toBeDefined();
+    await user.click(toggle);
+    expect(screen.getByRole('link', { name: 'Brochures' })).toBeDefined();
   });
 
   it('remembers that it was collapsed', async () => {

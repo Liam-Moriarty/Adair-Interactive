@@ -180,12 +180,12 @@ components:
     backgroundColor: '{colors.canvas}'
   nav-item:
     textColor: '{colors.ink-muted}'
-    typography: '{typography.nav}'
-    padding: '8px 12px'
-    height: '44px'
-    rounded: '{rounded.md}'
+    typography: '{typography.body-sm}'
+    padding: '0 16px'
+    height: '40px'
+    rounded: '{rounded.full}'
   nav-item-active:
-    textColor: '{colors.primary}'
+    textColor: '{colors.ink}'
     backgroundColor: '{colors.surface-sunken}'
   popover:
     backgroundColor: '{colors.surface}'
@@ -516,15 +516,23 @@ text colour; the filled orange disc is not used inside a badge.
 A white sidebar, so the portal reads as the admin tool it is (owner, 16 Dec
 2026; it replaced a top bar).
 
-- **From 1280px:** 240px wide. The full logo, then one 44px row per section:
-  a 20px line icon and the name in Nav type, Muted Ink. The current section is
-  Adair Purple on Sunken with the 2px purple marker at its left. At the bottom,
-  Collapse turns it into the rail; the choice is remembered on that computer.
+- **From 1280px:** 256px wide. The full logo with a collapse button beside it,
+  then a 40px pill per section: a 20px line icon and the name in Body Small,
+  Muted Ink. The current one is Navy Ink in medium weight on a Sunken pill,
+  its icon Adair Purple.
+- **Adair links:** a second group under a heading that folds it away, for
+  Adair's own pages (Brochures, Adair College and so on).
+- **Account card:** at the bottom, a 16px rounded card in Adair Purple with the
+  person's initials, name and role, Log out, a white Contact us pill, and the
+  phone number. The one solid purple block on the page; don't add another.
 - **768px to 1279px, or collapsed:** an 88px rail. The "Ai" mark, then each
-  section's name at 12px under its icon. Never an icon alone.
+  name at 12px under its icon, never an icon alone. Contact us and Log out
+  replace the card. The choice to collapse is remembered on that computer.
 - **Below 768px:** a bar with a menu button and the "Ai" mark. The button opens
-  the sections as a panel from the left, which closes when a section is chosen.
-- Sections that are not built yet are greyed out and are not links.
+  the full sidebar from the left, which closes when a page is chosen.
+- On short screens the links scroll between the logo and the card.
+- A link with nothing behind it yet opens the Coming soon page under its own
+  name.
 - The first focusable element on every page is a "Skip to content" link.
 
 ### Check totals
