@@ -298,8 +298,74 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-14, US-20, US-23 and US-29 to
-US-40) belong to other screens: sign-in and account, notifications, managers,
-company documents, reports, knowledge base and help. Each is validated when its
+The remaining vault stories (US-01 to US-04, US-14, US-20, US-23, US-29,
+US-30 and US-34 to US-40) belong to other screens: sign-in and account,
+notifications, company documents, reports, knowledge base and help. The
+managers stories (US-31 to US-33) are checked in the next section. Each is validated when its
 screen comes up.
 Nothing is built for them.
+
+# Managers page
+
+**Checked:** 2026-12-15, live portal, read only · **Decision:** waiting for the
+project owner's go-ahead
+
+The client owner login's `/manager` page was opened, and the search box was
+used once with a neutral term. Nothing else was pressed: no Create Manager,
+Edit, Delete or Save, and no page link. The create form and its permission
+ticks were read from the page's own HTML, where the form sits hidden until
+Create Manager or Edit is pressed. Evidence: `ev_69940d67…` (page load) and
+`ev_76e7e1e7…` (the search). Counts and structure only.
+
+## Stories
+
+| ID             | Story                                             | Status                                           | Evidence                                                   | Notes                                                                                                                                                                                                                                                                                                                                                           |
+| -------------- | ------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-33 (OWN-28) | See and find my managers                          | **Validated**                                    | `/manager`, `GET /manager/get-managers`                    | Title "Site Managers". A card per manager: username, full name, email, "Accessed Sites" with a count, and "Login Access Enabled" or "Disabled". 9 cards a page, 6 pages (about 46 to 54 managers). Page 1: sites per manager from 0 to 62; 8 enabled, 1 disabled. Search box "Search manager..." filters on the server (6 pages became 2 for a two-letter term) |
+| US-31 (OWN-26) | Add a site manager                                | **Validated (form)** · save **Unverifiable**     | hidden form `#manager-form` in `/manager`                  | "Create Manager" form: First Name\*, Last Name\*, Email\*, Contact Number, Username\*, Password\*, Sites to Manage\* (a search-as-you-type list of the customer's sites), Permissions\*, and "Allow Login Access". Save not pressed, so the rules it checks and what happens after (an email to the new manager?) are not known                                 |
+| US-32 (OWN-27) | Choose exactly what a manager can do              | **Validated (form)** · effect **Unverifiable**   | same form                                                  | 43 permission ticks plus "Allow Login Access" (list below). What a manager then sees needs a manager login, which we do not have                                                                                                                                                                                                                                |
+| N-07 (new)     | Change a manager's details, sites and permissions | **Validated (form)** · save **Unverifiable**     | Edit on each card opens the same form, filled in           | Edit pre-fills the form from data already in the page. Not pressed                                                                                                                                                                                                                                                                                              |
+| N-08 (new)     | Remove a manager                                  | **Validated (exists)** · effect **Unverifiable** | page script: confirm "Yes, delete it!", then a delete call | Not pressed. Whether it removes the login or only the portal access is not known                                                                                                                                                                                                                                                                                |
+
+### The 43 permissions, by area
+
+| Area               | Ticks                                                               |
+| ------------------ | ------------------------------------------------------------------- |
+| Managers           | View Manager List                                                   |
+| Compliance         | View Site Compliance Snapshot                                       |
+| Annual report      | View, Download Site Annual Compliance Report                        |
+| Training           | View Site Training; View Attachment List; View, Download Attachment |
+| Diagram and manual | View, Add, Update                                                   |
+| Facility           | View; Update Facility Information                                   |
+| Tenants            | View, Add, Update, Delete                                           |
+| Wardens            | View, Add, Update, Delete                                           |
+| Equipment          | View, Update                                                        |
+| Recent contacts    | View, Add, Update, Delete                                           |
+| Site documents     | View List, View, Upload, Download, Delete                           |
+| Customer documents | View List, View, Upload, Download, Delete                           |
+| Knowledge base     | View List                                                           |
+| Reports            | View List, View, Generate, Download, Delete                         |
+
+Plus **Allow Login Access**, which the card shows as Enabled or Disabled.
+
+### Found on the way, not stories
+
+- **Paging drops the search.** A page link reloads the list without the search
+  term (page script), the same flaw as the Sites list. The new portal keeps the
+  search while paging.
+- **What search matches** (name, username, email) can't be seen without
+  printing people's details, so it was not worked out. Suggested for the new
+  portal: name, username and email.
+- **The card shows a count of sites, not which ones.** Seeing which sites a
+  manager has needs Edit.
+
+## Questions before building
+
+1. **Add, Edit and Remove in the prototype.** There is no backend yet. Should
+   they work on the sample data in the browser (gone on reload), or show and
+   then explain they aren't available, like the file buttons?
+2. **Removing a manager.** Is it "remove from the portal" (keep the person,
+   turn off their login) or a full delete? The current portal says "delete".
+3. **What a manager sees** after signing in (US-09 and US-32's effect) still
+   needs a manager login to check. Build the owner's view only, as on the
+   Sites page?
