@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { comingSoonTitle } from './links';
 import { Sidebar } from './sidebar';
@@ -51,7 +51,6 @@ describe('Sidebar', () => {
       'Equipment',
       'User guide',
       'Contact us',
-      'Log out',
     ])
       expect(href(link)).toBe(
         `/coming-soon/${link.toLowerCase().replace(/ /g, '-')}`
@@ -65,8 +64,10 @@ describe('Sidebar', () => {
       .map((a) => a.getAttribute('href')!)
       .filter((h) => h.startsWith('/coming-soon/'))
       .map((h) => h.split('/')[2]!);
-    expect(slugs.length).toBeGreaterThanOrEqual(11);
+    expect(slugs.length).toBeGreaterThanOrEqual(10);
     for (const slug of slugs) expect(comingSoonTitle(slug)).toBeDefined();
+    expect(comingSoonTitle('log-out')).toBe('Log out');
+    expect(comingSoonTitle('my-account')).toBe('My account');
     expect(comingSoonTitle('nonsense')).toBeUndefined();
   });
 
@@ -92,16 +93,5 @@ describe('Sidebar', () => {
     render(<Sidebar />);
     await user.click(screen.getByRole('button', { name: 'Expand menu' }));
     expect(screen.getByRole('button', { name: 'Collapse menu' })).toBeDefined();
-  });
-
-  it('opens as a menu on phones and closes when the page changes', async () => {
-    const user = userEvent.setup();
-    const { rerender } = render(<Sidebar />);
-    await user.click(screen.getByRole('button', { name: 'Open menu' }));
-    const menu = screen.getByRole('dialog', { name: 'Menu' });
-    expect(within(menu).getByRole('link', { name: 'Managers' })).toBeDefined();
-    path.current = '/managers';
-    rerender(<Sidebar />);
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 });

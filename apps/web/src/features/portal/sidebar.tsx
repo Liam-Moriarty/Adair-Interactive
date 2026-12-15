@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { useId, useState } from 'react';
 import {
   ChevronDown,
-  LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
@@ -20,13 +19,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import {
-  ADAIR_LINKS,
-  CONTACT_HREF,
-  LOG_OUT_HREF,
-  SECTIONS,
-  type PortalLink,
-} from './links';
+import { ADAIR_LINKS, CONTACT_HREF, SECTIONS, type PortalLink } from './links';
 import { useCollapsed } from './use-collapsed';
 
 /** wide: icon beside the name. rail: name under the icon. auto: a rail that
@@ -60,8 +53,6 @@ const STYLES: Record<
 const ICON_BUTTON =
   'flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground';
 
-// Sign-in isn't built, so the card shows an invented owner.
-const OWNER = { name: 'Robin Hale', initials: 'RH', role: 'Client owner' };
 const PHONE = '1300 213 000';
 
 type NavProps = { layout: Layout; onNavigate?: () => void };
@@ -136,30 +127,10 @@ function Navigation({ layout, onNavigate }: NavProps) {
   );
 }
 
-function AccountCard({ onNavigate }: { onNavigate?: () => void }) {
+function ContactCard({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="rounded-2xl bg-primary p-3 text-primary-foreground">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-medium text-primary"
-        >
-          {OWNER.initials}
-        </span>
-        <div className="min-w-0 flex-1 text-sm">
-          <p className="truncate font-medium">{OWNER.name}</p>
-          <p className="truncate">{OWNER.role}</p>
-        </div>
-        <Link
-          href={LOG_OUT_HREF}
-          onClick={onNavigate}
-          aria-label="Log out"
-          title="Log out"
-          className="-mr-1 flex size-11 shrink-0 md:size-10 items-center justify-center rounded-full hover:bg-primary-pressed focus-visible:outline-primary-foreground"
-        >
-          <LogOut className="size-5" strokeWidth={1.75} aria-hidden="true" />
-        </Link>
-      </div>
+      <p className="px-1 text-sm font-medium">Need a hand?</p>
       <Link
         href={CONTACT_HREF}
         onClick={onNavigate}
@@ -178,20 +149,17 @@ function AccountCard({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-/** Who is signed in, how to reach Adair, and Log out. */
-function Account({ layout, onNavigate }: NavProps) {
+/** How to reach Adair. */
+function Contact({ layout, onNavigate }: NavProps) {
   const { wideOnly, railOnly } = STYLES[layout];
   return (
     <>
       <div className={wideOnly}>
-        <AccountCard onNavigate={onNavigate} />
+        <ContactCard onNavigate={onNavigate} />
       </div>
       <div className={railOnly}>
         <Items
-          links={[
-            { label: 'Contact us', icon: Phone, href: CONTACT_HREF },
-            { label: 'Log out', icon: LogOut, href: LOG_OUT_HREF },
-          ]}
+          links={[{ label: 'Contact us', icon: Phone, href: CONTACT_HREF }]}
           layout="rail"
           onNavigate={onNavigate}
         />
@@ -226,16 +194,46 @@ function Mark({ className }: { className: string }) {
   );
 }
 
-/** The portal's navigation: a sidebar from 768px, and below that a bar with a
- * button that opens it as a menu. */
-export function Sidebar() {
+/** Below 768px, where there is no sidebar: a button that opens it as a
+ * menu. */
+export function PhoneMenu() {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useCollapsed();
   // Open only on the page it was opened on, so it closes when the page
   // changes, by the browser's Back button too.
   const [openOn, setOpenOn] = useState<string | null>(null);
-  const layout: Layout = collapsed ? 'rail' : 'auto';
   const closeMenu = () => setOpenOn(null);
+  return (
+    <Sheet
+      open={openOn !== null && openOn === pathname}
+      onOpenChange={(open) => setOpenOn(open ? pathname : null)}
+    >
+      <SheetTrigger
+        aria-label="Open menu"
+        className={`${ICON_BUTTON} shrink-0 md:hidden`}
+      >
+        <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
+      </SheetTrigger>
+      <SheetContent side="left" showCloseButton={false} className="gap-3 p-3">
+        <div className="flex items-center justify-between pl-4">
+          <FullLogo className="h-8 w-auto" />
+          <SheetClose aria-label="Close menu" className={ICON_BUTTON}>
+            <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
+          </SheetClose>
+        </div>
+        <SheetTitle className="sr-only">Menu</SheetTitle>
+        <div className="no-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0.5">
+          <Navigation layout="wide" onNavigate={closeMenu} />
+        </div>
+        <Contact layout="wide" onNavigate={closeMenu} />
+      </SheetContent>
+    </Sheet>
+  );
+}
+
+/** The portal's navigation from 768px. Below that, PhoneMenu. */
+export function Sidebar() {
+  const [collapsed, setCollapsed] = useCollapsed();
+  const layout: Layout = collapsed ? 'rail' : 'auto';
   const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
 
   return (
@@ -246,37 +244,6 @@ export function Sidebar() {
       >
         Skip to content
       </a>
-
-      <header className="flex h-14 items-center gap-2 border-b border-border bg-surface px-2 md:hidden">
-        <Sheet
-          open={openOn === pathname}
-          onOpenChange={(open) => setOpenOn(open ? pathname : null)}
-        >
-          <SheetTrigger aria-label="Open menu" className={ICON_BUTTON}>
-            <Menu className="size-6" strokeWidth={1.75} aria-hidden="true" />
-          </SheetTrigger>
-          <SheetContent
-            side="left"
-            showCloseButton={false}
-            className="gap-3 p-3"
-          >
-            <div className="flex items-center justify-between pl-4">
-              <FullLogo className="h-8 w-auto" />
-              <SheetClose aria-label="Close menu" className={ICON_BUTTON}>
-                <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
-              </SheetClose>
-            </div>
-            <SheetTitle className="sr-only">Menu</SheetTitle>
-            <div className="no-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0.5">
-              <Navigation layout="wide" onNavigate={closeMenu} />
-            </div>
-            <Account layout="wide" onNavigate={closeMenu} />
-          </SheetContent>
-        </Sheet>
-        <Link href="/sites" className="rounded-sm">
-          <Mark className="h-8 w-auto" />
-        </Link>
-      </header>
 
       <aside
         className={
@@ -320,7 +287,7 @@ export function Sidebar() {
         <div className="no-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0.5">
           <Navigation layout={layout} />
         </div>
-        <Account layout={layout} />
+        <Contact layout={layout} />
       </aside>
     </>
   );

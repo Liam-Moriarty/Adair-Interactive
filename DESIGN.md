@@ -378,8 +378,8 @@ text uses Roboto 500.
 The page is a frame around one working sheet.
 
 - **Frame:** a sidebar on Surface at the left, full height, with a hairline on
-  its right. Content fills the rest, up to 1440px wide. Below 768px a 56px bar
-  on Surface takes its place. The page behind the content is Canvas.
+  its right. Content fills the rest, up to 1440px wide. Below 768px a menu button
+  takes its place. A page bar runs across the top of the content. The page behind the content is Canvas.
 - **Container:** content is centred with a maximum width of 1440px and equal
   gutters on both sides: 16px below 768px, 24px from 768px, 32px from 1280px.
 - **Sheet:** the main content (a list, a form) sits on Surface with a hairline
@@ -522,18 +522,36 @@ A white sidebar, so the portal reads as the admin tool it is (owner, 16 Dec
   its icon Adair Purple.
 - **Adair links:** a second group under a heading that folds it away, for
   Adair's own pages (Brochures, Adair College and so on).
-- **Account card:** at the bottom, a 16px rounded card in Adair Purple with the
-  person's initials, name and role, Log out, a white Contact us pill, and the
-  phone number. The one solid purple block on the page; don't add another.
+- **Contact card:** at the bottom, a 16px rounded card in Adair Purple: "Need a
+  hand?", a white Contact us pill, and the phone number. The one solid purple
+  block on the page; don't add another.
 - **768px to 1279px, or collapsed:** an 88px rail. The "Ai" mark, then each
-  name at 12px under its icon, never an icon alone. Contact us and Log out
-  replace the card. The choice to collapse is remembered on that computer.
-- **Below 768px:** a bar with a menu button and the "Ai" mark. The button opens
-  the full sidebar from the left, which closes when a page is chosen.
+  name at 12px under its icon, never an icon alone. Contact us
+  replaces the card. The choice to collapse is remembered on that computer.
+- **Below 768px:** no sidebar. A menu button in the page bar opens the full
+  sidebar from the left, which closes when a page is chosen.
 - On short screens the links scroll between the logo and the card.
 - A link with nothing behind it yet opens the Coming soon page under its own
   name.
 - The first focusable element on every page is a "Skip to content" link.
+
+### Page bar
+
+A 72px bar on Surface with a hairline under it, across the top of every page.
+It stays in view from 768px.
+
+- **Left:** the page's name in Headline type, and one line about it in Body
+  Small ("222 sites, 169 with a check missing"). A page inside another shows
+  the way back instead, and has its heading in the page.
+- **Right:** the page's search, the bell, then the person.
+- **Bell:** an icon button with the number of new notifications in a Critical
+  badge, cleared when the list is opened. Each one says what and when, then
+  the site, and opens that site's Training tab.
+- **Person:** a pill with their initials on Adair Purple, their name and an
+  arrow. It opens a menu with their role, My account and Log out. Below 1024px
+  only the initials show.
+- Below 768px the search moves under the name, at full width.
+- Filters, totals and actions stay in the page, not in the bar.
 
 ### Check totals
 
@@ -693,12 +711,12 @@ happened, and one action.
 
 ### Breakpoints
 
-| Width           | What changes                                                              |
-| --------------- | ------------------------------------------------------------------------- |
-| Below 768px     | Gutters 16px, a 56px bar with the menu button, tables become stacked rows |
-| 768px to 1023px | Gutters 24px, tables return, the sidebar shows as a rail                  |
-| From 1024px     | Panels sit beside their lists                                             |
-| From 1280px     | The sidebar is full width, gutters 32px, content up to 1440px wide        |
+| Width           | What changes                                                                         |
+| --------------- | ------------------------------------------------------------------------------------ |
+| Below 768px     | Gutters 16px, the menu button and search in the page bar, tables become stacked rows |
+| 768px to 1023px | Gutters 24px, tables return, the sidebar shows as a rail                             |
+| From 1024px     | Panels sit beside their lists                                                        |
+| From 1280px     | The sidebar is full width, gutters 32px, content up to 1440px wide                   |
 
 ### Touch targets
 
@@ -742,7 +760,7 @@ Motion shows a change of state and nothing else.
 | Asset         | File                                       | Use                                                     |
 | ------------- | ------------------------------------------ | ------------------------------------------------------- |
 | Full logo     | `adair-interactive-logo.png` (976 × 301)   | Full sidebar, phone menu, sign-in page. On Surface only |
-| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Sidebar rail, phone bar. The basis for a favicon        |
+| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Sidebar rail. The basis for a favicon                   |
 | Company logo  | `adair-evacuation-consultants.png` (white) | Footer, on navy only                                    |
 | Tagline       | "Prepare People For Emergencies"           | Footer and sign-in page                                 |
 | Support phone | 1300 213 000                               | Help menu and footer                                    |

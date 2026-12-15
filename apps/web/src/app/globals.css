@@ -121,6 +121,35 @@
   grid-template-columns: 12rem minmax(0, 1fr) auto;
 }
 
+/* The page frame: content in a centred column up to 1440px with its gutters,
+   while a full-width child (the page bar) runs edge to edge. */
+@utility page-frame {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 86rem) minmax(1rem, 1fr);
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 86rem) minmax(
+        1.5rem,
+        1fr
+      );
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: minmax(2rem, 1fr) minmax(0, 86rem) minmax(2rem, 1fr);
+  }
+
+  /* No specificity, so full-width can override it. */
+  :where(& > *) {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+@utility full-width {
+  grid-column: 1 / -1;
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -163,6 +192,13 @@
 }
 
 @layer base {
+  /* Keeps a focused or linked-to item clear of the sticky page bar. */
+  html {
+    @media (min-width: 768px) {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

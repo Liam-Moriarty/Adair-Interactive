@@ -21,7 +21,8 @@ import {
 } from '../url-state';
 import { ManagerList } from './manager-list';
 import { ManagerPanel } from './manager-panel';
-import { ADD_BUTTON, ManagersEmpty, ManagersHead } from './managers-states';
+import { ADD_BUTTON, ManagersEmpty } from './managers-states';
+import { PageBar } from '@/features/portal/page-bar';
 
 const people = (n: number) => `${n} ${n === 1 ? 'manager' : 'managers'}`;
 
@@ -148,72 +149,87 @@ export function ManagersView({ initial }: { initial: ManagersUrlState }) {
   );
 
   return (
-    <div className="pb-12">
-      <ManagersHead>
-        <p className="text-sm text-muted-foreground">{sentence}</p>
-        <Link href="/managers/new" className={cn(ADD_BUTTON, 'md:ml-auto')}>
-          <Plus className="size-4" strokeWidth={1.75} aria-hidden="true" />
-          Add manager
-        </Link>
-      </ManagersHead>
-
-      <p
-        ref={statusRef}
-        role="status"
-        aria-live="polite"
-        tabIndex={-1}
-        className="mb-2 min-h-5 text-sm font-medium text-positive focus:outline-none"
-      >
-        {shown}
-      </p>
-
-      {managers.length === 0 ? (
-        <ManagersEmpty />
-      ) : (
-        <>
-          {!panelOnly && (
-            <div className="flex flex-wrap items-center gap-3 py-3">
-              <SearchField
-                value={state.q}
-                onChange={(q) => update({ q })}
-                label="Search managers"
-                placeholder="Name, username or email"
-              />
-              <ViewChips
-                view={state.view}
-                counts={counts}
-                onChange={(view) => update({ view })}
-              />
-            </div>
-          )}
-
-          {panelOnly ? (
-            panel
-          ) : visible.length === 0 ? (
-            <NoMatch
-              removedView={state.view === 'removed' && !state.q.trim()}
-              onShowAll={() => update({ view: 'all', q: '' })}
-              onClearSearch={
-                state.q.trim() ? () => update({ q: '' }) : undefined
-              }
+    <>
+      <PageBar
+        title="Managers"
+        subtitle={<p className="md:truncate">{sentence}</p>}
+        search={
+          managers.length > 0 && !panelOnly ? (
+            <SearchField
+              value={state.q}
+              onChange={(q) => update({ q })}
+              label="Search managers"
+              placeholder="Name, username or email"
             />
-          ) : (
-            <div className={`sites-layout${wide && chosen ? '' : ' no-panel'}`}>
-              <div ref={listRef} className="min-w-0">
-                <ManagerList
-                  managers={visible}
-                  selectedId={chosen?.id ?? null}
-                  onSelect={select}
+          ) : undefined
+        }
+      />
+      <div className="pt-3 pb-12">
+        <p
+          ref={statusRef}
+          role="status"
+          aria-live="polite"
+          tabIndex={-1}
+          className="mb-1 min-h-5 text-sm font-medium text-positive focus:outline-none"
+        >
+          {shown}
+        </p>
+
+        {managers.length === 0 ? (
+          <ManagersEmpty />
+        ) : (
+          <>
+            {!panelOnly && (
+              <div className="flex flex-wrap items-center gap-3 pb-3">
+                <ViewChips
+                  view={state.view}
+                  counts={counts}
+                  onChange={(view) => update({ view })}
                 />
+                <Link
+                  href="/managers/new"
+                  className={cn(ADD_BUTTON, 'md:ml-auto')}
+                >
+                  <Plus
+                    className="size-4"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  Add manager
+                </Link>
               </div>
-              {wide && chosen && (
-                <div className="self-start lg:sticky lg:top-4">{panel}</div>
-              )}
-            </div>
-          )}
-        </>
-      )}
-    </div>
+            )}
+
+            {panelOnly ? (
+              panel
+            ) : visible.length === 0 ? (
+              <NoMatch
+                removedView={state.view === 'removed' && !state.q.trim()}
+                onShowAll={() => update({ view: 'all', q: '' })}
+                onClearSearch={
+                  state.q.trim() ? () => update({ q: '' }) : undefined
+                }
+              />
+            ) : (
+              <div
+                className={`sites-layout${wide && chosen ? '' : ' no-panel'}`}
+              >
+                <div ref={listRef} className="min-w-0">
+                  <ManagerList
+                    managers={visible}
+                    selectedId={chosen?.id ?? null}
+                    onSelect={select}
+                  />
+                </div>
+                {wide && chosen && (
+                  <div className="self-start lg:sticky lg:top-22">{panel}</div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </>
   );
 }
 

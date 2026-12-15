@@ -46,6 +46,7 @@ export const ADAIR_LINKS: readonly PortalLink[] = [
 ];
 
 export const CONTACT_HREF = '/coming-soon/contact-us';
+export const ACCOUNT_HREF = '/coming-soon/my-account';
 export const LOG_OUT_HREF = '/coming-soon/log-out';
 
 const TITLES = new Map(
@@ -54,6 +55,7 @@ const TITLES = new Map(
       .filter((l) => l.href.startsWith('/coming-soon/'))
       .map((l) => l.label),
     'Contact us',
+    'My account',
     'Log out',
   ].map((label) => [slug(label), label])
 );
