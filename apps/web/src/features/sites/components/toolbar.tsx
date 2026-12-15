@@ -16,9 +16,19 @@ const CHIPS: ReadonlyArray<{
   { view: 'no-data', label: STATE_LABELS['no-data'], count: 'no-data' },
 ];
 
-type SearchFieldProps = { value: string; onChange: (value: string) => void };
+type SearchFieldProps = {
+  value: string;
+  onChange: (value: string) => void;
+  label?: string;
+  placeholder?: string;
+};
 
-export function SearchField({ value, onChange }: SearchFieldProps) {
+export function SearchField({
+  value,
+  onChange,
+  label = 'Search sites',
+  placeholder = 'Name or site ID',
+}: SearchFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <div className="relative w-full md:w-80">
@@ -30,8 +40,8 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
       <input
         ref={input}
         type="search"
-        aria-label="Search sites"
-        placeholder="Name or site ID"
+        aria-label={label}
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
