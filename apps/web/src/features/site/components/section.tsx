@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { StatusMark } from '@/features/sites/components/marks';
 
 /** A titled sheet: the building block of every tab. */
 export function Section({
@@ -106,9 +107,17 @@ export function Table({
 }
 
 export function MetWord({ met }: { met: boolean }) {
-  return met ? (
-    <span className="text-positive">Met</span>
-  ) : (
-    <span className="font-medium text-attention-ink">Missing</span>
+  // The word says it, so the mark is decoration for screen readers.
+  return (
+    <span
+      className={
+        met
+          ? 'inline-flex items-center gap-2 whitespace-nowrap text-positive'
+          : 'inline-flex items-center gap-2 font-medium whitespace-nowrap text-attention-ink'
+      }
+    >
+      <StatusMark status={met ? 'met' : 'missing'} label="" size={16} />
+      {met ? 'Met' : 'Missing'}
+    </span>
   );
 }

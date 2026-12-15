@@ -4,7 +4,12 @@ import { mockSites } from '@/lib/data/mock-sites';
 import { buildSiteDetail } from '@/lib/data/site-detail';
 import { SitesView } from '@/features/sites/components/sites-view';
 import { BackToSites, SITES_ADDRESS_KEY } from './back-to-sites';
-import { checkLines } from './check-list';
+import { CheckList, checkLines } from './check-list';
+import { UnavailableFileButton } from './unavailable-file-button';
+import { TopBar } from '@/features/sites/components/top-bar';
+import { SearchField } from '@/features/sites/components/toolbar';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { SiteTabs } from './site-tabs';
 import { Table } from './section';
 
@@ -111,5 +116,45 @@ describe('Table', () => {
     );
     expect(terms).toEqual(['Name', 'Phone']);
     expect(values).toEqual(['Ana', '02 1234 5678']);
+  });
+});
+
+describe('after the accessibility pass', () => {
+  it('does not call Sites the current page from inside a site', () => {
+    render(<TopBar />);
+    expect(
+      screen.getByRole('link', { name: 'Sites' }).getAttribute('aria-current')
+    ).toBeNull();
+  });
+
+  it('reads each check line name once, then its status', () => {
+    const site = mockSites.find((s) => s.checks?.training === 'missing')!;
+    const detail = buildSiteDetail(site, new Date(2026, 11, 15));
+    render(<CheckList detail={detail} today="2026-12-15" />);
+    const training = screen.getAllByRole('listitem')[2]!;
+    expect(training.textContent!.match(/Training/g)).toHaveLength(1);
+    expect(training.textContent).toContain('Training, missing');
+    expect(screen.queryAllByRole('img')).toHaveLength(0);
+  });
+
+  it('names the file on its button', () => {
+    render(<UnavailableFileButton label="Open" fileName="plan.pdf" />);
+    expect(
+      screen.getByRole('button', {
+        name: 'Open plan.pdf (not available in the prototype)',
+      })
+    ).toBeDefined();
+  });
+
+  it('puts focus back in the search box after clearing it', async () => {
+    function Harness() {
+      const [q, setQ] = useState('park');
+      return <SearchField value={q} onChange={setQ} />;
+    }
+    render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(document.activeElement).toBe(
+      screen.getByRole('searchbox', { name: 'Search sites' })
+    );
   });
 });

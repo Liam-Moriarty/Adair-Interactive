@@ -43,7 +43,7 @@ export function DocumentFolders({ documents }: { documents: SiteDocument[] }) {
                         {formatDate(f.date)} · {size(f.sizeKb)}
                       </p>
                     </div>
-                    <UnavailableFileButton label="Download" />
+                    <UnavailableFileButton label="Download" fileName={f.name} />
                   </li>
                 ))}
               </ul>
