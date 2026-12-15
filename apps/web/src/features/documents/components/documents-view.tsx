@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from 'react';
 import {
   File,
   FileImage,
@@ -33,7 +39,9 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [status, setStatus] = useState('');
   const [problems, setProblems] = useState<string[]>([]);
+  const [dragging, setDragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const visible = filterDocuments(documents, query);
 
   // Keep the search in the address, so it survives a reload or a bookmark.
@@ -47,24 +55,63 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
       );
   }, [query]);
 
+  const addFiles = useCallback(
+    (files: File[]) => {
+      const { accepted, problems: refused } = checkFiles(files);
+      setProblems(refused);
+      setStatus(
+        accepted.length === 0
+          ? ''
+          : accepted.length === 1
+            ? `${accepted[0]!.name} added.`
+            : `${count(accepted.length)} added.`
+      );
+      if (accepted.length) {
+        add(accepted);
+        setQuery(''); // so the new files are in view
+      }
+    },
+    [add]
+  );
+
   const onChoose = (e: ChangeEvent<HTMLInputElement>) => {
-    const result = checkFiles([...(e.target.files ?? [])]);
+    const files = [...(e.target.files ?? [])];
     // Emptied so the same file can be chosen again.
     e.target.value = '';
-    const { accepted } = result;
-    setProblems(result.problems);
-    setStatus(
-      accepted.length === 0
-        ? ''
-        : accepted.length === 1
-          ? `${accepted[0]!.name} added.`
-          : `${count(accepted.length)} added.`
-    );
-    if (accepted.length) {
-      add(accepted);
-      setQuery(''); // so the new files are in view
-    }
+    addFiles(files);
   };
+
+  // The whole window takes the drop: a file let go just outside a small box
+  // would make the browser open it and leave the page.
+  useEffect(() => {
+    const hasFiles = (e: DragEvent) =>
+      e.dataTransfer?.types.includes('Files') ?? false;
+    const onDragOver = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      setDragging(true);
+    };
+    const onDragLeave = (e: DragEvent) => {
+      // Empty only when the pointer leaves the window, not between elements.
+      if (!e.relatedTarget) setDragging(false);
+    };
+    const onDrop = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      setDragging(false);
+      addFiles([...(e.dataTransfer?.files ?? [])]);
+      // Dropped from far down the list, the result would be out of sight.
+      statusRef.current?.scrollIntoView?.({ block: 'center' });
+    };
+    window.addEventListener('dragover', onDragOver);
+    window.addEventListener('dragleave', onDragLeave);
+    window.addEventListener('drop', onDrop);
+    return () => {
+      window.removeEventListener('dragover', onDragOver);
+      window.removeEventListener('dragleave', onDragLeave);
+      window.removeEventListener('drop', onDrop);
+    };
+  }, [addFiles]);
 
   return (
     <div className="pb-12">
@@ -93,11 +140,26 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
           className="sr-only"
         />
       </DocumentsHead>
-      <p className="text-sm text-muted-foreground">
-        Upload PDF, Word, Excel, JPG or PNG files, up to 20 MB each.
-      </p>
+      {/* Touch screens can't drag files in, so phones get the rules only. */}
+      <div
+        className={
+          dragging
+            ? 'z-10 text-center md:sticky md:top-4 md:rounded-lg md:border-2 md:border-dashed md:border-primary md:bg-muted md:px-4 md:py-6'
+            : 'md:rounded-lg md:border-2 md:border-dashed md:border-input md:px-4 md:py-6 md:text-center'
+        }
+      >
+        <p className="hidden font-medium md:block">
+          {dragging
+            ? 'Let go to add the files'
+            : 'Drag files here, or use Upload documents'}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          PDF, Word, Excel, JPG or PNG, up to 20 MB each.
+        </p>
+      </div>
 
       <p
+        ref={statusRef}
         role="status"
         className="mt-2 min-h-5 text-sm font-medium break-all text-positive"
       >

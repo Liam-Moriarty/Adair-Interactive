@@ -588,6 +588,15 @@ for the type in Ink Muted, the full file name in Title type (it wraps, it is
 never cut off), then the type in a word, the date added and the size in Body
 Small. Download sits at the right, and under the name below 768px.
 
+### File drop area
+
+A 2px dashed box across the page: "Drag files here, or use Upload documents"
+in Label weight, with the accepted types and size under it. The whole window
+takes the drop, not just the box. While files are over the page the box turns
+Purple on Muted and says "Let go to add the files", and it stays in view when the
+list is scrolled. Below 768px only the types
+and size are shown, since touch screens can't drag files in.
+
 ### Upload result
 
 A line in Green says what was added ("2 documents added."). Files that could

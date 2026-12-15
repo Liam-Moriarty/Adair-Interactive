@@ -57,6 +57,9 @@ Files are not available in the prototype...
 ## Upload
 
 - **Upload documents** opens the computer's file picker, several at once.
+- **Drag and drop** (project owner, 16 Dec 2026): files let go anywhere on the
+  page go through the same checks. A dashed box says so, and changes while
+  files are over the page. Upload documents stays for keyboard and touch.
 - Accepts PDF, Word, Excel and images (JPG, PNG), up to 20 MB each (my call;
   the current page's limits are not known, and its picker offers images only).
 - Files that pass go to the top of the list with today's date, and a status

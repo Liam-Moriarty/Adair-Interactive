@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { CompanyDocument } from '@/lib/data/company-documents';
 import { DocumentsProvider } from '../store';
@@ -92,5 +92,41 @@ describe('DocumentsView', () => {
     expect(screen.getByText('No documents yet')).toBeDefined();
     await user.upload(picker(), file('a.pdf'));
     expect(rows()).toHaveLength(1);
+  });
+});
+
+describe('dropping files on the page', () => {
+  const files = (...names: string[]) => ({
+    dataTransfer: { types: ['Files'], files: names.map(file) },
+  });
+
+  it('adds dropped files by the same rules as Upload', () => {
+    setup();
+    fireEvent.drop(document.body, files('a.pdf', 'notes.txt'));
+    expect(screen.getByRole('status').textContent).toBe('a.pdf added.');
+    expect(screen.getByRole('alert').textContent).toContain('notes.txt');
+    expect(rows()).toHaveLength(3);
+  });
+
+  it('says to let go while files are over the page, and stops after', () => {
+    setup();
+    fireEvent.dragOver(document.body, files('a.pdf'));
+    expect(screen.getByText('Let go to add the files')).toBeDefined();
+    fireEvent.dragLeave(document.body, files());
+    expect(screen.queryByText('Let go to add the files')).toBeNull();
+  });
+
+  it('keeps the browser from opening a dropped file', () => {
+    setup();
+    // fireEvent returns false when the default was prevented.
+    expect(fireEvent.dragOver(document.body, files('a.pdf'))).toBe(false);
+    expect(fireEvent.drop(document.body, files('a.pdf'))).toBe(false);
+  });
+
+  it('ignores dragged text', () => {
+    setup();
+    const text = { dataTransfer: { types: ['text/plain'], files: [] } };
+    expect(fireEvent.dragOver(document.body, text)).toBe(true);
+    expect(screen.queryByText('Let go to add the files')).toBeNull();
   });
 });
