@@ -7,8 +7,9 @@ import { usePathname } from 'next/navigation';
 const BUILT = [
   { href: '/sites', label: 'Sites' },
   { href: '/managers', label: 'Managers' },
+  { href: '/documents', label: 'Documents' },
 ] as const;
-const NOT_BUILT = ['Documents', 'Reports', 'Knowledge base'];
+const NOT_BUILT = ['Reports', 'Knowledge base'];
 
 const LINK =
   'relative flex items-center px-3 font-display text-base font-semibold whitespace-nowrap';

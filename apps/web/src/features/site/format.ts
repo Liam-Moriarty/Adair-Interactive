@@ -57,6 +57,9 @@ export function describeTraining(
 /** Newest year first, so "2025" and "Training records 2025" come before 2024. */
 const folderYear = (folder: string) => Number(folder.match(/\d{4}/)?.[0] ?? 0);
 
+export const formatSize = (kb: number) =>
+  kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
+
 export function groupDocuments(
   docs: readonly SiteDocument[]
 ): { folder: string; files: SiteDocument[] }[] {
