@@ -3,6 +3,8 @@ import type { CheckStatus } from '@/lib/data/types';
 import { StatusMark } from '@/features/sites/components/marks';
 import { describeDocument, describeTraining } from '../format';
 
+const STATUS_WORD = { met: 'met', missing: 'missing', none: 'no data' };
+
 type Line = { name: string; status: CheckStatus | null; text: string };
 
 /** The four check lines: diagram, manual, training, exercise. The exercise
@@ -62,11 +64,13 @@ export function CheckList({
           className="flex flex-col gap-1 py-3 md:flex-row md:items-center md:justify-between md:gap-4"
         >
           <span className="flex items-center gap-3 font-medium">
-            <StatusMark
-              status={line.status}
-              label={`${line.name}: ${line.status === 'met' ? 'met' : line.status === 'missing' ? 'missing' : 'no data'}`}
-            />
-            {line.name}
+            <StatusMark status={line.status} label="" />
+            <span>
+              {line.name}
+              <span className="sr-only">
+                , {STATUS_WORD[line.status ?? 'none']}
+              </span>
+            </span>
           </span>
           <span
             className={

@@ -76,7 +76,7 @@ export default async function PeoplePage({ params }: Props) {
         {tenancies.length ? (
           tenancies.map((t) => (
             <div key={t} className="mt-3">
-              <p className="mb-1 text-sm text-muted-foreground">{t}</p>
+              <h4 className="mb-1 text-sm text-muted-foreground">{t}</h4>
               <WardenTable wardens={eco.filter((w) => w.tenancy === t)} />
             </div>
           ))

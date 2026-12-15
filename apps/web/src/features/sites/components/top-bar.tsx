@@ -1,9 +1,15 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const NOT_BUILT = ['Managers', 'Documents', 'Reports', 'Knowledge base'];
 
 export function TopBar() {
+  // Underlined across the whole Sites area, but only the list itself is the
+  // current page; inside a site the tabs say which page is current.
+  const onList = usePathname() === '/sites';
   return (
     <header className="border-b border-border bg-surface">
       <a
@@ -37,7 +43,7 @@ export function TopBar() {
         >
           <Link
             href="/sites"
-            aria-current="page"
+            aria-current={onList ? 'page' : undefined}
             className="relative flex items-center px-3 font-display text-base font-semibold text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary"
           >
             Sites

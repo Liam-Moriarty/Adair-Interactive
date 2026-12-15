@@ -28,11 +28,11 @@ export default async function DiagramManualPage({ params }: Props) {
 
   return (
     <>
-      <FilesNote />
-      {groups.map((g) => {
+      {groups.map((g, i) => {
         const files = detail.files.filter((f) => f.kind === g.kind);
         return (
           <Section key={g.kind} title={g.title}>
+            {i === 0 && <FilesNote />}
             {files.length ? (
               <ul className="divide-y divide-border">
                 {files.map((f) => (
@@ -53,7 +53,7 @@ export default async function DiagramManualPage({ params }: Props) {
                         )}
                       </p>
                     </div>
-                    <UnavailableFileButton label="Open" />
+                    <UnavailableFileButton label="Open" fileName={f.fileName} />
                   </li>
                 ))}
               </ul>
