@@ -2,6 +2,11 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+/* The portal has a light theme only. Without this, the dark: styles inside
+   shadcn components follow the computer's own setting and put dark fills on
+   the light page. */
+@custom-variant dark (&:is(.dark *));
+
 /* Tailwind skips node_modules, where @repo/ui is linked, so point it at the
    package source or its components' classes never make it into the build. */
 @source '../../../../packages/ui';
@@ -114,11 +119,6 @@
 /* A visit row: date column, details, stage. */
 @utility grid-visit {
   grid-template-columns: 12rem minmax(0, 1fr) auto;
-}
-
-/* A permission row: the area, then its ticks. */
-@utility grid-permission {
-  grid-template-columns: 12rem minmax(0, 1fr);
 }
 
 /* A row that scrolls sideways on phones without showing a scrollbar. */
