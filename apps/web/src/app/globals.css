@@ -116,6 +116,11 @@
   grid-template-columns: 12rem minmax(0, 1fr) auto;
 }
 
+/* A permission row: the area, then its ticks. */
+@utility grid-permission {
+  grid-template-columns: 12rem minmax(0, 1fr);
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;
