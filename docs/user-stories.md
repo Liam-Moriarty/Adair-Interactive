@@ -296,8 +296,8 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-14, US-20, US-23 and US-34 to
-US-40) belong to other screens: sign-in and account, notifications, reports,
+The remaining vault stories (US-01 to US-04, US-20, US-23 and US-34 to
+US-40) belong to other screens: sign-in and account, reports,
 knowledge base and help. The managers stories (US-31 to US-33) and the company
 documents stories (US-29 and US-30) are checked in the sections below. Each of
 the rest is validated when its
@@ -430,3 +430,15 @@ The project owner said to start the page, so it follows the suggestions.
 2. **Date added and size are shown.** Whether the job system can supply them is
    still to be confirmed.
 3. **No delete,** as on the current page.
+
+# Notifications and account
+
+**Decision:** added on the project owner's request, 16 Dec 2026
+
+- **US-14, notifications:** the current portal has a bell with a list; the only
+  message seen there (9 Dec) was from 2019. It was not opened again, since that
+  could mark the client's messages as read. The new bell lists the soonest
+  visits still to come on the sample sites. What the real system should notify
+  about, and when, is still open.
+- **US-03, my account:** the person's menu has My account and Log out. Both
+  open the Coming soon page until sign-in is built.

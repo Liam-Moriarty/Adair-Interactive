@@ -6,7 +6,7 @@ import { SitesView } from '@/features/sites/components/sites-view';
 import { BackToSites, SITES_ADDRESS_KEY } from './back-to-sites';
 import { CheckList, checkLines } from './check-list';
 import { UnavailableFileButton } from './unavailable-file-button';
-import { TopBar } from '@/features/sites/components/top-bar';
+import { Sidebar } from '@/features/portal/sidebar';
 import { SearchField } from '@/features/sites/components/toolbar';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -121,7 +121,7 @@ describe('Table', () => {
 
 describe('after the accessibility pass', () => {
   it('does not call Sites the current page from inside a site', () => {
-    render(<TopBar />);
+    render(<Sidebar />);
     expect(
       screen.getByRole('link', { name: 'Sites' }).getAttribute('aria-current')
     ).toBeNull();

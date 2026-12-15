@@ -31,7 +31,7 @@ export function SearchField({
 }: SearchFieldProps) {
   const input = useRef<HTMLInputElement>(null);
   return (
-    <div className="relative w-full md:w-80">
+    <div className="relative w-full md:w-56 xl:w-72">
       <Search
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted-foreground"

@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { PageBar } from '@/features/portal/page-bar';
 import { Switch } from '@/components/ui/switch';
 import {
   draftFrom,
@@ -102,17 +103,17 @@ export function ManagerForm({ editId }: { editId?: number }) {
 
   if (editId !== undefined && existing === null) {
     return (
-      <div className="pt-6 pb-12">
-        <h1 className="font-display text-display font-semibold">
-          Manager not found
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          There is no manager with that ID, or they have been removed.
-        </p>
-        <Link href="/managers" className={`${BACK} mt-4`}>
-          Back to managers
-        </Link>
-      </div>
+      <>
+        <PageBar title="Manager not found" />
+        <div className="pt-6 pb-12">
+          <p className="mt-2 text-muted-foreground">
+            There is no manager with that ID, or they have been removed.
+          </p>
+          <Link href="/managers" className={`${BACK} mt-4`}>
+            Back to managers
+          </Link>
+        </div>
+      </>
     );
   }
   return (
@@ -243,130 +244,140 @@ function FormBody({
   };
 
   return (
-    <div className="max-w-4xl pt-6 pb-12">
-      <button type="button" onClick={leave} className={BACK}>
-        <ArrowLeft className="size-4" strokeWidth={1.75} aria-hidden="true" />
-        Back to managers
-      </button>
-      <h1 className="mt-2 font-display text-display font-semibold">
-        {existing ? `Edit ${fullName(existing)}` : 'Add a manager'}
-      </h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Fields marked * are required.
-      </p>
+    <>
+      <PageBar
+        back={
+          <button type="button" onClick={leave} className={BACK}>
+            <ArrowLeft
+              className="size-4"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            Back to managers
+          </button>
+        }
+      />
+      <div className="max-w-4xl pt-6 pb-12">
+        <h1 className="font-display text-display font-semibold">
+          {existing ? `Edit ${fullName(existing)}` : 'Add a manager'}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Fields marked * are required.
+        </p>
 
-      {errorList.length > 0 && (
-        <div
-          ref={summary}
-          tabIndex={-1}
-          aria-labelledby={`${id}-summary`}
-          className="mt-4 rounded-md bg-critical-soft px-4 py-3 text-sm text-destructive focus:outline-none"
-        >
-          <h2 id={`${id}-summary`} className="font-medium">
-            Fix these before saving
-          </h2>
-          <ul className="mt-1 list-disc pl-5">
-            {errorList.map((f) => (
-              <li key={f}>
-                <a href={`#${fieldId(f)}`} className="underline">
-                  {LABELS[f]}: {errors[f]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <form noValidate onSubmit={onSubmit} className="mt-6 space-y-8">
-        <section aria-labelledby={`${id}-details`} className="space-y-4">
-          <h2
-            id={`${id}-details`}
-            className="font-display text-headline font-semibold"
+        {errorList.length > 0 && (
+          <div
+            ref={summary}
+            tabIndex={-1}
+            aria-labelledby={`${id}-summary`}
+            className="mt-4 rounded-md bg-critical-soft px-4 py-3 text-sm text-destructive focus:outline-none"
           >
-            Details
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {text('firstName', LABELS.firstName, { required: true })}
-            {text('lastName', LABELS.lastName, { required: true })}
-            {text('email', LABELS.email, {
-              required: true,
-              type: 'email',
-              autoComplete: 'off',
-            })}
-            {text('phone', LABELS.phone, { type: 'tel' })}
-            {text('username', LABELS.username, { required: true })}
-            <Field
-              id={fieldId('password')}
-              label={LABELS.password}
-              required={!existing}
-              hint={
-                existing
-                  ? `Leave empty to keep the current one. At least ${MIN_PASSWORD} characters.`
-                  : `At least ${MIN_PASSWORD} characters.`
-              }
-              error={errors.password}
-            >
-              {(describedBy) => (
-                <input
-                  id={fieldId('password')}
-                  type="password"
-                  autoComplete="new-password"
-                  value={draft.password}
-                  onChange={(e) => set('password', e.target.value)}
-                  aria-required={!existing || undefined}
-                  aria-invalid={errors.password ? true : undefined}
-                  aria-describedby={describedBy}
-                  className={INPUT}
-                />
-              )}
-            </Field>
+            <h2 id={`${id}-summary`} className="font-medium">
+              Fix these before saving
+            </h2>
+            <ul className="mt-1 list-disc pl-5">
+              {errorList.map((f) => (
+                <li key={f}>
+                  <a href={`#${fieldId(f)}`} className="underline">
+                    {LABELS[f]}: {errors[f]}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
+        )}
 
-        <SitePicker
-          id={fieldId('siteIds')}
-          sites={sites}
-          value={draft.siteIds}
-          onChange={(ids) => set('siteIds', ids)}
-          error={errors.siteIds}
-          errorId={`${fieldId('siteIds')}-error`}
-        />
+        <form noValidate onSubmit={onSubmit} className="mt-6 space-y-8">
+          <section aria-labelledby={`${id}-details`} className="space-y-4">
+            <h2
+              id={`${id}-details`}
+              className="font-display text-headline font-semibold"
+            >
+              Details
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {text('firstName', LABELS.firstName, { required: true })}
+              {text('lastName', LABELS.lastName, { required: true })}
+              {text('email', LABELS.email, {
+                required: true,
+                type: 'email',
+                autoComplete: 'off',
+              })}
+              {text('phone', LABELS.phone, { type: 'tel' })}
+              {text('username', LABELS.username, { required: true })}
+              <Field
+                id={fieldId('password')}
+                label={LABELS.password}
+                required={!existing}
+                hint={
+                  existing
+                    ? `Leave empty to keep the current one. At least ${MIN_PASSWORD} characters.`
+                    : `At least ${MIN_PASSWORD} characters.`
+                }
+                error={errors.password}
+              >
+                {(describedBy) => (
+                  <input
+                    id={fieldId('password')}
+                    type="password"
+                    autoComplete="new-password"
+                    value={draft.password}
+                    onChange={(e) => set('password', e.target.value)}
+                    aria-required={!existing || undefined}
+                    aria-invalid={errors.password ? true : undefined}
+                    aria-describedby={describedBy}
+                    className={INPUT}
+                  />
+                )}
+              </Field>
+            </div>
+          </section>
 
-        <div className="space-y-2">
-          <PermissionList
-            id={fieldId('permissions')}
-            value={draft.permissions}
-            onChange={(keys) => set('permissions', keys)}
-            error={errors.permissions}
-            errorId={`${fieldId('permissions')}-error`}
+          <SitePicker
+            id={fieldId('siteIds')}
+            sites={sites}
+            value={draft.siteIds}
+            onChange={(ids) => set('siteIds', ids)}
+            error={errors.siteIds}
+            errorId={`${fieldId('siteIds')}-error`}
           />
 
-          <label className="flex min-h-11 items-center gap-3 text-sm">
-            <Switch
-              checked={draft.loginEnabled}
-              onCheckedChange={(on) => set('loginEnabled', on)}
-              aria-labelledby={`${id}-login`}
+          <div className="space-y-2">
+            <PermissionList
+              id={fieldId('permissions')}
+              value={draft.permissions}
+              onChange={(keys) => set('permissions', keys)}
+              error={errors.permissions}
+              errorId={`${fieldId('permissions')}-error`}
             />
-            <span id={`${id}-login`}>{LABELS.loginEnabled}</span>
-          </label>
-        </div>
 
-        <div className="flex flex-wrap gap-3 border-t border-border pt-6">
-          <button
-            type="submit"
-            className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed md:h-10"
-          >
-            Save
-          </button>
-          <button
-            type="button"
-            onClick={leave}
-            className="inline-flex h-11 items-center rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted md:h-10"
-          >
-            Cancel
-          </button>
-        </div>
-      </form>
-    </div>
+            <label className="flex min-h-11 items-center gap-3 text-sm">
+              <Switch
+                checked={draft.loginEnabled}
+                onCheckedChange={(on) => set('loginEnabled', on)}
+                aria-labelledby={`${id}-login`}
+              />
+              <span id={`${id}-login`}>{LABELS.loginEnabled}</span>
+            </label>
+          </div>
+
+          <div className="flex flex-wrap gap-3 border-t border-border pt-6">
+            <button
+              type="submit"
+              className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed md:h-10"
+            >
+              Save
+            </button>
+            <button
+              type="button"
+              onClick={leave}
+              className="inline-flex h-11 items-center rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted md:h-10"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </>
   );
 }

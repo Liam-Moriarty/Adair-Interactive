@@ -23,7 +23,7 @@ import {
 import { SearchField } from '@/features/sites/components/toolbar';
 import { ACCEPT, checkFiles, fileKind, filterDocuments } from '../logic';
 import { useDocuments } from '../store';
-import { DocumentsHead } from './documents-states';
+import { PageBar } from '@/features/portal/page-bar';
 
 const ICONS = {
   PDF: FileText,
@@ -114,131 +114,138 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
   }, [addFiles]);
 
   return (
-    <div className="pb-12">
-      <DocumentsHead>
-        <p className="text-sm text-muted-foreground">
-          {query.trim()
-            ? `Showing ${visible.length} of ${count(documents.length)}`
-            : count(documents.length)}
-        </p>
-      </DocumentsHead>
-      {/* One control for both ways in: drop files, or press it to choose them. */}
-      <input
-        ref={picker}
-        type="file"
-        multiple
-        accept={ACCEPT}
-        tabIndex={-1}
-        aria-label="Choose documents to upload"
-        onChange={onChoose}
-        className="sr-only"
-      />
-      <button
-        type="button"
-        onClick={() => picker.current?.click()}
-        className={
-          dragging
-            ? 'sticky top-4 z-10 flex w-full flex-col items-center gap-1 rounded-lg border-2 border-dashed border-primary bg-muted px-4 py-6'
-            : 'flex w-full cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed border-input px-4 py-6 hover:border-primary hover:bg-muted'
+    <>
+      <PageBar
+        title="Documents"
+        subtitle={
+          <p className="md:truncate">
+            {query.trim()
+              ? `Showing ${visible.length} of ${count(documents.length)}`
+              : count(documents.length)}
+          </p>
         }
-      >
-        <Upload
-          className="size-5 text-primary"
-          strokeWidth={1.75}
-          aria-hidden="true"
-        />
-        {dragging ? (
-          <span className="font-medium">Let go to add the files</span>
-        ) : (
-          <>
-            <span className="hidden font-medium md:inline">
-              Drag files here, or click to choose
-            </span>
-            {/* Touch screens can't drag files in. */}
-            <span className="font-medium md:hidden">
-              Choose files to upload
-            </span>
-          </>
-        )}
-        <span className="text-sm text-muted-foreground">
-          PDF, Word, Excel, JPG or PNG, up to 20 MB each.
-        </span>
-      </button>
-
-      <p
-        ref={statusRef}
-        role="status"
-        className="mt-2 min-h-5 text-sm font-medium break-all text-positive"
-      >
-        {status}
-      </p>
-      {problems.length > 0 && (
-        <div
-          role="alert"
-          className="mt-2 rounded-md bg-critical-soft px-4 py-3 text-sm text-destructive"
-        >
-          <p className="font-medium">
-            {problems.length === 1
-              ? '1 file was not added'
-              : `${problems.length} files were not added`}
-          </p>
-          <ul className="mt-1 list-disc pl-5 break-all">
-            {problems.map((p, i) => (
-              <li key={i}>{p}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {documents.length === 0 ? (
-        <div className="mt-4 rounded-lg border border-border bg-surface px-6 py-8">
-          <h2 className="font-display text-headline font-semibold">
-            No documents yet
-          </h2>
-          <p className="mt-2 max-w-prose text-muted-foreground">
-            Company files that don&apos;t belong to one site appear here. Add
-            the first with the box above.
-          </p>
-        </div>
-      ) : (
-        <>
-          <div className="py-3">
+        search={
+          documents.length > 0 ? (
             <SearchField
               value={query}
               onChange={setQuery}
               label="Search documents"
               placeholder="File name"
             />
-          </div>
-          {visible.length ? (
-            <>
-              <FilesNote />
-              <ul
-                aria-label="Documents"
-                className="divide-y divide-border rounded-lg border border-border bg-surface"
-              >
-                {visible.map((d) => (
-                  <DocumentRow key={d.id} document={d} />
-                ))}
-              </ul>
-            </>
+          ) : undefined
+        }
+      />
+      <div className="pt-6 pb-12">
+        {/* One control for both ways in: drop files, or press it to choose them. */}
+        <input
+          ref={picker}
+          type="file"
+          multiple
+          accept={ACCEPT}
+          tabIndex={-1}
+          aria-label="Choose documents to upload"
+          onChange={onChoose}
+          className="sr-only"
+        />
+        <button
+          type="button"
+          onClick={() => picker.current?.click()}
+          className={
+            dragging
+              ? 'sticky top-4 z-10 md:top-22 flex w-full flex-col items-center gap-1 rounded-lg border-2 border-dashed border-primary bg-muted px-4 py-6'
+              : 'flex w-full cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed border-input px-4 py-6 hover:border-primary hover:bg-muted'
+          }
+        >
+          <Upload
+            className="size-5 text-primary"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          {dragging ? (
+            <span className="font-medium">Let go to add the files</span>
           ) : (
-            <div className="rounded-lg border border-border bg-surface px-6 py-8">
-              <h2 className="font-display text-headline font-semibold">
-                No documents match
-              </h2>
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="mt-4 h-11 rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted md:h-10"
-              >
-                Clear search
-              </button>
-            </div>
+            <>
+              <span className="hidden font-medium md:inline">
+                Drag files here, or click to choose
+              </span>
+              {/* Touch screens can't drag files in. */}
+              <span className="font-medium md:hidden">
+                Choose files to upload
+              </span>
+            </>
           )}
-        </>
-      )}
-    </div>
+          <span className="text-sm text-muted-foreground">
+            PDF, Word, Excel, JPG or PNG, up to 20 MB each.
+          </span>
+        </button>
+
+        <p
+          ref={statusRef}
+          role="status"
+          className="mt-2 min-h-5 text-sm font-medium break-all text-positive"
+        >
+          {status}
+        </p>
+        {problems.length > 0 && (
+          <div
+            role="alert"
+            className="mt-2 rounded-md bg-critical-soft px-4 py-3 text-sm text-destructive"
+          >
+            <p className="font-medium">
+              {problems.length === 1
+                ? '1 file was not added'
+                : `${problems.length} files were not added`}
+            </p>
+            <ul className="mt-1 list-disc pl-5 break-all">
+              {problems.map((p, i) => (
+                <li key={i}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {documents.length === 0 ? (
+          <div className="mt-4 rounded-lg border border-border bg-surface px-6 py-8">
+            <h2 className="font-display text-headline font-semibold">
+              No documents yet
+            </h2>
+            <p className="mt-2 max-w-prose text-muted-foreground">
+              Company files that don&apos;t belong to one site appear here. Add
+              the first with the box above.
+            </p>
+          </div>
+        ) : (
+          <>
+            {visible.length ? (
+              <>
+                <FilesNote />
+                <ul
+                  aria-label="Documents"
+                  className="divide-y divide-border rounded-lg border border-border bg-surface"
+                >
+                  {visible.map((d) => (
+                    <DocumentRow key={d.id} document={d} />
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <div className="rounded-lg border border-border bg-surface px-6 py-8">
+                <h2 className="font-display text-headline font-semibold">
+                  No documents match
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="mt-4 h-11 rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted md:h-10"
+                >
+                  Clear search
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </>
   );
 }
 

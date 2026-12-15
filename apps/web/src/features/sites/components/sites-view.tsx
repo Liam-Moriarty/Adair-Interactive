@@ -18,10 +18,11 @@ import {
   type SitesUrlState,
 } from '../url-state';
 import { CheckTotals } from './check-totals';
-import { StatusMark } from './marks';
+import { MarksKey } from './marks-key';
 import { SiteList } from './site-list';
 import { SitePanel } from './site-panel';
-import { NoResults, PageHead } from './sites-states';
+import { NoResults } from './sites-states';
+import { PageBar } from '@/features/portal/page-bar';
 import { ExportButton, SearchField, StateChips } from './toolbar';
 import { useWideScreen } from './use-wide-screen';
 
@@ -155,106 +156,105 @@ export function SitesView({ sites, initial }: SitesViewProps) {
   const panelOnly = wide === false && chosen !== null;
 
   return (
-    <div>
-      <PageHead>
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {sentence}
-          {filtered && (
-            <button
-              type="button"
-              onClick={() => update({ view: 'all', q: '' })}
-              className="ml-3 rounded-sm font-medium text-primary hover:underline"
-            >
-              Clear filters
-            </button>
-          )}
-        </p>
-        <ul
-          aria-label="Legend"
-          className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground lg:ml-auto"
-        >
-          <li className="flex items-center gap-2">
-            <StatusMark status="met" label="" /> Met
-          </li>
-          <li className="flex items-center gap-2">
-            <StatusMark status="missing" label="" /> Missing or out of date
-          </li>
-          <li className="flex items-center gap-2">
-            <StatusMark status={null} label="" /> No data
-          </li>
-        </ul>
-      </PageHead>
-
-      {!small && !panelOnly && (
-        <CheckTotals
-          missing={missing}
-          withData={withData(sites)}
-          active={activeCheck(view)}
-          onToggle={(key) =>
-            update({
-              view: view === missingView(key) ? 'all' : missingView(key),
-            })
-          }
-        />
-      )}
-
-      {/* Sticky only from 1280px, where the toolbar fits on one line; a
-          wrapped, taller toolbar would cover the rows and panel beneath it. */}
+    <>
+      <PageBar
+        title="Sites"
+        subtitle={
+          <p aria-live="polite" className="md:truncate">
+            {sentence}
+            {filtered && (
+              <button
+                type="button"
+                onClick={() => update({ view: 'all', q: '' })}
+                className="ml-3 rounded-sm font-medium text-primary hover:underline"
+              >
+                Clear filters
+              </button>
+            )}
+          </p>
+        }
+        search={
+          !small && !panelOnly ? (
+            <SearchField value={state.q} onChange={(q) => update({ q })} />
+          ) : undefined
+        }
+      />
       {!panelOnly && (
-        <div className="z-10 xl:sticky xl:top-0 -mx-4 flex flex-wrap items-center gap-3 bg-background px-4 py-3 md:-mx-6 md:px-6 xl:-mx-8 xl:px-8">
-          {!small && (
-            <>
-              <SearchField value={state.q} onChange={(q) => update({ q })} />
+        <div className="page-corner">
+          <MarksKey />
+        </div>
+      )}
+      {/* Without the totals there is no empty corner for the key on narrower
+          screens, so the page starts below it. */}
+      <div className={small ? 'pt-18 xl:pt-6' : 'pt-6'}>
+        {!small && !panelOnly && (
+          <CheckTotals
+            missing={missing}
+            withData={withData(sites)}
+            active={activeCheck(view)}
+            onToggle={(key) =>
+              update({
+                view: view === missingView(key) ? 'all' : missingView(key),
+              })
+            }
+          />
+        )}
+
+        {/* Sticky only from 1280px, where the toolbar is kept to one line; a
+          wrapped, taller toolbar would cover the rows and panel beneath it. */}
+        {!panelOnly && (
+          <div className="z-10 xl:sticky xl:top-18 -mx-4 flex flex-wrap items-center gap-3 bg-background px-4 py-3 xl:flex-nowrap md:-mx-6 md:px-6 xl:-mx-8 xl:px-8">
+            {!small && (
               <StateChips
                 view={view}
                 counts={counts}
                 onChange={(v) => update({ view: v })}
               />
-            </>
-          )}
-          <div className="flex w-full items-center gap-3 md:ml-auto md:w-auto">
-            <p
-              aria-live="polite"
-              className="text-sm text-muted-foreground empty:sr-only"
-            >
-              {exported !== null &&
-                `Exported ${exported} ${exported === 1 ? 'site' : 'sites'}.`}
-            </p>
-            <ExportButton
-              count={visible.length}
-              onExport={onExport}
-              className="w-full md:w-auto"
-            />
-          </div>
-        </div>
-      )}
-
-      {visible.length === 0 ? (
-        <NoResults
-          query={state.q.trim()}
-          onClearSearch={() => update({ q: '' })}
-          onShowAll={() => update({ view: 'all', q: '' })}
-        />
-      ) : panelOnly && chosen ? (
-        <SitePanel site={chosen} onBack={closePanel} />
-      ) : (
-        <div
-          className={`sites-layout pb-12${wide && selected ? '' : ' no-panel'}`}
-        >
-          <div ref={listRef} className="min-w-0">
-            <SiteList
-              sites={visible}
-              selectedId={selected?.id ?? null}
-              onSelect={selectSite}
-            />
-          </div>
-          {wide && selected && (
-            <div className="self-start lg:sticky lg:top-4 xl:top-20">
-              <SitePanel site={selected} onClose={closePanel} />
+            )}
+            <div className="flex w-full items-center gap-3 md:ml-auto md:w-auto">
+              <p
+                aria-live="polite"
+                className="text-sm text-muted-foreground empty:sr-only"
+              >
+                {exported !== null &&
+                  `Exported ${exported} ${exported === 1 ? 'site' : 'sites'}.`}
+              </p>
+              <ExportButton
+                count={visible.length}
+                onExport={onExport}
+                className="w-full md:w-auto"
+              />
             </div>
-          )}
-        </div>
-      )}
-    </div>
+          </div>
+        )}
+
+        {visible.length === 0 ? (
+          <NoResults
+            query={state.q.trim()}
+            onClearSearch={() => update({ q: '' })}
+            onShowAll={() => update({ view: 'all', q: '' })}
+          />
+        ) : panelOnly && chosen ? (
+          <SitePanel site={chosen} onBack={closePanel} />
+        ) : (
+          <div
+            className={`sites-layout pb-12${wide && selected ? '' : ' no-panel'}`}
+          >
+            <div ref={listRef} className="min-w-0">
+              <SiteList
+                sites={visible}
+                selectedId={selected?.id ?? null}
+                onSelect={selectSite}
+              />
+            </div>
+            {wide && selected && (
+              <div className="self-start lg:sticky lg:top-22 xl:top-38">
+                <SitePanel site={selected} onClose={closePanel} />
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

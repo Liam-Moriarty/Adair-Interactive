@@ -4,16 +4,14 @@ import type { Site } from '@/lib/data/types';
 import { checksMet, siteState } from '@/features/sites/logic';
 import { StateBadge } from '@/features/sites/components/marks';
 import { fullAddress } from '@/features/sites/address';
-import { BackToSites } from './back-to-sites';
 import { SiteTabs } from './site-tabs';
 
-/** The same on every tab: back link, the site, its state and the report. */
+/** The same on every tab: the site, its state and the report. */
 export function SiteHead({ site }: { site: Site }) {
   const met = checksMet(site);
   return (
-    <div className="pt-4">
-      <BackToSites />
-      <div className="mt-2 flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
+    <div className="pt-6">
+      <div className="flex flex-col gap-4 pb-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <p className="font-display text-key text-muted-foreground uppercase">
             Site <span className="tabular-nums">{site.id}</span>

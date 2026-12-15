@@ -121,6 +121,87 @@
   grid-template-columns: 12rem minmax(0, 1fr) auto;
 }
 
+/* The page frame: content in a centred column up to 1440px with its gutters,
+   while a full-width child (the page bar) runs edge to edge. */
+@utility page-frame {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 86rem) minmax(1rem, 1fr);
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 86rem) minmax(
+        1.5rem,
+        1fr
+      );
+  }
+
+  @media (min-width: 1280px) {
+    grid-template-columns: minmax(2rem, 1fr) minmax(0, 86rem) minmax(2rem, 1fr);
+  }
+
+  /* No specificity, so full-width can override it. */
+  :where(& > *) {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+@utility full-width {
+  grid-column: 1 / -1;
+}
+
+/* A small control at the top right of a page-frame that takes no height. From
+   1280px it sits in the empty gutter, in line with the page bar's right edge
+   where the gutter is wide enough. Below that the gutter is too narrow, so it
+   overlays the corner of the page's first block. */
+@utility page-corner {
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+  align-self: start;
+  margin-top: 1.75rem;
+  margin-inline-end: 0.25rem;
+
+  @media (min-width: 1280px) {
+    grid-column: 3;
+    margin-top: 1.5rem;
+    margin-inline-end: clamp(2px, 100% - 30px, 2rem);
+  }
+
+  /* The page itself shares the row, or it would be pushed below. */
+  & + * {
+    grid-row: 2;
+  }
+}
+
+/* Collapsing and expanding the sidebar: the width slides while the new content
+   fades in. The two fades are the same; switching names is what makes the
+   browser play it again. */
+@utility sidebar-slide {
+  transition: width 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@utility sidebar-fade-rail {
+  animation: sidebar-fade-rail 250ms ease-out;
+}
+
+@utility sidebar-fade-wide {
+  animation: sidebar-fade-wide 250ms ease-out;
+}
+
+@keyframes sidebar-fade-rail {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sidebar-fade-wide {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;
@@ -163,6 +244,13 @@
 }
 
 @layer base {
+  /* Keeps a focused or linked-to item clear of the sticky page bar. */
+  html {
+    @media (min-width: 768px) {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

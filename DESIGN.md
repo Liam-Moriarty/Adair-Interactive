@@ -180,11 +180,13 @@ components:
     backgroundColor: '{colors.canvas}'
   nav-item:
     textColor: '{colors.ink-muted}'
-    typography: '{typography.nav}'
-    padding: '0 12px'
-    height: '64px'
+    typography: '{typography.body-sm}'
+    padding: '0 16px'
+    height: '40px'
+    rounded: '{rounded.full}'
   nav-item-active:
     textColor: '{colors.ink}'
+    backgroundColor: '{colors.surface-sunken}'
   popover:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.ink}'
@@ -265,7 +267,7 @@ job.
   important text. It still passes for body text on every light surface.
 - **Canvas** (`canvas`, #F8F9FB): the page behind the content, and a row on
   hover.
-- **Surface** (`surface`, #FFFFFF): content sheets, the top bar, inputs,
+- **Surface** (`surface`, #FFFFFF): content sheets, the sidebar, inputs,
   popovers.
 - **Sunken** (`surface-sunken`, #ECEEF3): hover on secondary controls,
   skeletons, the "No data" badge.
@@ -375,8 +377,9 @@ text uses Roboto 500.
 
 The page is a frame around one working sheet.
 
-- **Frame:** a top bar on Surface, 64px high (56px below 768px), with a
-  hairline under it. The page behind the content is Canvas.
+- **Frame:** a sidebar on Surface at the left, full height, with a hairline on
+  its right. Content fills the rest, up to 1440px wide. Below 768px a menu button
+  takes its place. A page bar runs across the top of the content. The page behind the content is Canvas.
 - **Container:** content is centred with a maximum width of 1440px and equal
   gutters on both sides: 16px below 768px, 24px from 768px, 32px from 1280px.
 - **Sheet:** the main content (a list, a form) sits on Surface with a hairline
@@ -497,6 +500,12 @@ screen.
 Each mark has a text equivalent ("Evacuation diagram: met") for screen
 readers, and a visible word wherever space allows.
 
+**The key:** what the marks mean sits behind an info icon button at the top
+right of the page. From 1280px it is in the empty gutter beside the content;
+below that, in the blank corner of the totals. It never takes a row of its own. It opens on hover, and on press for touch and
+keyboard. Each mark still has its name read out, so nobody needs the key to
+use the list.
+
 ### State badges
 
 A small label for a whole site's state: Label type, `rounded.sm`, 2px by 8px
@@ -510,16 +519,45 @@ text colour; the filled orange disc is not used inside a badge.
 
 ### Navigation
 
-A white top bar, not a side menu: the portal has five destinations, they fit
-on one line, and the list below keeps the full width.
+A white sidebar, so the portal reads as the admin tool it is (owner, 16 Dec
+2026; it replaced a top bar).
 
-- The full logo sits at the left, 32px high. The destinations follow in Nav
-  type (`nav-item`), Muted Ink. The current one (`nav-item-active`) is Navy
-  Ink with a 2px Adair Purple marker under it. Help and the account menu sit
-  at the right.
-- Below 1024px the destinations move into a menu opened by a button that
-  reports whether it is open, and the logo becomes the "Ai" mark.
+- **From 1280px:** 256px wide. The full logo with a collapse button beside it,
+  then a 40px pill per section: a 20px line icon and the name in Body Small,
+  Muted Ink. The current one is Navy Ink in medium weight on a Sunken pill,
+  its icon Adair Purple.
+- **Adair links:** a second group under a heading that folds it away, for
+  Adair's own pages (Brochures, Adair College and so on).
+- **Contact card:** at the bottom, a 16px rounded card in Adair Purple: "Need a
+  hand?", a white Contact us pill, and the phone number. The one solid purple
+  block on the page; don't add another.
+- **768px to 1279px, or collapsed:** an 88px rail. The "Ai" mark, then each
+  name at 12px under its icon, never an icon alone. Contact us
+  replaces the card. The choice to collapse is remembered on that computer.
+- **Below 768px:** no sidebar. A menu button in the page bar opens the full
+  sidebar from the left, which closes when a page is chosen.
+- On short screens the links scroll between the logo and the card.
+- A link with nothing behind it yet opens the Coming soon page under its own
+  name.
 - The first focusable element on every page is a "Skip to content" link.
+
+### Page bar
+
+A 72px bar on Surface with a hairline under it, across the top of every page.
+It stays in view from 768px.
+
+- **Left:** the page's name in Headline type, and one line about it in Body
+  Small ("222 sites, 169 with a check missing"). A page inside another shows
+  the way back instead, and has its heading in the page.
+- **Right:** the page's search, the bell, then the person.
+- **Bell:** an icon button with the number of new notifications in a Critical
+  badge, cleared when the list is opened. Each one says what and when, then
+  the site, and opens that site's Training tab.
+- **Person:** a pill with their initials on Adair Purple, their name and an
+  arrow. It opens a menu with their role, My account and Log out. Below 1024px
+  only the initials show.
+- Below 768px the search moves under the name, at full width.
+- Filters, totals and actions stay in the page, not in the bar.
 
 ### Check totals
 
@@ -554,7 +592,7 @@ right (full width under the head below 768px).
 ### Site tab row
 
 A `nav` of links under the site head, Nav type, Muted Ink; the current tab is
-Navy Ink with the 2px purple marker under it, like the top bar. Below 768px
+Navy Ink with the 2px purple marker under it. Below 768px
 it scrolls sideways without a scrollbar.
 
 ### Check lines
@@ -679,12 +717,12 @@ happened, and one action.
 
 ### Breakpoints
 
-| Width           | What changes                                                      |
-| --------------- | ----------------------------------------------------------------- |
-| Below 768px     | Gutters 16px, top bar 56px, tables become stacked rows            |
-| 768px to 1023px | Gutters 24px, tables return, destinations stay in the menu button |
-| From 1024px     | Destinations show in the top bar                                  |
-| From 1280px     | Gutters 32px, content up to 1440px wide                           |
+| Width           | What changes                                                                         |
+| --------------- | ------------------------------------------------------------------------------------ |
+| Below 768px     | Gutters 16px, the menu button and search in the page bar, tables become stacked rows |
+| 768px to 1023px | Gutters 24px, tables return, the sidebar shows as a rail                             |
+| From 1024px     | Panels sit beside their lists                                                        |
+| From 1280px     | The sidebar is full width, gutters 32px, content up to 1440px wide                   |
 
 ### Touch targets
 
@@ -704,6 +742,8 @@ Motion shows a change of state and nothing else.
 
 - Colour changes on hover and press take 150ms with an ease-out curve.
   Popovers and menus fade and move 4px over 200ms.
+- The sidebar slides between its two widths over 250ms when it is collapsed or
+  expanded, and its new content fades in. The page beside it moves with it.
 - Nothing plays when a page loads, and nothing moves because the page
   scrolled.
 - With `prefers-reduced-motion: reduce`, transitions are instant.
@@ -725,13 +765,13 @@ Motion shows a change of state and nothing else.
 
 ## Assets
 
-| Asset         | File                                       | Use                                                |
-| ------------- | ------------------------------------------ | -------------------------------------------------- |
-| Full logo     | `adair-interactive-logo.png` (976 × 301)   | Top bar from 1024px, sign-in page. On Surface only |
-| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Top bar below 1024px. The basis for a favicon      |
-| Company logo  | `adair-evacuation-consultants.png` (white) | Footer, on navy only                               |
-| Tagline       | "Prepare People For Emergencies"           | Footer and sign-in page                            |
-| Support phone | 1300 213 000                               | Help menu and footer                               |
+| Asset         | File                                       | Use                                                     |
+| ------------- | ------------------------------------------ | ------------------------------------------------------- |
+| Full logo     | `adair-interactive-logo.png` (976 × 301)   | Full sidebar, phone menu, sign-in page. On Surface only |
+| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Sidebar rail. The basis for a favicon                   |
+| Company logo  | `adair-evacuation-consultants.png` (white) | Footer, on navy only                                    |
+| Tagline       | "Prepare People For Emergencies"           | Footer and sign-in page                                 |
+| Support phone | 1300 213 000                               | Help menu and footer                                    |
 
 The files are web copies kept with the project's branding notes. No
 photographs are used on working screens.
