@@ -12,11 +12,14 @@ import { toggle } from '../logic';
 import { Tick } from './tick';
 
 export function PermissionGrid({
+  id,
   value,
   onChange,
   error,
   errorId,
 }: {
+  /** Where the error list links to; the fieldset is named by its legend. */
+  id: string;
   value: PermissionKey[];
   onChange: (keys: PermissionKey[]) => void;
   error?: string;
@@ -25,6 +28,9 @@ export function PermissionGrid({
   const ticked = new Set(value);
   return (
     <fieldset
+      id={id}
+      tabIndex={-1}
+      className="focus:outline-none"
       aria-describedby={error ? errorId : undefined}
       aria-invalid={error ? true : undefined}
     >

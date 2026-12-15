@@ -9,12 +9,15 @@ const LINK_BUTTON =
   'h-11 rounded-sm px-1 text-sm font-medium text-primary hover:underline md:h-8';
 
 export function SitePicker({
+  id,
   sites,
   value,
   onChange,
   error,
   errorId,
 }: {
+  /** Where the error list links to; the fieldset is named by its legend. */
+  id: string;
   sites: SiteName[];
   value: number[];
   onChange: (ids: number[]) => void;
@@ -40,6 +43,9 @@ export function SitePicker({
 
   return (
     <fieldset
+      id={id}
+      tabIndex={-1}
+      className="focus:outline-none"
       aria-describedby={error ? `${countId} ${errorId}` : countId}
       aria-invalid={error ? true : undefined}
     >

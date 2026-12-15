@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { mockManagers } from '@/lib/data/mock-managers';
 import { mockSites } from '@/lib/data/mock-sites';
 import { filterManagers, fullName } from '../logic';
-import { ManagersProvider } from '../store';
+import { ManagersProvider, useManagers } from '../store';
+import { useState } from 'react';
 import type { ManagersUrlState } from '../url-state';
 import { ManagersView } from './managers-view';
 
@@ -78,17 +79,13 @@ describe('ManagersView', () => {
     await user.click(
       within(dialog).getByRole('button', { name: 'Remove manager' })
     );
-    expect(screen.getByRole('status').textContent).toBe(
-      `${fullName(first)} removed.`
-    );
+    await screen.findByText(`${fullName(first)} removed.`);
     expect(screen.queryByRole('link', { name: fullName(first) })).toBeNull();
 
     await user.click(screen.getByRole('button', { name: /^Removed 1$/ }));
     await user.click(screen.getByRole('link', { name: fullName(first) }));
     await user.click(screen.getByRole('button', { name: 'Restore' }));
-    expect(screen.getByRole('status').textContent).toBe(
-      `${fullName(first)} restored. Their login is off.`
-    );
+    await screen.findByText(`${fullName(first)} restored. Their login is off.`);
   });
 
   it('keeps the search and view in the address', async () => {
@@ -100,5 +97,49 @@ describe('ManagersView', () => {
     await user.click(screen.getByRole('button', { name: /^Login on/ }));
     expect(window.location.search).toContain('q=a');
     expect(window.location.search).toContain('view=login-on');
+  });
+});
+
+describe('ManagersView, after review', () => {
+  it('moves focus to the status line after Remove', async () => {
+    const user = setup({ manager: first.id });
+    await user.click(screen.getByRole('button', { name: 'Remove' }));
+    await user.click(screen.getByRole('button', { name: 'Remove manager' }));
+    const status = await screen.findByText(`${fullName(first)} removed.`);
+    expect(document.activeElement).toBe(status);
+  });
+
+  it('announces a message set before the list appeared only after it mounts', async () => {
+    function Harness() {
+      const { add } = useManagers();
+      const [shown, setShown] = useState(false);
+      return shown ? (
+        <ManagersView initial={{ view: 'all', q: '', manager: null }} />
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            add({ ...first, username: 'kimlee', firstName: 'Kim' });
+            setShown(true);
+          }}
+        >
+          Go
+        </button>
+      );
+    }
+    render(
+      <ManagersProvider
+        initial={structuredClone([...mockManagers])}
+        sites={mockSites.map((s) => ({ id: s.id, name: s.name }))}
+      >
+        <Harness />
+      </ManagersProvider>
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Go' }));
+    // An empty live region first, so screen readers hear the change.
+    expect(screen.getByRole('status').textContent).toBe('');
+    expect(
+      await screen.findByText(`Kim ${first.lastName} added.`)
+    ).toBeDefined();
   });
 });

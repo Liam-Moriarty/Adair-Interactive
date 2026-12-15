@@ -14,11 +14,15 @@ import { fullName, removeManager, restoreManager } from './logic';
 
 export type SiteName = { id: number; name: string };
 
+export type Notice = { text: string; seq: number };
+
 type ManagersStore = {
   managers: Manager[];
   sites: SiteName[];
-  /** The last change in words, for the list's status line. */
-  notice: string | null;
+  /** The last change in words, for the list's status line. seq tells a
+   * repeated message ("Changes saved." twice) from the one before. */
+  notice: Notice | null;
+  clearNotice: () => void;
   /** Adds a manager under a new id and returns it. */
   add: (manager: Omit<Manager, 'id'>) => Manager;
   update: (manager: Manager) => void;
@@ -40,7 +44,13 @@ export function ManagersProvider({
   children: ReactNode;
 }) {
   const [managers, setManagers] = useState(initial);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNoticeState] = useState<Notice | null>(null);
+  const setNotice = useCallback(
+    (text: string) =>
+      setNoticeState((prev) => ({ text, seq: (prev?.seq ?? 0) + 1 })),
+    []
+  );
+  const clearNotice = useCallback(() => setNoticeState(null), []);
 
   const change = useCallback((id: number, next: (m: Manager) => Manager) => {
     setManagers((list) => list.map((m) => (m.id === id ? next(m) : m)));
@@ -54,7 +64,7 @@ export function ManagersProvider({
       setNotice(`${fullName(created)} added.`);
       return created;
     },
-    [managers]
+    [managers, setNotice]
   );
 
   const update = useCallback(
@@ -62,7 +72,7 @@ export function ManagersProvider({
       change(manager.id, () => manager);
       setNotice('Changes saved.');
     },
-    [change]
+    [change, setNotice]
   );
 
   const remove = useCallback(
@@ -72,7 +82,7 @@ export function ManagersProvider({
       change(id, (x) => removeManager(x, todayIso()));
       setNotice(`${fullName(m)} removed.`);
     },
-    [managers, change]
+    [managers, change, setNotice]
   );
 
   const restore = useCallback(
@@ -82,12 +92,21 @@ export function ManagersProvider({
       change(id, restoreManager);
       setNotice(`${fullName(m)} restored. Their login is off.`);
     },
-    [managers, change]
+    [managers, change, setNotice]
   );
 
   const value = useMemo(
-    () => ({ managers, sites, notice, add, update, remove, restore }),
-    [managers, sites, notice, add, update, remove, restore]
+    () => ({
+      managers,
+      sites,
+      notice,
+      clearNotice,
+      add,
+      update,
+      remove,
+      restore,
+    }),
+    [managers, sites, notice, clearNotice, add, update, remove, restore]
   );
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

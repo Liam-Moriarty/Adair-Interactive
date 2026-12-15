@@ -30,6 +30,31 @@ export function ManagersView({ initial }: { initial: ManagersUrlState }) {
   const [state, setState] = useState(initial);
   const wide = useWideScreen();
   const listRef = useRef<HTMLDivElement>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  const focusStatus = useRef(false);
+  const [shown, setShown] = useState('');
+
+  // The status line starts empty and is filled a moment later, so screen
+  // readers announce a message set before this page appeared (after Save).
+  // Emptying it first lets the same words be announced again.
+  useEffect(() => {
+    if (!notice) return;
+    const empty = setTimeout(() => setShown(''), 0);
+    const fill = setTimeout(() => setShown(notice.text), 60);
+    return () => {
+      clearTimeout(empty);
+      clearTimeout(fill);
+    };
+  }, [notice]);
+
+  // After Remove or Restore the panel closes, so focus goes to the message
+  // that says what happened, not to the top of the page.
+  useEffect(() => {
+    if (shown && focusStatus.current) {
+      focusStatus.current = false;
+      statusRef.current?.focus();
+    }
+  }, [shown]);
 
   const counts = useMemo(() => viewCounts(managers), [managers]);
   const visible = useMemo(
@@ -106,10 +131,17 @@ export function ManagersView({ initial }: { initial: ManagersUrlState }) {
   const panelOnly = wide === false && chosen !== null;
   const panel = chosen && (
     <ManagerPanel
+      key={chosen.id}
       manager={chosen}
       sites={sites}
-      onRemove={() => remove(chosen.id)}
-      onRestore={() => restore(chosen.id)}
+      onRemove={() => {
+        focusStatus.current = true;
+        remove(chosen.id);
+      }}
+      onRestore={() => {
+        focusStatus.current = true;
+        restore(chosen.id);
+      }}
       onBack={panelOnly ? close : undefined}
       onClose={panelOnly ? undefined : close}
     />
@@ -126,11 +158,13 @@ export function ManagersView({ initial }: { initial: ManagersUrlState }) {
       </ManagersHead>
 
       <p
+        ref={statusRef}
         role="status"
         aria-live="polite"
-        className="mb-2 text-sm font-medium text-positive empty:hidden"
+        tabIndex={-1}
+        className="mb-2 min-h-5 text-sm font-medium text-positive focus:outline-none"
       >
-        {notice}
+        {shown}
       </p>
 
       {managers.length === 0 ? (

@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { mockManagers } from '@/lib/data/mock-managers';
 import { mockSites } from '@/lib/data/mock-sites';
 import { filterManagers } from '../logic';
-import { ManagersProvider } from '../store';
+import { ManagersProvider, useManagers } from '../store';
+import { useState } from 'react';
 import { ManagerForm } from './manager-form';
 
 const push = vi.fn();
@@ -42,7 +43,7 @@ describe('ManagerForm', () => {
   it('lists every missing field at the top and ties each error to its field', async () => {
     const user = setup();
     await user.click(screen.getByRole('button', { name: 'Save' }));
-    const summary = screen.getByRole('alert');
+    const summary = screen.getByText('Fix these before saving').parentElement!;
     expect(document.activeElement).toBe(summary);
     expect(within(summary).getAllByRole('listitem')).toHaveLength(7);
     const firstName = screen.getByRole('textbox', { name: /First name/ });
@@ -133,5 +134,48 @@ describe('ManagerForm', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(confirm).toHaveBeenCalled();
     expect(push).not.toHaveBeenCalled();
+  });
+});
+
+describe('ManagerForm, after review', () => {
+  it('clears the last message when the form opens', async () => {
+    let notice: unknown = 'unset';
+    function Peek() {
+      notice = useManagers().notice;
+      return null;
+    }
+    function Harness() {
+      const { remove } = useManagers();
+      const [form, setForm] = useState(false);
+      return form ? (
+        <ManagerForm />
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            remove(first.id);
+            setForm(true);
+          }}
+        >
+          Go
+        </button>
+      );
+    }
+    render(
+      <ManagersProvider
+        initial={structuredClone([...mockManagers])}
+        sites={mockSites.map((s) => ({ id: s.id, name: s.name }))}
+      >
+        <Harness />
+        <Peek />
+      </ManagersProvider>
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Go' }));
+    expect(notice).toBeNull();
+  });
+
+  it('calls the edit password field "Set a new password"', () => {
+    setup(first.id);
+    expect(screen.getByLabelText(/^Set a new password/)).toBeDefined();
   });
 });

@@ -90,7 +90,10 @@ function Field({
 /** Add a manager (no editId) or edit one. Works on the session's sample data;
  * the password is checked and then dropped, never stored. */
 export function ManagerForm({ editId }: { editId?: number }) {
-  const { managers, sites, add, update } = useManagers();
+  const { managers, sites, add, update, clearNotice } = useManagers();
+  // A message from an earlier change would be stale once the owner comes back
+  // from this form without saving.
+  useEffect(() => clearNotice(), [clearNotice]);
   const router = useRouter();
   const existing =
     editId === undefined
@@ -233,7 +236,7 @@ function FormBody({
     email: 'Email',
     phone: 'Contact number',
     username: 'Username',
-    password: existing ? 'New password' : 'Password',
+    password: existing ? 'Set a new password' : 'Password',
     siteIds: 'Sites to manage',
     permissions: 'Permissions',
     loginEnabled: 'Login access',
@@ -255,7 +258,6 @@ function FormBody({
       {errorList.length > 0 && (
         <div
           ref={summary}
-          role="alert"
           tabIndex={-1}
           aria-labelledby={`${id}-summary`}
           className="mt-4 rounded-md bg-critical-soft px-4 py-3 text-sm text-destructive focus:outline-none"
@@ -321,24 +323,22 @@ function FormBody({
           </div>
         </section>
 
-        <div id={fieldId('siteIds')} tabIndex={-1}>
-          <SitePicker
-            sites={sites}
-            value={draft.siteIds}
-            onChange={(ids) => set('siteIds', ids)}
-            error={errors.siteIds}
-            errorId={`${fieldId('siteIds')}-error`}
-          />
-        </div>
+        <SitePicker
+          id={fieldId('siteIds')}
+          sites={sites}
+          value={draft.siteIds}
+          onChange={(ids) => set('siteIds', ids)}
+          error={errors.siteIds}
+          errorId={`${fieldId('siteIds')}-error`}
+        />
 
-        <div id={fieldId('permissions')} tabIndex={-1}>
-          <PermissionGrid
-            value={draft.permissions}
-            onChange={(keys) => set('permissions', keys)}
-            error={errors.permissions}
-            errorId={`${fieldId('permissions')}-error`}
-          />
-        </div>
+        <PermissionGrid
+          id={fieldId('permissions')}
+          value={draft.permissions}
+          onChange={(keys) => set('permissions', keys)}
+          error={errors.permissions}
+          errorId={`${fieldId('permissions')}-error`}
+        />
 
         <section aria-labelledby={`${id}-login`}>
           <h2
