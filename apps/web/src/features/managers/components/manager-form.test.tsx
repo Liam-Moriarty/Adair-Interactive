@@ -33,9 +33,9 @@ function setup(editId?: number) {
   return userEvent.setup();
 }
 
-const area = (name: string) => screen.getByRole('group', { name });
-const tick = (areaName: string, label: string) =>
-  within(area(areaName)).getByRole('checkbox', { name: label });
+const permissions = () => screen.getByRole('group', { name: /^Permissions/ });
+const tick = (label: string) =>
+  within(permissions()).getByRole('checkbox', { name: label });
 const isTicked = (el: HTMLElement) =>
   el.getAttribute('aria-checked') === 'true';
 
@@ -57,15 +57,15 @@ describe('ManagerForm', () => {
   it('sets ticks from a preset without View Manager List', async () => {
     const user = setup();
     await user.click(screen.getByRole('button', { name: 'View only' }));
-    expect(isTicked(tick('Compliance', 'View snapshot'))).toBe(true);
-    expect(isTicked(tick('Managers', 'View list'))).toBe(false);
-    expect(isTicked(tick('Tenants', 'Add'))).toBe(false);
+    expect(isTicked(tick('View Site Compliance Snapshot'))).toBe(true);
+    expect(isTicked(tick('View Manager List'))).toBe(false);
+    expect(isTicked(tick('Add Site Tenant'))).toBe(false);
   });
 
   it('ticks View when an editing tick is added', async () => {
     const user = setup();
-    await user.click(tick('Tenants', 'Add'));
-    expect(isTicked(tick('Tenants', 'View'))).toBe(true);
+    await user.click(tick('Add Site Tenant'));
+    expect(isTicked(tick('View Site Tenants'))).toBe(true);
   });
 
   it('narrows the sites and selects only the ones shown', async () => {
@@ -177,5 +177,72 @@ describe('ManagerForm, after review', () => {
   it('calls the edit password field "Set a new password"', () => {
     setup(first.id);
     expect(screen.getByLabelText(/^Set a new password/)).toBeDefined();
+  });
+});
+
+// The current portal's list, which the owners already know (owner, 16 Dec).
+const OLD_PORTAL_LIST = [
+  'View Manager List',
+  'View Site Compliance Snapshot',
+  'View Site Annual Compliance Report',
+  'Download Site Annual Compliance Report',
+  'View Site Training',
+  'View Site Training Attachment List',
+  'View Site Training Attachment',
+  'Download Site Training Attachment',
+  'View Site Diagram And Manual',
+  'Add Site Diagram And Manual',
+  'Update Site Diagram And Manual',
+  'View Site Facility',
+  'Update Site Facility Information',
+  'View Site Tenants',
+  'Add Site Tenant',
+  'Update Site Tenant',
+  'Delete Site Tenant',
+  'View Site Wardens',
+  'Add Site Warden',
+  'Update Site Warden',
+  'Delete Site Warden',
+  'View Site Equipment',
+  'Update Site Equipment',
+  'View Site Recent Contact',
+  'Add Site Recent Contact',
+  'Update Site Recent Contact',
+  'Delete Site Recent Contact',
+  'View Site Document List',
+  'View Site Document',
+  'Upload Site Document',
+  'Download Site Document',
+  'Delete Site Document',
+  'View Customer Document List',
+  'View Customer Document',
+  'Upload Customer Document',
+  'Download Customer Document',
+  'Delete Customer Document',
+  'View Knowledgebase List',
+  'View Report List',
+  'View Report',
+  'Generate Report',
+  'Download Report',
+  'Delete Report',
+];
+
+describe('permissions, as on the current portal', () => {
+  it('lists the same names in the same order', () => {
+    setup();
+    const names = within(permissions())
+      .getAllByRole('checkbox')
+      .map((box) => {
+        const label = box.getAttribute('aria-labelledby')!;
+        return document.getElementById(label)!.textContent;
+      });
+    expect(names).toEqual(OLD_PORTAL_LIST);
+  });
+
+  it('ends with the Allow Login Access switch', () => {
+    setup();
+    expect(
+      screen.getByRole('switch', { name: 'Allow Login Access' })
+    ).toBeDefined();
   });
 });

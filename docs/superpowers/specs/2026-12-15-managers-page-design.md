@@ -123,13 +123,14 @@ Citizen".
 2. **Sites to manage\*:** a search box over the customer's sites and a list of
    them with ticks, "Select all shown" and "Clear", and a count ("12 sites
    chosen").
-3. **Permissions\*:** three presets, then a grid.
+3. **Permissions\*:** three presets, then the current portal's list.
    - Presets: **View only**, **Edit site records**, **Everything**. A preset
      sets the ticks; the owner can change any tick after.
-   - The grid has one row per area (14) with that area's ticks as labelled
-     boxes, in the old portal's order (the 43 listed in `docs/user-stories.md`).
-   - Each row is a fieldset with the area as its legend.
-4. **Login access:** a switch, "Can sign in", on by default for a new manager.
+   - The list has the current portal's 43 full names, in its order, in two
+     columns. This replaced a grid by area: owners are used to the current
+     list (owner, 16 Dec 2026).
+4. **Allow Login Access:** a switch straight after the list, on by default for
+   a new manager.
 
 **Rules:** required fields; a valid email; a username no other manager has; at
 least one site; at least one permission. Errors show under each field and in a
@@ -187,7 +188,7 @@ you can't see makes no sense. The current portal's rule here is unknown.
 ## Changes elsewhere
 
 - Top bar: Managers becomes a link and is current on `/managers` only.
-- DESIGN.md gains the permission grid and the confirmation dialog.
+- DESIGN.md gains the permission list and the confirmation dialog.
 
 ## Open questions (not blocking)
 

@@ -115,6 +115,55 @@ export const PERMISSIONS = [
 export type PermissionKey = (typeof PERMISSIONS)[number]['key'];
 export type Permission = (typeof PERMISSIONS)[number];
 
+/** The full names on the current portal's form, word for word: the owners
+ * already know them (owner, 16 Dec 2026). The short labels above are for
+ * places that show the area beside them. */
+export const PERMISSION_NAMES: Record<PermissionKey, string> = {
+  'managers-view-list': 'View Manager List',
+  'compliance-view': 'View Site Compliance Snapshot',
+  'annual-report-view': 'View Site Annual Compliance Report',
+  'annual-report-download': 'Download Site Annual Compliance Report',
+  'training-view': 'View Site Training',
+  'training-view-attachment-list': 'View Site Training Attachment List',
+  'training-view-attachment': 'View Site Training Attachment',
+  'training-download-attachment': 'Download Site Training Attachment',
+  'diagram-manual-view': 'View Site Diagram And Manual',
+  'diagram-manual-add': 'Add Site Diagram And Manual',
+  'diagram-manual-update': 'Update Site Diagram And Manual',
+  'facility-view': 'View Site Facility',
+  'facility-update': 'Update Site Facility Information',
+  'tenants-view': 'View Site Tenants',
+  'tenants-add': 'Add Site Tenant',
+  'tenants-update': 'Update Site Tenant',
+  'tenants-delete': 'Delete Site Tenant',
+  'wardens-view': 'View Site Wardens',
+  'wardens-add': 'Add Site Warden',
+  'wardens-update': 'Update Site Warden',
+  'wardens-delete': 'Delete Site Warden',
+  'equipment-view': 'View Site Equipment',
+  'equipment-update': 'Update Site Equipment',
+  'contacts-view': 'View Site Recent Contact',
+  'contacts-add': 'Add Site Recent Contact',
+  'contacts-update': 'Update Site Recent Contact',
+  'contacts-delete': 'Delete Site Recent Contact',
+  'site-documents-view-list': 'View Site Document List',
+  'site-documents-view': 'View Site Document',
+  'site-documents-upload': 'Upload Site Document',
+  'site-documents-download': 'Download Site Document',
+  'site-documents-delete': 'Delete Site Document',
+  'customer-documents-view-list': 'View Customer Document List',
+  'customer-documents-view': 'View Customer Document',
+  'customer-documents-upload': 'Upload Customer Document',
+  'customer-documents-download': 'Download Customer Document',
+  'customer-documents-delete': 'Delete Customer Document',
+  'knowledge-base-view-list': 'View Knowledgebase List',
+  'reports-view-list': 'View Report List',
+  'reports-view': 'View Report',
+  'reports-generate': 'Generate Report',
+  'reports-download': 'Download Report',
+  'reports-delete': 'Delete Report',
+};
+
 const READING: readonly Verb[] = [
   'view-list',
   'view',
@@ -151,8 +200,8 @@ const EDIT_RECORDS: readonly PermissionKey[] = [
 
 export type PresetKey = 'view-only' | 'edit-records' | 'everything';
 
-/** Starting points for the permission grid (spec, "Presets"). Kept in form
- * order so a preset's ticks read the same way as the grid. */
+/** Starting points for the permission list (spec, "Presets"). Kept in form
+ * order so a preset's ticks read the same way as the list. */
 export const PRESETS: Record<PresetKey, PermissionKey[]> = {
   'view-only': viewOnly,
   'edit-records': keysWhere(

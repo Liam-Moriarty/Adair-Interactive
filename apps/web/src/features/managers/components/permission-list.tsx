@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  PERMISSION_AREAS,
+  PERMISSION_NAMES,
   PERMISSIONS,
   PRESET_LABELS,
   PRESETS,
@@ -11,7 +11,9 @@ import {
 import { toggle } from '../logic';
 import { Tick } from './tick';
 
-export function PermissionGrid({
+/** The current portal's permission list: its names, its order, two columns
+ * read across (one on phones). The owners asked to keep it (16 Dec 2026). */
+export function PermissionList({
   id,
   value,
   onChange,
@@ -55,31 +57,14 @@ export function PermissionGrid({
           {error}
         </p>
       )}
-      <div className="mt-3 divide-y divide-border rounded-md border border-border">
-        {PERMISSION_AREAS.map((area) => (
-          <fieldset key={area} className="px-4 py-2">
-            {/* A legend can't sit in a grid, so it names the group for screen
-                readers and a plain label lines up beside the ticks. */}
-            <legend className="sr-only">{area}</legend>
-            <div className="grid gap-x-6 md:grid-permission md:items-center">
-              <span
-                aria-hidden="true"
-                className="pt-2 text-sm font-medium md:pt-0"
-              >
-                {area}
-              </span>
-              <div className="flex flex-wrap gap-x-6">
-                {PERMISSIONS.filter((p) => p.area === area).map((p) => (
-                  <Tick
-                    key={p.key}
-                    label={p.label}
-                    checked={ticked.has(p.key)}
-                    onChange={(on) => onChange(toggle(value, p.key, on))}
-                  />
-                ))}
-              </div>
-            </div>
-          </fieldset>
+      <div className="mt-3 grid gap-x-6 md:grid-cols-2">
+        {PERMISSIONS.map((p) => (
+          <Tick
+            key={p.key}
+            label={PERMISSION_NAMES[p.key]}
+            checked={ticked.has(p.key)}
+            onChange={(on) => onChange(toggle(value, p.key, on))}
+          />
         ))}
       </div>
     </fieldset>

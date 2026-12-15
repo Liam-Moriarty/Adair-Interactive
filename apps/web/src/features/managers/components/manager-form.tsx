@@ -23,7 +23,7 @@ import {
   type ManagerDraft,
 } from '../logic';
 import { useManagers } from '../store';
-import { PermissionGrid } from './permission-grid';
+import { PermissionList } from './permission-list';
 import { SitePicker } from './site-picker';
 
 type TextField = 'firstName' | 'lastName' | 'email' | 'phone' | 'username';
@@ -239,7 +239,7 @@ function FormBody({
     password: existing ? 'Set a new password' : 'Password',
     siteIds: 'Sites to manage',
     permissions: 'Permissions',
-    loginEnabled: 'Login access',
+    loginEnabled: 'Allow Login Access',
   };
 
   return (
@@ -332,30 +332,24 @@ function FormBody({
           errorId={`${fieldId('siteIds')}-error`}
         />
 
-        <PermissionGrid
-          id={fieldId('permissions')}
-          value={draft.permissions}
-          onChange={(keys) => set('permissions', keys)}
-          error={errors.permissions}
-          errorId={`${fieldId('permissions')}-error`}
-        />
+        <div className="space-y-2">
+          <PermissionList
+            id={fieldId('permissions')}
+            value={draft.permissions}
+            onChange={(keys) => set('permissions', keys)}
+            error={errors.permissions}
+            errorId={`${fieldId('permissions')}-error`}
+          />
 
-        <section aria-labelledby={`${id}-login`}>
-          <h2
-            id={`${id}-login`}
-            className="font-display text-headline font-semibold"
-          >
-            Login access
-          </h2>
-          <label className="mt-3 flex min-h-11 items-center gap-3 text-sm">
+          <label className="flex min-h-11 items-center gap-3 text-sm">
             <Switch
               checked={draft.loginEnabled}
               onCheckedChange={(on) => set('loginEnabled', on)}
-              aria-labelledby={`${id}-can-sign-in`}
+              aria-labelledby={`${id}-login`}
             />
-            <span id={`${id}-can-sign-in`}>Can sign in</span>
+            <span id={`${id}-login`}>{LABELS.loginEnabled}</span>
           </label>
-        </section>
+        </div>
 
         <div className="flex flex-wrap gap-3 border-t border-border pt-6">
           <button
