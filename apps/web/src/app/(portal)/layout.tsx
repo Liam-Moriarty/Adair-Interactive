@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { TopBar } from '@/features/sites/components/top-bar';
 
-export default function SitesLayout({ children }: { children: ReactNode }) {
+export default function PortalLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <TopBar />

@@ -4,12 +4,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const NOT_BUILT = ['Managers', 'Documents', 'Reports', 'Knowledge base'];
+const BUILT = [
+  { href: '/sites', label: 'Sites' },
+  { href: '/managers', label: 'Managers' },
+] as const;
+const NOT_BUILT = ['Documents', 'Reports', 'Knowledge base'];
+
+const LINK =
+  'relative flex items-center px-3 font-display text-base font-semibold whitespace-nowrap';
+const UNDERLINE =
+  'after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary';
 
 export function TopBar() {
-  // Underlined across the whole Sites area, but only the list itself is the
-  // current page; inside a site the tabs say which page is current.
-  const onList = usePathname() === '/sites';
+  // Each link is underlined across its whole area, but is the current page
+  // only on the list itself; inside a site or a form the page says where you
+  // are.
+  const pathname = usePathname();
   return (
     <header className="border-b border-border bg-surface">
       <a
@@ -41,13 +51,23 @@ export function TopBar() {
           aria-label="Main"
           className="flex h-full min-w-0 items-stretch overflow-x-auto"
         >
-          <Link
-            href="/sites"
-            aria-current={onList ? 'page' : undefined}
-            className="relative flex items-center px-3 font-display text-base font-semibold text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-primary"
-          >
-            Sites
-          </Link>
+          {BUILT.map(({ href, label }) => {
+            const inArea = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={pathname === href ? 'page' : undefined}
+                className={
+                  inArea
+                    ? `${LINK} text-foreground ${UNDERLINE}`
+                    : `${LINK} text-muted-foreground hover:text-foreground`
+                }
+              >
+                {label}
+              </Link>
+            );
+          })}
           {NOT_BUILT.map((label) => (
             <span
               key={label}
