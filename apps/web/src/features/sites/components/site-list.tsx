@@ -56,11 +56,11 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
           <span className="sr-only">. {summary(site)}</span>
         </p>
       </div>
-      <div className="flex gap-4 md:gap-0">
+      <div className="flex gap-4 lg:gap-0">
         {CHECK_KEYS.map((key) => (
           <span
             key={key}
-            className="flex items-center gap-1.5 md:w-19 md:justify-start"
+            className="flex items-center gap-1.5 lg:w-19 lg:justify-start"
           >
             <StatusMark
               status={site.checks?.[key] ?? null}
@@ -68,7 +68,7 @@ function SiteRow({ site, selected, onSelect }: SiteRowProps) {
             />
             <span
               aria-hidden="true"
-              className="text-sm text-muted-foreground md:hidden"
+              className="text-sm text-muted-foreground lg:hidden"
             >
               {CHECK_SHORT[key]}
             </span>
@@ -90,7 +90,7 @@ export function SiteList({ sites, selectedId, onSelect }: SiteListProps) {
     <div className="overflow-hidden rounded-lg border border-border bg-surface">
       <div
         aria-hidden="true"
-        className="hidden h-10 items-center border-b border-border px-4 font-display text-key text-muted-foreground uppercase md:flex"
+        className="hidden h-10 items-center border-b border-border px-4 font-display text-key text-muted-foreground uppercase lg:flex"
       >
         <span className="flex-1">Site</span>
         {CHECK_KEYS.map((key) => (

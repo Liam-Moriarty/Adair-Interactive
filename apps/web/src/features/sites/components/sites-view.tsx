@@ -198,8 +198,10 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         />
       )}
 
+      {/* Sticky only from 1280px, where the toolbar fits on one line; a
+          wrapped, taller toolbar would cover the rows and panel beneath it. */}
       {!panelOnly && (
-        <div className="z-10 md:sticky md:top-0 -mx-4 flex flex-wrap items-center gap-3 bg-background px-4 py-3 md:-mx-6 md:px-6 xl:-mx-8 xl:px-8">
+        <div className="z-10 xl:sticky xl:top-0 -mx-4 flex flex-wrap items-center gap-3 bg-background px-4 py-3 md:-mx-6 md:px-6 xl:-mx-8 xl:px-8">
           {!small && (
             <>
               <SearchField value={state.q} onChange={(q) => update({ q })} />
@@ -247,7 +249,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
             />
           </div>
           {wide && selected && (
-            <div className="self-start lg:sticky lg:top-20">
+            <div className="self-start lg:sticky lg:top-4 xl:top-20">
               <SitePanel site={selected} onClose={closePanel} />
             </div>
           )}

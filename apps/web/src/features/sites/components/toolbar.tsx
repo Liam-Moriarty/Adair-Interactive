@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Download, Search, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -18,6 +19,7 @@ const CHIPS: ReadonlyArray<{
 type SearchFieldProps = { value: string; onChange: (value: string) => void };
 
 export function SearchField({ value, onChange }: SearchFieldProps) {
+  const input = useRef<HTMLInputElement>(null);
   return (
     <div className="relative w-full md:w-80">
       <Search
@@ -26,6 +28,7 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
         strokeWidth={1.75}
       />
       <input
+        ref={input}
         type="search"
         aria-label="Search sites"
         placeholder="Name or site ID"
@@ -34,13 +37,16 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
         onKeyDown={(e) => {
           if (e.key === 'Escape') onChange('');
         }}
-        className="h-11 w-full rounded-md border border-input bg-surface pr-10 pl-10 text-base text-foreground placeholder:text-ink-subtle md:h-10 [&::-webkit-search-cancel-button]:hidden"
+        className="h-11 w-full rounded-md border border-input bg-surface pr-10 pl-10 text-base text-foreground placeholder:text-ink-subtle no-search-cancel md:h-10"
       />
       {value && (
         <button
           type="button"
           aria-label="Clear search"
-          onClick={() => onChange('')}
+          onClick={() => {
+            onChange('');
+            input.current?.focus();
+          }}
           className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted"
         >
           <X className="size-4" strokeWidth={1.75} />
@@ -108,6 +114,8 @@ export function ExportButton({
       onClick={onExport}
       className={cn(
         'h-11 gap-2 rounded-md border-input bg-surface px-4 text-sm text-foreground hover:bg-muted md:h-10',
+        // The design's focus ring (2px solid, 2px gap), not shadcn's soft one.
+        'focus-visible:border-input focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid',
         className
       )}
     >

@@ -125,6 +125,13 @@
   }
 }
 
+/* A search box with its own clear button hides the browser's built-in one. */
+@utility no-search-cancel {
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
 /* The Sites page's work areas: the list, with the chosen site's panel beside
    it from 1024px (widths from the Sites page design). */
 @layer components {

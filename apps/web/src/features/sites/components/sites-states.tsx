@@ -27,15 +27,10 @@ export function SitesSkeleton() {
         ))}
       </div>
       <div className="my-4 flex gap-3">
-        <span className={`${bar} h-10 w-80`} />
-        <span className={`${bar} h-10 w-64`} />
+        <span className={`${bar} h-11 w-full md:h-10 md:w-80`} />
+        <span className={`${bar} hidden h-10 w-64 md:block`} />
       </div>
-      <div className="sites-layout">
-        <div className="hidden space-y-3 xl:block">
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} className={`${bar} h-4 w-full`} />
-          ))}
-        </div>
+      <div className="sites-layout no-panel">
         <div className="rounded-lg border border-border bg-surface">
           {Array.from({ length: 8 }, (_, i) => (
             <div
@@ -47,7 +42,6 @@ export function SitesSkeleton() {
             </div>
           ))}
         </div>
-        <div className="hidden h-80 rounded-lg border border-border bg-surface lg:block" />
       </div>
     </div>
   );
