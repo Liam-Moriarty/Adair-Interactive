@@ -384,5 +384,5 @@ Plus **Allow Login Access**, which the card shows as Enabled or Disabled.
    login.
 
 With these answers US-31, US-32, US-33, N-07 and N-08 can be built on sample
-data. Saving to a real system, the effect of each permission, and the 60-day
+data. **Built 15 Dec 2026** on sample data (`/managers`). Saving to a real system, the effect of each permission, and the 60-day
 deletion wait for the backend.

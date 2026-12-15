@@ -564,6 +564,37 @@ type, and its date in words at the right ("Valid until 05 Sep 2029", "Last
 done 24 Nov 2025 · next due 24 May 2026"). A missing check's words are Orange
 Ink in Label weight. Below 768px the words go under the name.
 
+### Manager rows and login badge
+
+A manager row is the Selected row pattern: full name in Title type, then
+username and email in Body Small, and at the right the number of sites and a
+login badge. The badge is a word on a soft fill, never colour alone: "Login
+on" in Green on Green Soft, "Login off" in Ink Muted on Muted. A removed
+manager shows "Removed" in Ink Muted instead.
+
+### Permission grid
+
+One row per area on a hairline-divided sheet: the area in Label weight in a
+12rem column (`grid-permission`), then that area's ticks as labelled
+checkboxes that wrap. Each row is a fieldset named by its area (the legend is
+for screen readers; a plain label lines up in the grid). Above the grid, three
+outline preset buttons after "Start from". Below 768px the area sits above its
+ticks, and every tick is 44px tall.
+
+### Confirmation dialog
+
+For a change that takes something away (removing a manager). A modal on a
+dimmed page: a question as the title ("Remove Jane Citizen?"), one sentence
+saying what happens and how to undo it, then Cancel (outline) and the action
+in Critical with white text, named for what it does ("Remove manager").
+Focus stays inside and returns to the button that opened it.
+
+### Form error list
+
+After a failed Save, a Critical Soft box at the top titled "Fix these before
+saving", listing each problem as a link to its field, and focus moves to it.
+Each field also shows its error under it in Critical, tied to the field.
+
 ### Popovers and tooltips
 
 - **Popover** (`popover`): Surface, hairline border, `rounded.lg`, the
