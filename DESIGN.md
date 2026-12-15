@@ -181,10 +181,12 @@ components:
   nav-item:
     textColor: '{colors.ink-muted}'
     typography: '{typography.nav}'
-    padding: '0 12px'
-    height: '64px'
+    padding: '8px 12px'
+    height: '44px'
+    rounded: '{rounded.md}'
   nav-item-active:
-    textColor: '{colors.ink}'
+    textColor: '{colors.primary}'
+    backgroundColor: '{colors.surface-sunken}'
   popover:
     backgroundColor: '{colors.surface}'
     textColor: '{colors.ink}'
@@ -265,7 +267,7 @@ job.
   important text. It still passes for body text on every light surface.
 - **Canvas** (`canvas`, #F8F9FB): the page behind the content, and a row on
   hover.
-- **Surface** (`surface`, #FFFFFF): content sheets, the top bar, inputs,
+- **Surface** (`surface`, #FFFFFF): content sheets, the sidebar, inputs,
   popovers.
 - **Sunken** (`surface-sunken`, #ECEEF3): hover on secondary controls,
   skeletons, the "No data" badge.
@@ -375,8 +377,9 @@ text uses Roboto 500.
 
 The page is a frame around one working sheet.
 
-- **Frame:** a top bar on Surface, 64px high (56px below 768px), with a
-  hairline under it. The page behind the content is Canvas.
+- **Frame:** a sidebar on Surface at the left, full height, with a hairline on
+  its right. Content fills the rest, up to 1440px wide. Below 768px a 56px bar
+  on Surface takes its place. The page behind the content is Canvas.
 - **Container:** content is centred with a maximum width of 1440px and equal
   gutters on both sides: 16px below 768px, 24px from 768px, 32px from 1280px.
 - **Sheet:** the main content (a list, a form) sits on Surface with a hairline
@@ -510,15 +513,18 @@ text colour; the filled orange disc is not used inside a badge.
 
 ### Navigation
 
-A white top bar, not a side menu: the portal has five destinations, they fit
-on one line, and the list below keeps the full width.
+A white sidebar, so the portal reads as the admin tool it is (owner, 16 Dec
+2026; it replaced a top bar).
 
-- The full logo sits at the left, 32px high. The destinations follow in Nav
-  type (`nav-item`), Muted Ink. The current one (`nav-item-active`) is Navy
-  Ink with a 2px Adair Purple marker under it. Help and the account menu sit
-  at the right.
-- Below 1024px the destinations move into a menu opened by a button that
-  reports whether it is open, and the logo becomes the "Ai" mark.
+- **From 1280px:** 240px wide. The full logo, then one 44px row per section:
+  a 20px line icon and the name in Nav type, Muted Ink. The current section is
+  Adair Purple on Sunken with the 2px purple marker at its left. At the bottom,
+  Collapse turns it into the rail; the choice is remembered on that computer.
+- **768px to 1279px, or collapsed:** an 88px rail. The "Ai" mark, then each
+  section's name at 12px under its icon. Never an icon alone.
+- **Below 768px:** a bar with a menu button and the "Ai" mark. The button opens
+  the sections as a panel from the left, which closes when a section is chosen.
+- Sections that are not built yet are greyed out and are not links.
 - The first focusable element on every page is a "Skip to content" link.
 
 ### Check totals
@@ -554,7 +560,7 @@ right (full width under the head below 768px).
 ### Site tab row
 
 A `nav` of links under the site head, Nav type, Muted Ink; the current tab is
-Navy Ink with the 2px purple marker under it, like the top bar. Below 768px
+Navy Ink with the 2px purple marker under it. Below 768px
 it scrolls sideways without a scrollbar.
 
 ### Check lines
@@ -679,12 +685,12 @@ happened, and one action.
 
 ### Breakpoints
 
-| Width           | What changes                                                      |
-| --------------- | ----------------------------------------------------------------- |
-| Below 768px     | Gutters 16px, top bar 56px, tables become stacked rows            |
-| 768px to 1023px | Gutters 24px, tables return, destinations stay in the menu button |
-| From 1024px     | Destinations show in the top bar                                  |
-| From 1280px     | Gutters 32px, content up to 1440px wide                           |
+| Width           | What changes                                                              |
+| --------------- | ------------------------------------------------------------------------- |
+| Below 768px     | Gutters 16px, a 56px bar with the menu button, tables become stacked rows |
+| 768px to 1023px | Gutters 24px, tables return, the sidebar shows as a rail                  |
+| From 1024px     | Panels sit beside their lists                                             |
+| From 1280px     | The sidebar is full width, gutters 32px, content up to 1440px wide        |
 
 ### Touch targets
 
@@ -725,13 +731,13 @@ Motion shows a change of state and nothing else.
 
 ## Assets
 
-| Asset         | File                                       | Use                                                |
-| ------------- | ------------------------------------------ | -------------------------------------------------- |
-| Full logo     | `adair-interactive-logo.png` (976 × 301)   | Top bar from 1024px, sign-in page. On Surface only |
-| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Top bar below 1024px. The basis for a favicon      |
-| Company logo  | `adair-evacuation-consultants.png` (white) | Footer, on navy only                               |
-| Tagline       | "Prepare People For Emergencies"           | Footer and sign-in page                            |
-| Support phone | 1300 213 000                               | Help menu and footer                               |
+| Asset         | File                                       | Use                                                     |
+| ------------- | ------------------------------------------ | ------------------------------------------------------- |
+| Full logo     | `adair-interactive-logo.png` (976 × 301)   | Full sidebar, phone menu, sign-in page. On Surface only |
+| "Ai" mark     | `ai-mark.png` (250 × 301)                  | Sidebar rail, phone bar. The basis for a favicon        |
+| Company logo  | `adair-evacuation-consultants.png` (white) | Footer, on navy only                                    |
+| Tagline       | "Prepare People For Emergencies"           | Footer and sign-in page                                 |
+| Support phone | 1300 213 000                               | Help menu and footer                                    |
 
 The files are web copies kept with the project's branding notes. No
 photographs are used on working screens.
