@@ -369,3 +369,20 @@ Plus **Allow Login Access**, which the card shows as Enabled or Disabled.
 3. **What a manager sees** after signing in (US-09 and US-32's effect) still
    needs a manager login to check. Build the owner's view only, as on the
    Sites page?
+
+## Answers (15 Dec 2026)
+
+1. **Add, Edit and Remove work on the sample data** in the browser. Changes
+   are lost on reload; that is fine for the prototype.
+2. **Removing a manager is a soft delete.** It turns off their access and takes
+   them off the list, but keeps them on record. After 60 days a removed
+   account is deleted for good, automatically. **The 60-day deletion is not
+   built in the prototype**: it needs a real database and a scheduled job.
+   Recorded here for when the database exists.
+3. **Only the client owner's view is built**, as on the Sites page. What a
+   manager sees after signing in stays unverified until there is a manager
+   login.
+
+With these answers US-31, US-32, US-33, N-07 and N-08 can be built on sample
+data. Saving to a real system, the effect of each permission, and the 60-day
+deletion wait for the backend.
