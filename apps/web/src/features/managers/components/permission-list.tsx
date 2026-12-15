@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  PERMISSION_NAMES,
   PERMISSIONS,
   PRESET_LABELS,
   PRESETS,
@@ -61,7 +60,7 @@ export function PermissionList({
         {PERMISSIONS.map((p) => (
           <Tick
             key={p.key}
-            label={PERMISSION_NAMES[p.key]}
+            label={p.label}
             checked={ticked.has(p.key)}
             onChange={(on) => onChange(toggle(value, p.key, on))}
           />

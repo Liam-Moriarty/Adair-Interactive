@@ -1,19 +1,51 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import type { Manager } from '@/lib/data/types';
 import { formatDate } from '@/features/site/format';
-import { fullName, permissionSummary } from '../logic';
+import { fullName, permissionLabels } from '../logic';
 import type { SiteName } from '../store';
 import { LoginBadge } from './login-badge';
 import { RemoveDialog } from './remove-dialog';
 
-const SITES_SHOWN = 8;
+const SHOWN = 8;
 
 const SUBHEAD =
   'mt-5 mb-1.5 font-display text-key text-muted-foreground uppercase';
+
+/** The first few items, with a button for the rest. */
+function ShortList({
+  label,
+  noun,
+  items,
+}: {
+  label: string;
+  noun: string;
+  items: { key: string | number; content: ReactNode }[];
+}) {
+  const [all, setAll] = useState(false);
+  return (
+    <>
+      <ul aria-label={label} className="space-y-1 text-sm">
+        {(all ? items : items.slice(0, SHOWN)).map((item) => (
+          <li key={item.key}>{item.content}</li>
+        ))}
+      </ul>
+      {items.length > SHOWN && (
+        <button
+          type="button"
+          aria-expanded={all}
+          onClick={() => setAll((v) => !v)}
+          className="mt-1 h-11 rounded-sm text-sm font-medium text-primary hover:underline md:h-8"
+        >
+          {all ? `Show fewer ${noun}` : `Show all ${items.length} ${noun}`}
+        </button>
+      )}
+    </>
+  );
+}
 
 type ManagerPanelProps = {
   manager: Manager;
@@ -35,7 +67,6 @@ export function ManagerPanel({
   onClose,
 }: ManagerPanelProps) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const [allSites, setAllSites] = useState(false);
   const replacesList = onBack !== undefined;
   useEffect(() => {
     if (replacesList) heading.current?.focus();
@@ -45,8 +76,7 @@ export function ManagerPanel({
   const managed = manager.siteIds
     .map((id) => ({ id, name: names.get(id) ?? `Site ${id}` }))
     .sort((a, b) => a.name.localeCompare(b.name, 'en-AU'));
-  const shown = allSites ? managed : managed.slice(0, SITES_SHOWN);
-  const summary = permissionSummary(manager.permissions);
+  const permissions = permissionLabels(manager.permissions);
   const name = fullName(manager);
 
   return (
@@ -123,44 +153,34 @@ export function ManagerPanel({
         Sites · <span className="tabular-nums">{managed.length}</span>
       </h3>
       {managed.length ? (
-        <>
-          <ul className="space-y-1 text-sm">
-            {shown.map((s) => (
-              <li key={s.id}>
-                <Link
-                  href={`/sites/${s.id}`}
-                  className="text-primary hover:underline"
-                >
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {managed.length > SITES_SHOWN && (
-            <button
-              type="button"
-              aria-expanded={allSites}
-              onClick={() => setAllSites((v) => !v)}
-              className="mt-1 h-11 rounded-sm text-sm font-medium text-primary hover:underline md:h-8"
-            >
-              {allSites ? 'Show fewer' : `Show all ${managed.length}`}
-            </button>
-          )}
-        </>
+        <ShortList
+          label="Sites"
+          noun="sites"
+          items={managed.map((s) => ({
+            key: s.id,
+            content: (
+              <Link
+                href={`/sites/${s.id}`}
+                className="text-primary hover:underline"
+              >
+                {s.name}
+              </Link>
+            ),
+          }))}
+        />
       ) : (
         <p className="text-sm text-muted-foreground">No sites.</p>
       )}
 
-      <h3 className={SUBHEAD}>Permissions</h3>
-      {summary.length ? (
-        <dl className="grid grid-label-value gap-x-4 gap-y-1 text-sm">
-          {summary.map((line) => (
-            <div key={line.area} className="contents">
-              <dt className="text-muted-foreground">{line.area}</dt>
-              <dd>{line.verbs}</dd>
-            </div>
-          ))}
-        </dl>
+      <h3 className={SUBHEAD}>
+        Permissions · <span className="tabular-nums">{permissions.length}</span>
+      </h3>
+      {permissions.length ? (
+        <ShortList
+          label="Permissions"
+          noun="permissions"
+          items={permissions.map((name) => ({ key: name, content: name }))}
+        />
       ) : (
         <p className="text-sm text-muted-foreground">No permissions.</p>
       )}

@@ -1,8 +1,4 @@
-import {
-  PERMISSION_AREAS,
-  PERMISSIONS,
-  type PermissionKey,
-} from '@/lib/data/permissions';
+import { PERMISSIONS, type PermissionKey } from '@/lib/data/permissions';
 import type { Manager } from '@/lib/data/types';
 
 export type ManagerView = 'all' | 'login-on' | 'login-off' | 'removed';
@@ -69,17 +65,10 @@ export function viewCounts(
   return counts;
 }
 
-/** One line per area with any tick, in the form's order. */
-export function permissionSummary(
-  keys: readonly PermissionKey[]
-): { area: string; verbs: string }[] {
+/** The ticked permissions by the names and order the form uses. */
+export function permissionLabels(keys: readonly PermissionKey[]): string[] {
   const ticked = new Set(keys);
-  return PERMISSION_AREAS.flatMap((area) => {
-    const verbs = PERMISSIONS.filter(
-      (p) => p.area === area && ticked.has(p.key)
-    ).map((p) => p.label.toLocaleLowerCase('en-AU'));
-    return verbs.length ? [{ area, verbs: verbs.join(', ') }] : [];
-  });
+  return PERMISSIONS.filter((p) => ticked.has(p.key)).map((p) => p.label);
 }
 
 const byKey = new Map(PERMISSIONS.map((p) => [p.key as PermissionKey, p]));

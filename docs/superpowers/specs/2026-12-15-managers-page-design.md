@@ -71,7 +71,7 @@ Managers   48 managers, 3 with login off                   [+ Add manager]
 │ jcitizen · jane@example.com                │ │ jcitizen · Login on      │
 │────────────────────────────────────────────│ │ email · phone            │
 │ ...                                        │ │ Sites (12)               │
-│                                            │ │ Permissions by area      │
+│                                            │ │ Permissions (28)         │
 │                                            │ │ [Edit] [Remove]          │
 └────────────────────────────────────────────┘ └──────────────────────────┘
 ```
@@ -92,9 +92,10 @@ Managers   48 managers, 3 with login off                   [+ Add manager]
   or "No number").
 - **Sites (n):** the site names, each linking to its site page, with "Show all"
   after 8.
-- **Permissions:** one line per area that has any tick, in the form's order,
-  for example "Tenants: view, add, update". Areas with none are left out; no
-  ticks at all says "No permissions".
+- **Permissions (n):** the ticked permissions by the same names and order as
+  the form, with "Show all" after 8; a summary by area confused the owner
+  because it didn't match the form (16 Dec 2026). No ticks at all says "No
+  permissions".
 - Actions: **Edit** and **Remove**. In the Removed view: the date removed and
   **Restore** instead.
 - From 1024px the panel sits beside the list and is hidden until a manager is

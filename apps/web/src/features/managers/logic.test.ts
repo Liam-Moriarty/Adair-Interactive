@@ -3,7 +3,7 @@ import type { Manager } from '@/lib/data/types';
 import {
   emptyDraft,
   filterManagers,
-  permissionSummary,
+  permissionLabels,
   removeManager,
   restoreManager,
   toggle,
@@ -98,13 +98,14 @@ describe('viewCounts', () => {
   });
 });
 
-describe('permissionSummary', () => {
-  it('lists only ticked areas, in form order', () => {
+describe('permissionLabels', () => {
+  it('names the ticked permissions as the form does, in form order', () => {
     expect(
-      permissionSummary(['tenants-update', 'compliance-view', 'tenants-view'])
+      permissionLabels(['tenants-update', 'compliance-view', 'tenants-view'])
     ).toEqual([
-      { area: 'Compliance', verbs: 'view snapshot' },
-      { area: 'Tenants', verbs: 'view, update' },
+      'View Site Compliance Snapshot',
+      'View Site Tenants',
+      'Update Site Tenant',
     ]);
   });
 });

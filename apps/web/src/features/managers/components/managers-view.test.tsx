@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { mockManagers } from '@/lib/data/mock-managers';
 import { mockSites } from '@/lib/data/mock-sites';
+import { PERMISSIONS } from '@/lib/data/permissions';
 import { filterManagers, fullName } from '../logic';
 import { ManagersProvider, useManagers } from '../store';
 import { useState } from 'react';
@@ -141,5 +142,23 @@ describe('ManagersView, after review', () => {
     expect(
       await screen.findByText(`Kim ${first.lastName} added.`)
     ).toBeDefined();
+  });
+});
+
+describe('the panel’s permissions', () => {
+  it('uses the form’s names and order, the first 8 then all', async () => {
+    const full = mockManagers.find((m) => m.permissions.length === 43)!;
+    const user = setup({ manager: full.id });
+    const list = () =>
+      within(screen.getByRole('list', { name: 'Permissions' }))
+        .getAllByRole('listitem')
+        .map((li) => li.textContent);
+    const names = PERMISSIONS.map((x) => x.label);
+    expect(names).toContain('Add Site Tenant');
+    expect(list()).toEqual(names.slice(0, 8));
+    await user.click(
+      screen.getByRole('button', { name: 'Show all 43 permissions' })
+    );
+    expect(list()).toEqual(names);
   });
 });
