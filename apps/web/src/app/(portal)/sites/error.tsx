@@ -6,7 +6,7 @@ export default function SiteError({ reset }: { reset: () => void }) {
   return (
     <div className="pt-6 pb-12">
       <h1 className="font-display text-display font-semibold">
-        We couldn’t load this site
+        We couldn’t load this page
       </h1>
       <p className="mt-2 text-muted-foreground">
         Something went wrong on our side. Try again, or go back to your sites.
