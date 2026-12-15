@@ -590,12 +590,13 @@ Small. Download sits at the right, and under the name below 768px.
 
 ### File drop area
 
-A 2px dashed box across the page: "Drag files here, or use Upload documents"
-in Label weight, with the accepted types and size under it. The whole window
-takes the drop, not just the box. While files are over the page the box turns
-Purple on Muted and says "Let go to add the files", and it stays in view when the
-list is scrolled. Below 768px only the types
-and size are shown, since touch screens can't drag files in.
+The page's one upload control: a 2px dashed box across the page, and a button,
+so it can be dropped on, clicked or used by keyboard. An upload icon in Purple,
+"Drag files here, or click to choose" in Label weight, then the accepted types
+and size. On hover the border turns Purple on Muted. The whole window takes a
+drop, not just the box. While files are over the page it says "Let go to add
+the files" and stays in view when the list is scrolled. Below 768px it says
+"Choose files to upload", since touch screens can't drag files in.
 
 ### Upload result
 

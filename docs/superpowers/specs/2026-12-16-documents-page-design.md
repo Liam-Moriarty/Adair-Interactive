@@ -37,7 +37,8 @@ off and nothing says which file is newest.
 ## The page
 
 ```
-Documents   14 documents                              [Upload documents]
+Documents   14 documents
+┌ ─ ─ ─ ─ ─ ─ ─  Drag files here, or click to choose  ─ ─ ─ ─ ─ ─ ─ ─ ┐
 [Search file name]
 Files are not available in the prototype...
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -56,10 +57,10 @@ Files are not available in the prototype...
 
 ## Upload
 
-- **Upload documents** opens the computer's file picker, several at once.
-- **Drag and drop** (project owner, 16 Dec 2026): files let go anywhere on the
-  page go through the same checks. A dashed box says so, and changes while
-  files are over the page. Upload documents stays for keyboard and touch.
+- **One box does both** (project owner, 16 Dec 2026): drop files anywhere on
+  the page, or press the box to open the computer's file picker. Both take
+  several files at once and go through the same checks. The box changes while
+  files are over the page. It replaced a separate Upload documents button.
 - Accepts PDF, Word, Excel and images (JPG, PNG), up to 20 MB each (my call;
   the current page's limits are not known, and its picker offers images only).
 - Files that pass go to the top of the list with today's date, and a status
@@ -71,7 +72,7 @@ Files are not available in the prototype...
 
 ## States
 
-- None yet: "No documents yet", pointing to Upload documents above.
+- None yet: "No documents yet", pointing to the box above.
 - No match: "No documents match" with Clear search.
 - Loading: a skeleton in the list's shape.
 
@@ -83,7 +84,7 @@ layout holds uploads for the session, as for managers.
 
 ## Accessibility
 
-The file picker is a real file input behind a visible button; problems and
+The file picker is a real file input behind the box, which is a button; problems and
 the status line are announced; every Download button names its file.
 
 ## Left to the builder

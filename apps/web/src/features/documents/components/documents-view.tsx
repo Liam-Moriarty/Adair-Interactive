@@ -121,42 +121,49 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
             ? `Showing ${visible.length} of ${count(documents.length)}`
             : count(documents.length)}
         </p>
-        <button
-          type="button"
-          onClick={() => picker.current?.click()}
-          className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed md:ml-auto md:h-10"
-        >
-          <Upload className="size-4" strokeWidth={1.75} aria-hidden="true" />
-          Upload documents
-        </button>
-        <input
-          ref={picker}
-          type="file"
-          multiple
-          accept={ACCEPT}
-          tabIndex={-1}
-          aria-label="Choose documents to upload"
-          onChange={onChoose}
-          className="sr-only"
-        />
       </DocumentsHead>
-      {/* Touch screens can't drag files in, so phones get the rules only. */}
-      <div
+      {/* One control for both ways in: drop files, or press it to choose them. */}
+      <input
+        ref={picker}
+        type="file"
+        multiple
+        accept={ACCEPT}
+        tabIndex={-1}
+        aria-label="Choose documents to upload"
+        onChange={onChoose}
+        className="sr-only"
+      />
+      <button
+        type="button"
+        onClick={() => picker.current?.click()}
         className={
           dragging
-            ? 'z-10 text-center md:sticky md:top-4 md:rounded-lg md:border-2 md:border-dashed md:border-primary md:bg-muted md:px-4 md:py-6'
-            : 'md:rounded-lg md:border-2 md:border-dashed md:border-input md:px-4 md:py-6 md:text-center'
+            ? 'sticky top-4 z-10 flex w-full flex-col items-center gap-1 rounded-lg border-2 border-dashed border-primary bg-muted px-4 py-6'
+            : 'flex w-full cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed border-input px-4 py-6 hover:border-primary hover:bg-muted'
         }
       >
-        <p className="hidden font-medium md:block">
-          {dragging
-            ? 'Let go to add the files'
-            : 'Drag files here, or use Upload documents'}
-        </p>
-        <p className="text-sm text-muted-foreground">
+        <Upload
+          className="size-5 text-primary"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+        {dragging ? (
+          <span className="font-medium">Let go to add the files</span>
+        ) : (
+          <>
+            <span className="hidden font-medium md:inline">
+              Drag files here, or click to choose
+            </span>
+            {/* Touch screens can't drag files in. */}
+            <span className="font-medium md:hidden">
+              Choose files to upload
+            </span>
+          </>
+        )}
+        <span className="text-sm text-muted-foreground">
           PDF, Word, Excel, JPG or PNG, up to 20 MB each.
-        </p>
-      </div>
+        </span>
+      </button>
 
       <p
         ref={statusRef}
@@ -189,8 +196,8 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
             No documents yet
           </h2>
           <p className="mt-2 max-w-prose text-muted-foreground">
-            Company files that don&apos;t belong to one site appear here. Use
-            Upload documents to add the first.
+            Company files that don&apos;t belong to one site appear here. Add
+            the first with the box above.
           </p>
         </div>
       ) : (

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { CompanyDocument } from '@/lib/data/company-documents';
@@ -128,5 +128,24 @@ describe('dropping files on the page', () => {
     const text = { dataTransfer: { types: ['text/plain'], files: [] } };
     expect(fireEvent.dragOver(document.body, text)).toBe(true);
     expect(screen.queryByText('Let go to add the files')).toBeNull();
+  });
+});
+
+describe('the upload box', () => {
+  it('opens the file picker by mouse and by keyboard', async () => {
+    const user = setup();
+    const open = vi.spyOn(picker() as HTMLInputElement, 'click');
+    const box = screen.getByRole('button', { name: /click to choose/ });
+    await user.click(box);
+    box.focus();
+    await user.keyboard('{Enter}');
+    expect(open).toHaveBeenCalledTimes(2);
+  });
+
+  it('is the only upload control', () => {
+    setup();
+    expect(
+      screen.queryByRole('button', { name: 'Upload documents' })
+    ).toBeNull();
   });
 });
