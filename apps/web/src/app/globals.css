@@ -139,6 +139,11 @@
     grid-template-columns: minmax(2rem, 1fr) minmax(0, 86rem) minmax(2rem, 1fr);
   }
 
+  /* On paper the page alone, without gutters: the printer adds its margins. */
+  @media print {
+    display: block;
+  }
+
   /* No specificity, so full-width can override it. */
   :where(& > *) {
     grid-column: 2;

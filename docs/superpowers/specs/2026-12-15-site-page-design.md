@@ -165,9 +165,10 @@ Diagram & manual. With a search that matches nothing: "No documents match".
 
 ## Annual compliance report
 
-The head's button opens `/sites/{id}/annual-report` in the same tab: a bare,
-print-ready page with no top bar, site head or tabs, and a "Back to site" link
-that is hidden when printed. It is laid out like the report the owner supplied
+The head's button opens `/sites/{id}/annual-report` inside the portal, with the
+sidebar and page bar on screen only (owner, 16 Dec 2026; it was a bare page
+before). On paper only the report
+prints. It has no site head or tabs. It is laid out like the report the owner supplied
 (a separate route group, so the Sites layout does not wrap it). The date of
 review is today. The page shows: site name, address, date of review,
 the four items with a tick or cross and their validity dates, an empty

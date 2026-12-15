@@ -18,7 +18,7 @@ export function PageBar({
   search?: ReactNode;
 }) {
   return (
-    <header className="z-20 flex flex-wrap items-center gap-x-1 gap-y-2 border-b border-border bg-surface px-2 py-2 full-width md:sticky md:top-0 md:h-18 md:flex-nowrap md:gap-x-3 md:px-6 md:py-0 xl:px-8">
+    <header className="z-20 flex print:hidden flex-wrap items-center gap-x-1 gap-y-2 border-b border-border bg-surface px-2 py-2 full-width md:sticky md:top-0 md:h-18 md:flex-nowrap md:gap-x-3 md:px-6 md:py-0 xl:px-8">
       <PhoneMenu />
       <div className="min-w-0 flex-1">
         {back}
