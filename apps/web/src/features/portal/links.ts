@@ -30,7 +30,7 @@ export const SECTIONS: readonly PortalLink[] = [
   { label: 'Managers', icon: Users, href: '/managers' },
   { label: 'Documents', icon: FileText, href: '/documents' },
   { label: 'Reports', icon: ChartColumn, href: '/reports' },
-  soon('Knowledge base', BookOpen),
+  { label: 'Knowledge base', icon: BookOpen, href: '/knowledge-base' },
 ];
 
 /** The current portal's side links, in its order. They go to Coming soon for

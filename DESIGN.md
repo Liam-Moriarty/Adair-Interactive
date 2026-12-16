@@ -654,6 +654,22 @@ what to do instead.
 - **On paper:** only the sheet prints, on white, without its frame. Table
   headings repeat on each page and a row is never split.
 
+### Knowledge base
+
+- **Topic card:** a 44px Primary circle with the topic's icon, its name in
+  Headline and a line about it, then its questions as 48px rows with a chevron.
+  Every question shows; nothing is hidden behind "read more".
+- **Article:** one column of at most 42rem on a Surface card. The question, the
+  short answer at 18px, then the detail. The rest of the topic sits beside it
+  from 1024px, and below it on smaller screens.
+- **Steps** are numbered in Primary circles, only where order matters.
+  **Facts** put the figure large in Primary over its label. **Notes** sit on
+  Attention Soft with an info icon; one to an article.
+- **Drawings** use the page's own tokens on Canvas, and say in words what they
+  show.
+- **Search results:** the title, then the sentence with the match on Attention
+  Soft.
+
 ### Confirmation dialog
 
 For a change that takes something away (removing a manager). A modal on a

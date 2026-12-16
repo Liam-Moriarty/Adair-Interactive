@@ -207,6 +207,11 @@
   }
 }
 
+/* An article with the rest of its topic beside it. */
+@utility article-layout {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
 /* A row that scrolls sideways on phones without showing a scrollbar. */
 @utility no-scrollbar {
   scrollbar-width: none;
