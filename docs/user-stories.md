@@ -296,9 +296,8 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-20, US-23 and US-37 to
-US-40) belong to other screens: sign-in and account,
-knowledge base and help. The managers stories (US-31 to US-33) and the company
+The remaining vault stories (US-01 to US-04, US-20, US-23 and US-38 to
+US-40) belong to other screens: sign-in and account, and help. The managers stories (US-31 to US-33) and the company
 documents stories (US-29 and US-30) are checked in the sections below. Each of
 the rest is validated when its
 screen comes up.
@@ -488,3 +487,25 @@ The project owner approved the design. **Built 16 Dec 2026** on sample data
    says otherwise.
 2. **A past report shows today's data.** If clients keep reports as a record,
    the real system should store what each one said on the day.
+
+# Knowledge base page
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** the project
+owner asked for the page, easier to read than the current one
+
+The client owner login's knowledge base was opened and its search read.
+Nothing was changed. Evidence: `ev_f7e174fb…`.
+
+## Stories
+
+| ID    | Story                     | Status        | Evidence                | Notes                                                                                                               |
+| ----- | ------------------------- | ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| US-37 | Searchable knowledge base | **Validated** | the page and its search | One list of 17 articles, each cut short behind Read More. Search by word. A message when nothing matches. No topics |
+
+## Built (16 Dec 2026)
+
+On sample data (`/knowledge-base`): four topics, a page for each answer, and
+search. The facts are the current portal's, **reworded in plain language, so
+Adair should check the articles before clients see them**. The places that
+needed interpreting are listed in
+`docs/superpowers/specs/2026-12-16-knowledge-base-design.md`.
