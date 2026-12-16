@@ -53,11 +53,12 @@ repeat.
 
 ### The form
 
-1. **What to include:** the six types as tick boxes, each with a line saying
+1. **Title:** first, as people expect (owner, 16 Dec 2026). It fills itself in
+   from the choices below ("Warden List, Dec 2026") until the person changes
+   it, and a line under it says so.
+2. **What to include:** the six types as tick boxes, each with a line saying
    what it lists.
-2. **Sites:** the same picker as the manager form, with Select all shown.
-3. **Title:** filled in from the choices ("Warden list, Dec 2026") until the
-   person changes it.
+3. **Sites:** the same picker as the manager form, with Select all shown.
 
 Generate report opens the new report. At least one type, one site and a title;
 errors as on the manager form.

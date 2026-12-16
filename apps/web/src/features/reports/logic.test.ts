@@ -64,10 +64,10 @@ describe('suggestTitle', () => {
 });
 
 describe('validateReport', () => {
-  it('needs a type, a site and a title', () => {
+  it('needs a title, a type and a site', () => {
     expect(
       Object.keys(validateReport({ title: ' ', types: [], siteIds: [] }))
-    ).toEqual(['types', 'siteIds', 'title']);
+    ).toEqual(['title', 'types', 'siteIds']);
     expect(
       validateReport({ title: 'A', types: ['wardens'], siteIds: [1] })
     ).toEqual({});

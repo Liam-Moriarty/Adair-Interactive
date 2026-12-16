@@ -42,9 +42,9 @@ export function validateReport(
   draft: ReportDraft
 ): Partial<Record<keyof ReportDraft, string>> {
   const errors: Partial<Record<keyof ReportDraft, string>> = {};
+  if (!draft.title.trim()) errors.title = 'Enter a title.';
   if (!draft.types.length) errors.types = 'Choose at least one report.';
   if (!draft.siteIds.length) errors.siteIds = 'Choose at least one site.';
-  if (!draft.title.trim()) errors.title = 'Enter a title.';
   return errors;
 }
 

@@ -113,6 +113,21 @@ describe('the report form', () => {
     expect(push).not.toHaveBeenCalled();
   });
 
+  it('asks for the title first, and lists its error first', async () => {
+    const user = setup(<ReportForm />);
+    await user.click(screen.getByRole('button', { name: 'Generate report' }));
+    const list = screen.getByText('Fix these first').parentElement!;
+    expect(
+      within(list)
+        .getAllByRole('link')
+        .map((a) => a.textContent!.split(':')[0])
+    ).toEqual(['Title', 'What to include', 'Sites']);
+    const types = screen.getByRole('group', { name: /What to include/ });
+    expect(
+      title().compareDocumentPosition(types) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   it('fills in the title until it is changed by hand', async () => {
     const user = setup(<ReportForm />);
     await user.click(screen.getByRole('checkbox', { name: 'Warden List' }));

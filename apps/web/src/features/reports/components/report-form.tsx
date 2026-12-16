@@ -14,9 +14,9 @@ import { suggestTitle, validateReport, type ReportDraft } from '../logic';
 import { useReports } from '../store';
 
 const LABELS: Record<keyof ReportDraft, string> = {
+  title: 'Title',
   types: 'What to include',
   siteIds: 'Sites',
-  title: 'Title',
 };
 
 export const BackToReports = () => (
@@ -100,6 +100,44 @@ export function ReportForm() {
         )}
 
         <form noValidate onSubmit={onSubmit} className="mt-6 space-y-8">
+          <div className="max-w-lg">
+            <label
+              htmlFor={fieldId('title')}
+              className="block font-display text-headline font-semibold"
+            >
+              {LABELS.title} <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id={fieldId('title')}
+              type="text"
+              autoComplete="off"
+              value={draft.title}
+              onChange={(e) => setOwnTitle(e.target.value)}
+              aria-required
+              aria-invalid={errors.title ? true : undefined}
+              aria-describedby={
+                errors.title
+                  ? `${errorId('title')} ${id}-title-hint`
+                  : `${id}-title-hint`
+              }
+              className="mt-3 h-11 w-full rounded-md border border-input bg-surface px-3 text-base text-foreground aria-invalid:border-destructive md:h-10"
+            />
+            <p
+              id={`${id}-title-hint`}
+              className="mt-1 text-sm text-muted-foreground"
+            >
+              Leave it empty and it fills itself in from what you tick below.
+            </p>
+            {errors.title && (
+              <p
+                id={errorId('title')}
+                className="mt-1 text-sm font-medium text-destructive"
+              >
+                {errors.title}
+              </p>
+            )}
+          </div>
+
           <fieldset
             id={fieldId('types')}
             tabIndex={-1}
@@ -144,34 +182,6 @@ export function ReportForm() {
             error={errors.siteIds}
             errorId={errorId('siteIds')}
           />
-
-          <div className="max-w-lg">
-            <label
-              htmlFor={fieldId('title')}
-              className="block font-display text-headline font-semibold"
-            >
-              {LABELS.title} <span aria-hidden="true">*</span>
-            </label>
-            <input
-              id={fieldId('title')}
-              type="text"
-              autoComplete="off"
-              value={draft.title}
-              onChange={(e) => setOwnTitle(e.target.value)}
-              aria-required
-              aria-invalid={errors.title ? true : undefined}
-              aria-describedby={errors.title ? errorId('title') : undefined}
-              className="mt-3 h-11 w-full rounded-md border border-input bg-surface px-3 text-base text-foreground aria-invalid:border-destructive md:h-10"
-            />
-            {errors.title && (
-              <p
-                id={errorId('title')}
-                className="mt-1 text-sm font-medium text-destructive"
-              >
-                {errors.title}
-              </p>
-            )}
-          </div>
 
           <div className="flex flex-wrap gap-3 border-t border-border pt-6">
             <button
