@@ -14,38 +14,43 @@ import {
 const BUTTON =
   'inline-flex h-11 items-center rounded-md px-4 text-sm font-medium md:h-10';
 
-/** Asks before a soft delete. Focus stays in the dialog while it is open and
- * goes back to Remove when it closes. */
-export function RemoveDialog({
-  name,
-  onRemove,
+/** A button that asks before taking something away. Focus stays in the dialog
+ * while it is open and goes back to the button when it closes. */
+export function ConfirmDialog({
+  trigger,
+  title,
+  description,
+  action,
+  onConfirm,
 }: {
-  name: string;
-  onRemove: () => void;
+  /** The button that opens it, in a word. */
+  trigger: string;
+  title: string;
+  /** What happens, and how to undo it. */
+  description: string;
+  action: string;
+  onConfirm: () => void;
 }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger
         className={`${BUTTON} border border-input bg-surface text-attention-ink hover:bg-muted`}
       >
-        Remove
+        {trigger}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Remove {name}?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Their login is turned off and they move to Removed. You can restore
-            them.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel className="h-11 md:h-10">Cancel</AlertDialogCancel>
           <button
             type="button"
-            onClick={onRemove}
+            onClick={onConfirm}
             className={`${BUTTON} bg-destructive text-primary-foreground hover:bg-destructive/90`}
           >
-            Remove manager
+            {action}
           </button>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -8,7 +8,7 @@ import { formatDate } from '@/features/site/format';
 import { fullName, permissionLabels } from '../logic';
 import type { SiteName } from '../store';
 import { LoginBadge } from './login-badge';
-import { RemoveDialog } from './remove-dialog';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 
 const SHOWN = 8;
 
@@ -202,7 +202,13 @@ export function ManagerPanel({
             >
               Edit
             </Link>
-            <RemoveDialog name={name} onRemove={onRemove} />
+            <ConfirmDialog
+              trigger="Remove"
+              title={`Remove ${name}?`}
+              description="Their login is turned off and they move to Removed. You can restore them."
+              action="Remove manager"
+              onConfirm={onRemove}
+            />
           </>
         )}
       </div>
