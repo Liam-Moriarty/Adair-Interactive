@@ -16,6 +16,15 @@ export async function getSiteDetail(
   return site ? buildSiteDetail(structuredClone(site), today) : undefined;
 }
 
+/** The same for several sites at once, in the order asked for. */
+export async function getSiteDetails(
+  ids: readonly number[],
+  today: Date = todayInSydney()
+): Promise<SiteDetail[]> {
+  const found = await Promise.all(ids.map((id) => getSiteDetail(id, today)));
+  return found.filter((d) => d !== undefined);
+}
+
 export async function getSite(id: number): Promise<Site | undefined> {
   const site = mockSites.find((s) => s.id === id);
   return site ? structuredClone(site) : undefined;

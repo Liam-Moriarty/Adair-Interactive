@@ -29,7 +29,7 @@ export const SECTIONS: readonly PortalLink[] = [
   { label: 'Sites', icon: Building2, href: '/sites' },
   { label: 'Managers', icon: Users, href: '/managers' },
   { label: 'Documents', icon: FileText, href: '/documents' },
-  soon('Reports', ChartColumn),
+  { label: 'Reports', icon: ChartColumn, href: '/reports' },
   soon('Knowledge base', BookOpen),
 ];
 

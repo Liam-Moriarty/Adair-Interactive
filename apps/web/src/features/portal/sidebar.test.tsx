@@ -20,11 +20,12 @@ describe('Sidebar', () => {
     ['/sites', 'Sites'],
     ['/managers', 'Managers'],
     ['/documents', 'Documents'],
+    ['/reports', 'Reports'],
   ])('links to %s and marks only it current', (href, name) => {
     path.current = href;
     render(<Sidebar />);
     expect(screen.getByRole('link', { name }).getAttribute('href')).toBe(href);
-    const marked = ['Sites', 'Managers', 'Documents'].filter(
+    const marked = ['Sites', 'Managers', 'Documents', 'Reports'].filter(
       (n) => current(n) === 'page'
     );
     expect(marked).toEqual([name]);
@@ -40,7 +41,6 @@ describe('Sidebar', () => {
     render(<Sidebar />);
     const href = (name: string) =>
       screen.getAllByRole('link', { name })[0]!.getAttribute('href');
-    expect(href('Reports')).toBe('/coming-soon/reports');
     expect(href('Knowledge base')).toBe('/coming-soon/knowledge-base');
     for (const link of [
       'Brochures',
@@ -64,7 +64,7 @@ describe('Sidebar', () => {
       .map((a) => a.getAttribute('href')!)
       .filter((h) => h.startsWith('/coming-soon/'))
       .map((h) => h.split('/')[2]!);
-    expect(slugs.length).toBeGreaterThanOrEqual(10);
+    expect(slugs.length).toBeGreaterThanOrEqual(9);
     for (const slug of slugs) expect(comingSoonTitle(slug)).toBeDefined();
     expect(comingSoonTitle('log-out')).toBe('Log out');
     expect(comingSoonTitle('my-account')).toBe('My account');

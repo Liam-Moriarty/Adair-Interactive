@@ -7,10 +7,13 @@ import { Checkbox } from '@/components/ui/checkbox';
  * role="checkbox", so the name is tied with aria-labelledby. */
 export function Tick({
   label,
+  hint,
   checked,
   onChange,
 }: {
   label: string;
+  /** A line under the name, saying what the tick means. */
+  hint?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
 }) {
@@ -21,8 +24,18 @@ export function Tick({
         checked={checked}
         onCheckedChange={(value) => onChange(value === true)}
         aria-labelledby={id}
+        aria-describedby={hint ? `${id}-hint` : undefined}
       />
-      <span id={id}>{label}</span>
+      <span>
+        <span id={id} className={hint ? 'font-medium' : undefined}>
+          {label}
+        </span>
+        {hint && (
+          <span id={`${id}-hint`} className="block text-muted-foreground">
+            {hint}
+          </span>
+        )}
+      </span>
     </label>
   );
 }

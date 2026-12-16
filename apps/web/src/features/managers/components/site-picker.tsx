@@ -10,6 +10,7 @@ const LINK_BUTTON =
 
 export function SitePicker({
   id,
+  legend,
   sites,
   value,
   onChange,
@@ -18,6 +19,7 @@ export function SitePicker({
 }: {
   /** Where the error list links to; the fieldset is named by its legend. */
   id: string;
+  legend: string;
   sites: SiteName[];
   value: number[];
   onChange: (ids: number[]) => void;
@@ -50,7 +52,7 @@ export function SitePicker({
       aria-invalid={error ? true : undefined}
     >
       <legend className="font-display text-headline font-semibold">
-        Sites to manage <span aria-hidden="true">*</span>
+        {legend} <span aria-hidden="true">*</span>
       </legend>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="relative w-full md:w-80">
