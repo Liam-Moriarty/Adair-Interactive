@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Titillium+Web:wght@600&display=swap"
         />
       </head>
-      <body className="min-w-80 bg-background text-foreground antialiased">
+      <body className="min-w-80 bg-background text-foreground print:bg-surface antialiased">
         {children}
       </body>
     </html>

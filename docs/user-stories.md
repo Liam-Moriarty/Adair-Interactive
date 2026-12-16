@@ -296,8 +296,8 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-20, US-23 and US-34 to
-US-40) belong to other screens: sign-in and account, reports,
+The remaining vault stories (US-01 to US-04, US-20, US-23 and US-37 to
+US-40) belong to other screens: sign-in and account,
 knowledge base and help. The managers stories (US-31 to US-33) and the company
 documents stories (US-29 and US-30) are checked in the sections below. Each of
 the rest is validated when its
@@ -442,3 +442,49 @@ The project owner said to start the page, so it follows the suggestions.
   about, and when, is still open.
 - **US-03, my account:** the person's menu has My account and Log out. Both
   open the Coming soon page until sign-in is built.
+
+# Reports page
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** waiting for the
+project owner's go-ahead
+
+The client owner login's `/report` page was loaded once, and one existing
+report that holds all six types was opened to read its column names. Nothing
+was generated, downloaded or deleted. The form and the delete question were
+read from the page's own code. Evidence: `ev_570bfaf7…` (the list) and
+`ev_1b6fbafe…` (one report). Structure and counts only.
+
+## Stories
+
+| ID    | Story                          | Status                                           | Evidence                    | Notes                                                                                                                                                |
+| ----- | ------------------------------ | ------------------------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-34 | Generate a report across sites | **Validated (form)** · result **Unverifiable**   | form posting to `/report`   | Generate report opens a form: a title, sites (picked by typing to search), and six tick boxes. A report can hold several types. Generate not pressed |
+| US-35 | Find and download past reports | **Validated** · file content **Unverifiable**    | `/report`, `/report/{name}` | A table: title, every site's name, contents, date generated. Open, CSV and PDF per report. 36 reports, 10 a page, no search. Download not pressed    |
+| US-36 | Delete a report                | **Validated (exists)** · effect **Unverifiable** | page script                 | A delete button asks "Are you sure?" and says it can't be undone. Not pressed                                                                        |
+
+## What each report type shows
+
+| Type                                          | Columns                                                                                                                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site Manager Report                           | Site, then its managers: name, phone, email                                                                                                                   |
+| Warden List                                   | Per site: position, name, phone, email, location, training date, training                                                                                     |
+| Tenant List                                   | Per site: tenant, location, contact name, phone, email                                                                                                        |
+| Training Dates                                | Site, last and next training, last and next exercise                                                                                                          |
+| Compliance Report, Upcoming Compliance Report | A table of sites against the four checks, and per site the dates behind each check. Which of the two tables belongs to which type was not clear from the page |
+
+### Found on the way, not stories
+
+- **Long rows:** a report on 30 sites lists all 30 names in its row, so only a
+  few reports fit on a screen.
+- **No search,** and titles repeat, so past reports are hard to tell apart.
+- **One date format here has the time but not the time zone.**
+
+## Answers (16 Dec 2026)
+
+The project owner approved the design. **Built 16 Dec 2026** on sample data
+(`/reports`).
+
+1. **"Upcoming" looks 90 days ahead** and includes what is overdue, until Adair
+   says otherwise.
+2. **A past report shows today's data.** If clients keep reports as a record,
+   the real system should store what each one said on the day.

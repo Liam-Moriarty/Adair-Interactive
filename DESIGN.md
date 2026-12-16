@@ -642,6 +642,18 @@ A line in Green says what was added ("2 documents added."). Files that could
 not be added are listed below it in a Critical Soft box, each with its name and
 what to do instead.
 
+### Reports
+
+- **List:** one row per report: the title, what it holds in Body Small, then
+  the number of sites and the date at the right. Never the sites' names. A ⋮
+  button ends the row, with Print or save as PDF, Download CSV and Delete (in
+  Critical). Below 768px it sits at the top right of the row.
+- **Report sheet:** the title, a line of facts and the logo over a hairline,
+  then a section per type. Where a site has several rows, its name heads them
+  on a Canvas band. A status is its mark and its word.
+- **On paper:** only the sheet prints, on white, without its frame. Table
+  headings repeat on each page and a row is never split.
+
 ### Confirmation dialog
 
 For a change that takes something away (removing a manager). A modal on a

@@ -1,4 +1,5 @@
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
+import { toCsv } from '@/lib/csv';
 import { checksMet, siteState } from './logic';
 
 // The first seven keep the current portal's names so existing spreadsheets
@@ -24,12 +25,6 @@ const STATE_WORDS = {
   'no-data': 'No data',
 } as const;
 
-function field(value: string): string {
-  // A leading = + - @ makes spreadsheets run the cell as a formula.
-  const safe = /^[=+\-@]/.test(value) ? `'${value}` : value;
-  return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
-}
-
 function row(site: Site): string[] {
   const { checks } = site;
   return [
@@ -49,10 +44,7 @@ function row(site: Site): string[] {
 }
 
 export function sitesToCsv(sites: readonly Site[]): string {
-  const lines = [CSV_COLUMNS, ...sites.map(row)].map((cells) =>
-    cells.map(field).join(',')
-  );
-  return `\uFEFF${lines.join('\r\n')}\r\n`;
+  return toCsv([CSV_COLUMNS, ...sites.map(row)]);
 }
 
 export function csvFileName(date: Date): string {

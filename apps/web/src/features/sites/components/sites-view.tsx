@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CheckKey, Site } from '@/lib/data/types';
 import { SITES_ADDRESS_KEY } from '@/features/site/components/back-to-sites';
+import { downloadCsv } from '@/lib/csv';
 import { csvFileName, sitesToCsv } from '../csv';
 import {
   filterSites,
@@ -31,19 +32,6 @@ const SMALL_PORTFOLIO = 8;
 
 const activeCheck = (view: View): CheckKey | null =>
   view.startsWith('missing-') ? (view.slice(8) as CheckKey) : null;
-
-function downloadCsv(sites: Site[]) {
-  const blob = new Blob([sitesToCsv(sites)], {
-    type: 'text/csv;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = csvFileName(new Date());
-  link.click();
-  // Safari needs the URL a moment after the click.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 type SitesViewProps = { sites: Site[]; initial: SitesUrlState };
 
@@ -148,7 +136,7 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         : `${sitesWord(sites.length)}, all complete`;
 
   const onExport = () => {
-    downloadCsv(visible);
+    downloadCsv(sitesToCsv(visible), csvFileName(new Date()));
     setExported(visible.length);
   };
 

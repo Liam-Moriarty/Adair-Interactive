@@ -250,8 +250,8 @@ export function Sidebar() {
       <aside
         className={
           collapsed
-            ? `sticky top-0 hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block ${toggled ? 'sidebar-slide' : ''}`
-            : `sticky top-0 hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block xl:w-64 ${toggled ? 'sidebar-slide' : ''}`
+            ? `sticky top-0 hidden print:hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block ${toggled ? 'sidebar-slide' : ''}`
+            : `sticky top-0 hidden print:hidden h-dvh w-22 shrink-0 overflow-hidden border-r border-border bg-surface md:block xl:w-64 ${toggled ? 'sidebar-slide' : ''}`
         }
       >
         {/* Already at its final width while the sidebar slides, so names are

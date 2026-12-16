@@ -335,6 +335,7 @@ function FormBody({
 
           <SitePicker
             id={fieldId('siteIds')}
+            legend={LABELS.siteIds}
             sites={sites}
             value={draft.siteIds}
             onChange={(ids) => set('siteIds', ids)}
