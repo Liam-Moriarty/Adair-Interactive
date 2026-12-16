@@ -60,7 +60,7 @@ describe('PageBar', () => {
     render(bar());
     await user.click(screen.getByRole('button', { name: /Robin Hale/ }));
     const item = await screen.findByRole('menuitem', { name: 'My account' });
-    expect(item.getAttribute('href')).toBe('/coming-soon/my-account');
+    expect(item.getAttribute('href')).toBe('/my-account');
     expect(
       screen.getByRole('menuitem', { name: 'Log out' }).getAttribute('href')
     ).toBe('/coming-soon/log-out');

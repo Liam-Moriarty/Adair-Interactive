@@ -9,10 +9,10 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type ReactNode,
 } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { PageBar } from '@/features/portal/page-bar';
+import { Field, INPUT } from '@/components/field';
 import { Switch } from '@/components/ui/switch';
 import {
   draftFrom,
@@ -41,53 +41,8 @@ const FIELD_ORDER: Array<keyof ManagerDraft> = [
   'permissions',
 ];
 
-const INPUT =
-  'h-11 w-full rounded-md border border-input bg-surface px-3 text-base text-foreground aria-invalid:border-destructive md:h-10';
-
 const BACK =
   '-ml-2 inline-flex h-11 items-center gap-2 rounded-md px-2 text-sm font-medium text-primary hover:bg-muted md:h-10';
-
-function Field({
-  id,
-  label,
-  required,
-  hint,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  required?: boolean;
-  hint?: string;
-  error?: string;
-  children: (describedBy: string | undefined) => ReactNode;
-}) {
-  const describedBy =
-    [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') ||
-    undefined;
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium">
-        {label}
-        {required && <span aria-hidden="true"> *</span>}
-      </label>
-      {children(describedBy)}
-      {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-muted-foreground">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p
-          id={`${id}-error`}
-          className="mt-1 text-sm font-medium text-destructive"
-        >
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 /** Add a manager (no editId) or edit one. Works on the session's sample data;
  * the password is checked and then dropped, never stored. */
