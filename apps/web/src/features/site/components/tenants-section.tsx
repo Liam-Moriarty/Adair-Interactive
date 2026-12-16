@@ -90,6 +90,7 @@ export function TenantsSection({
   return (
     <Section
       title="Tenants"
+      sample
       action={
         <AddButton
           onClick={(opener) => openPanel(null, emptyTenantDraft(), opener)}

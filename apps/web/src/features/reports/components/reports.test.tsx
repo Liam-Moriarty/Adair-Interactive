@@ -15,6 +15,7 @@ import { ReportsView } from './reports-view';
 const push = vi.fn();
 vi.mock('next/navigation', () => ({
   usePathname: () => '/reports',
+  useSearchParams: () => null,
   useRouter: () => ({ push }),
 }));
 

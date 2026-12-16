@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { NotAvailableYet } from '@/features/portal/data-mode';
 import { loadSiteDetail } from '@/features/site/load';
 import { Section } from '@/features/site/components/section';
 import { DocumentFolders } from '@/features/site/components/document-folders';
@@ -10,7 +11,11 @@ export default async function DocumentsPage({ params }: Props) {
   if (!detail) notFound();
   return (
     <Section title="Documents">
-      <DocumentFolders documents={detail.documents} />
+      {detail.documents === null ? (
+        <NotAvailableYet change="Upload documents" />
+      ) : (
+        <DocumentFolders documents={detail.documents} />
+      )}
     </Section>
   );
 }

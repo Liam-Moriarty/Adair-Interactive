@@ -89,6 +89,7 @@ export function WardensSection({
   return (
     <Section
       title="Wardens"
+      sample
       action={
         <AddButton onClick={(opener) => add('', opener)}>Add warden</AddButton>
       }

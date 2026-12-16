@@ -1,10 +1,5 @@
-import { mockSites } from './mock-sites';
-import {
-  buildSiteDetail,
-  todayInSydney,
-  toIso,
-  type IsoDate,
-} from './site-detail';
+import { todayInSydney, toIso, type IsoDate } from './site-detail';
+import { getSiteDetails, getSites } from './sites';
 
 /** A visit coming up at one of the owner's sites. */
 export type Notification = {
@@ -17,16 +12,21 @@ export type Notification = {
 
 const SHOWN = 5;
 
-// The only way the app reads notifications. The sample ones are the soonest
-// visits on the sample sites, so each matches the page it links to.
+// The only way the app reads notifications: the soonest visits on the sites,
+// so each matches the page it links to.
 export async function getNotifications(
   today: Date = todayInSydney()
 ): Promise<Notification[]> {
   const from = toIso(today);
-  return mockSites
-    .flatMap((site) =>
-      buildSiteDetail(site, today)
-        .visits.filter((v) => v.stage === 'Scheduled' && v.date >= from)
+  const sites = await getSites();
+  const details = await getSiteDetails(
+    sites.map((s) => s.id),
+    today
+  );
+  return details
+    .flatMap(({ site, visits }) =>
+      visits
+        .filter((v) => v.stage === 'Scheduled' && v.date >= from)
         .map((v) => ({
           id: `${site.id}-${v.jobNumber}`,
           kind: v.kind,

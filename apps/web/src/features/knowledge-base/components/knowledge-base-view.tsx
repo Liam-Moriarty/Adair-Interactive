@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { ARTICLES, TOPICS } from '@/lib/data/articles';
+import { useAddress } from '@/features/portal/use-address';
 import { PageBar } from '@/features/portal/page-bar';
 import { SearchField } from '@/features/sites/components/toolbar';
 import { searchArticles, type Found } from '../logic';
@@ -12,7 +13,8 @@ import { TOPIC_ICONS } from './topics';
 const count = (n: number) => `${n} ${n === 1 ? 'article' : 'articles'}`;
 
 export function KnowledgeBaseView({ initialQuery }: { initialQuery: string }) {
-  const [query, setQuery] = useState(initialQuery);
+  const address = useAddress();
+  const [query, setQuery] = useState(address?.get('q') ?? initialQuery);
   const searching = query.trim() !== '';
   const found = searchArticles(query);
 

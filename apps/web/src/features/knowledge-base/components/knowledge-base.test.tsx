@@ -5,9 +5,16 @@ import { ARTICLES, TOPICS } from '@/lib/data/articles';
 import { ArticleView } from './article-view';
 import { KnowledgeBaseView } from './knowledge-base-view';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/knowledge-base' }));
+const address = vi.hoisted(() => ({ search: '' }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/knowledge-base',
+  useSearchParams: () => new URLSearchParams(address.search),
+}));
 
-afterEach(() => window.history.replaceState(null, '', '/'));
+afterEach(() => {
+  address.search = '';
+  window.history.replaceState(null, '', '/');
+});
 
 const article = (slug: string) => ARTICLES.find((a) => a.slug === slug)!;
 
@@ -38,8 +45,17 @@ describe('the knowledge base home', () => {
     expect(window.location.search).toBe('?q=lift+lobby');
   });
 
+  it('keeps the search on the way back from an article', () => {
+    // The page's own copy is from before anything was typed.
+    address.search = 'q=floor';
+    render(<KnowledgeBaseView initialQuery="" />);
+    expect(screen.getByRole('list', { name: 'Results' })).toBeDefined();
+    expect(screen.getByRole<HTMLInputElement>('searchbox').value).toBe('floor');
+  });
+
   it('points to Adair when nothing matches', async () => {
     const user = userEvent.setup();
+    address.search = 'q=zebra';
     render(<KnowledgeBaseView initialQuery="zebra" />);
     expect(screen.getByText('No articles match')).toBeDefined();
     const clear = screen.getAllByRole('button', { name: 'Clear search' });

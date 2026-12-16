@@ -48,7 +48,7 @@ export default async function BuildingPage({ params }: Props) {
 
   return (
     <>
-      <Section title="Facility">
+      <Section sample title="Facility">
         <dl className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label}>
@@ -62,7 +62,7 @@ export default async function BuildingPage({ params }: Props) {
       </Section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Section title="Operating hours">
+        <Section sample title="Operating hours">
           <Table
             layout="fit"
             head={['Day', 'Hours']}
@@ -78,7 +78,7 @@ export default async function BuildingPage({ params }: Props) {
             ])}
           />
         </Section>
-        <Section title="Fire control and facility systems">
+        <Section sample title="Fire control and facility systems">
           {facility.systems.length ? (
             <ul className="list-disc space-y-1 pl-5">
               {facility.systems.map((s) => (
@@ -91,7 +91,7 @@ export default async function BuildingPage({ params }: Props) {
         </Section>
       </div>
 
-      <Section title="Equipment">
+      <Section sample title="Equipment">
         <div className="grid gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
           {EQUIPMENT_GROUPS.map((group) => {
             const have = group.items.filter((i) => installed.has(i));

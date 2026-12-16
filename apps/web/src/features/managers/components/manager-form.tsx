@@ -11,6 +11,7 @@ import {
   type FormEvent,
 } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { SampleMark } from '@/features/portal/data-mode';
 import { PageBar } from '@/features/portal/page-bar';
 import { Field, INPUT } from '@/components/field';
 import { Switch } from '@/components/ui/switch';
@@ -226,7 +227,8 @@ function FormBody({
       />
       <div className="max-w-4xl pt-6 pb-12">
         <h1 className="font-display text-display font-semibold">
-          {existing ? `Edit ${fullName(existing)}` : 'Add a manager'}
+          {existing ? `Edit ${fullName(existing)}` : 'Add a manager'}{' '}
+          <SampleMark />
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Fields marked * are required.

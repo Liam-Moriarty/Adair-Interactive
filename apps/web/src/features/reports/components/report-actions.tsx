@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import type { Report } from '@/lib/data/reports';
 import { useManagers } from '@/features/managers/store';
+import { useUat } from '@/features/portal/data-mode';
 import { useSiteEdits } from '@/features/site/edits';
 import { formatDate } from '@/features/site/format';
 import { exportReport } from '../export';
@@ -25,6 +26,7 @@ const ITEM = 'min-h-11 gap-3 px-3 md:min-h-10';
 export function ReportActions({ report }: { report: Report }) {
   const { managers } = useManagers();
   const { edits } = useSiteEdits();
+  const uat = useUat();
   const { remove } = useReports();
   const router = useRouter();
   const [asking, setAsking] = useState(false);
@@ -55,7 +57,7 @@ export function ReportActions({ report }: { report: Report }) {
           </DropdownMenuItem>
           <DropdownMenuItem
             className={ITEM}
-            onClick={() => exportReport(report, managers, edits)}
+            onClick={() => exportReport(report, managers, edits, uat)}
           >
             <Download strokeWidth={1.75} aria-hidden="true" />
             Download CSV

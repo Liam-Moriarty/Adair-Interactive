@@ -606,3 +606,14 @@ counts and the Tenant List report follow the changes.
 4. **Two tenants on one site can't share a name.**
 
 What a tenant sees after signing in is still open.
+
+# Data from Simpro UAT
+
+The project owner asked on 2026-12-17 for the Simpro half of the portal to come
+from Simpro UAT, read only, for testing on one computer. Which parts, and the
+rules, are in `docs/superpowers/specs/2026-12-17-simpro-uat-data-design.md`.
+
+- **US-26 (contacts) and US-28, US-30 (uploads)** change Simpro on the current
+  portal, so they are shown and disabled.
+- **US-25, US-27 and US-29 (seeing contacts and documents)** wait for tools to
+  read them, expected in the new year.

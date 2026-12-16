@@ -97,13 +97,13 @@ describe('getSiteDetail', () => {
 describe('after review', () => {
   it('never ends a visit before it starts', () => {
     for (const d of details) {
-      for (const v of d.visits) expect(v.start < v.end).toBe(true);
+      for (const v of d.visits) expect(v.start! < v.end!).toBe(true);
     }
   });
 
   it('never names a document with a date after today', () => {
     for (const d of details) {
-      for (const doc of d.documents) {
+      for (const doc of d.documents!) {
         const named = doc.name.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? '';
         expect(named <= today).toBe(true);
         expect(named).toBe(doc.date);
@@ -121,7 +121,7 @@ describe('list keys', () => {
     for (const site of mockSites) {
       const d = buildSiteDetail(site, today);
       expect(unique(d.files.map((f) => f.fileName))).toBe(true);
-      expect(unique(d.documents.map((f) => f.name))).toBe(true);
+      expect(unique(d.documents!.map((f) => f.name))).toBe(true);
       expect(unique(d.visits.map((v) => v.jobNumber))).toBe(true);
     }
   });

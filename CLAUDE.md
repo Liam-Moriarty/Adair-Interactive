@@ -24,6 +24,13 @@ much of the rest of this file applies to the change in front of you.
 - If a request implies a later stage (real user data in a Prototype, payments,
   health data, an SLA), say so and ask whether to move the stage first.
 
+**One exception, asked for by the project owner (17 Dec 2026):** with the
+settings in `apps/web/.env.example`, `npm run dev` shows real client records
+from Simpro UAT, read only. On one computer only: never in a build, a preview,
+a test, a screenshot, a log, a document or a commit. Nothing may be added to
+`READ_TOOLS` in `src/lib/simpro/client.ts` that changes Simpro. Going online
+with real data needs sign-in and a later stage first.
+
 ## Plan before building
 
 The six planning docs in `docs/` (`01-product-requirements.md` to

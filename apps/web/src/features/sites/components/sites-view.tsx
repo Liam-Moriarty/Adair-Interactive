@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CheckKey, Site } from '@/lib/data/types';
 import { SITES_ADDRESS_KEY } from '@/features/site/components/back-to-sites';
-import { downloadCsv } from '@/lib/csv';
+import { downloadCsv, downloadName, withTestNote } from '@/lib/csv';
+import { todayInSydney } from '@/lib/data/site-detail';
+import { useAddress } from '@/features/portal/use-address';
+import { useUat } from '@/features/portal/data-mode';
 import { csvFileName, sitesToCsv } from '../csv';
 import {
   filterSites,
@@ -36,7 +39,11 @@ const activeCheck = (view: View): CheckKey | null =>
 type SitesViewProps = { sites: Site[]; initial: SitesUrlState };
 
 export function SitesView({ sites, initial }: SitesViewProps) {
-  const [state, setState] = useState(initial);
+  const uat = useUat();
+  const address = useAddress();
+  const [state, setState] = useState(() =>
+    address ? parseSitesUrl(address) : initial
+  );
   const [exported, setExported] = useState<number | null>(null);
   const wide = useWideScreen();
   const listRef = useRef<HTMLDivElement>(null);
@@ -136,7 +143,10 @@ export function SitesView({ sites, initial }: SitesViewProps) {
         : `${sitesWord(sites.length)}, all complete`;
 
   const onExport = () => {
-    downloadCsv(sitesToCsv(visible), csvFileName(new Date()));
+    downloadCsv(
+      withTestNote(sitesToCsv(visible), uat),
+      downloadName(csvFileName(todayInSydney()), uat)
+    );
     setExported(visible.length);
   };
 

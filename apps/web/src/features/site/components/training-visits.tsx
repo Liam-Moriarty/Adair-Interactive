@@ -15,9 +15,11 @@ function VisitRows({ visits }: { visits: Visit[] }) {
         >
           <span className="font-medium">
             {formatDate(v.date)}
-            <span className="block text-sm font-normal text-muted-foreground">
-              {v.start}–{v.end}
-            </span>
+            {v.start && (
+              <span className="block text-sm font-normal text-muted-foreground">
+                {v.start}–{v.end}
+              </span>
+            )}
           </span>
           <span>
             {v.kind}

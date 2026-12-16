@@ -5,12 +5,13 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
-import { downloadCsv } from '@/lib/csv';
+import { downloadCsv, downloadName, withTestNote } from '@/lib/csv';
 import type { Report } from '@/lib/data/reports';
 import type { SiteDetail } from '@/lib/data/site-detail';
 import { useManagers } from '@/features/managers/store';
 import { PageBar } from '@/features/portal/page-bar';
 import { PrintButton } from '@/features/site/components/print-button';
+import { useUat } from '@/features/portal/data-mode';
 import { useSiteEdits, withEdits } from '@/features/site/edits';
 import { formatDate, todayIso } from '@/features/site/format';
 import { buildSections, reportCsv, reportFileName } from '../logic';
@@ -75,6 +76,7 @@ function Sheet({
 }) {
   const { managers } = useManagers();
   const { edits } = useSiteEdits();
+  const uat = useUat();
   const [details, setDetails] = useState<SiteDetail[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -132,7 +134,10 @@ function Sheet({
             disabled={!sections}
             onClick={() =>
               sections &&
-              downloadCsv(reportCsv(sections), reportFileName(report.title))
+              downloadCsv(
+                withTestNote(reportCsv(sections), uat),
+                downloadName(reportFileName(report.title), uat)
+              )
             }
             className="inline-flex h-11 items-center gap-2 rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted disabled:opacity-50 md:h-10"
           >

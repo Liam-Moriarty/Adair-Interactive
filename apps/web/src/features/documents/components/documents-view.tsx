@@ -23,6 +23,8 @@ import {
 import { SearchField } from '@/features/sites/components/toolbar';
 import { ACCEPT, checkFiles, fileKind, filterDocuments } from '../logic';
 import { useDocuments } from '../store';
+import { NotAvailableYet, useUat } from '@/features/portal/data-mode';
+import { useAddress } from '@/features/portal/use-address';
 import { PageBar } from '@/features/portal/page-bar';
 
 const ICONS = {
@@ -35,8 +37,26 @@ const ICONS = {
 const count = (n: number) => `${n} ${n === 1 ? 'document' : 'documents'}`;
 
 export function DocumentsView({ initialQuery }: { initialQuery: string }) {
+  // Company documents are in Simpro, so in UAT mode there is nothing to list
+  // and nowhere to upload.
+  return useUat() ? (
+    <>
+      <PageBar title="Documents" />
+      <div className="pt-6 pb-12">
+        <div className="rounded-lg border border-border bg-surface px-6 py-5">
+          <NotAvailableYet change="Upload documents" />
+        </div>
+      </div>
+    </>
+  ) : (
+    <Documents initialQuery={initialQuery} />
+  );
+}
+
+function Documents({ initialQuery }: { initialQuery: string }) {
   const { documents, add } = useDocuments();
-  const [query, setQuery] = useState(initialQuery);
+  const address = useAddress();
+  const [query, setQuery] = useState(address?.get('q') ?? initialQuery);
   const [status, setStatus] = useState('');
   const [problems, setProblems] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);

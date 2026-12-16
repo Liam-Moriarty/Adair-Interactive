@@ -12,6 +12,7 @@ import { ManagersView } from './managers-view';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/managers',
+  useSearchParams: () => null,
   useRouter: () => ({ push: vi.fn() }),
 }));
 

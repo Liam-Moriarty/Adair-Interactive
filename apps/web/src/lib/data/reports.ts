@@ -1,4 +1,5 @@
 import { mockSites } from './mock-sites';
+import { fromSampleSites } from './site-ids';
 import type { IsoDate } from './site-detail';
 
 export type ReportType =
@@ -114,9 +115,14 @@ const SAMPLES: ReadonlyArray<Omit<Report, 'id'>> = [
 
 // The only way the app reads reports. Swap the body for an API or database
 // call later; callers keep the same signature.
-export async function getReports(): Promise<Report[]> {
+/** siteIds: the sites to put these sample reports on, when the app isn't
+ * using the sample sites. */
+export async function getReports(
+  siteIds?: readonly number[]
+): Promise<Report[]> {
   return SAMPLES.map((r, i) => ({
     ...structuredClone(r),
+    siteIds: fromSampleSites(r.siteIds, siteIds),
     id: SAMPLES.length - i,
   }));
 }
