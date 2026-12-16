@@ -1,4 +1,4 @@
-import { downloadCsv } from '@/lib/csv';
+import { downloadCsv, downloadName, withTestNote } from '@/lib/csv';
 import type { Report } from '@/lib/data/reports';
 import type { SiteDetail } from '@/lib/data/site-detail';
 import type { Manager } from '@/lib/data/types';
@@ -16,10 +16,14 @@ export async function loadReportSites(report: Report): Promise<SiteDetail[]> {
 export async function exportReport(
   report: Report,
   managers: readonly Manager[],
-  edits: SiteEdits
+  edits: SiteEdits,
+  uat: boolean
 ) {
   const found = await loadReportSites(report);
   const details = found.map((d) => withEdits(d, edits));
   const sections = buildSections(report.types, details, managers, todayIso());
-  downloadCsv(reportCsv(sections), reportFileName(report.title));
+  downloadCsv(
+    withTestNote(reportCsv(sections), uat),
+    downloadName(reportFileName(report.title), uat)
+  );
 }

@@ -94,21 +94,21 @@ function yearLater(iso: IsoDate): IsoDate {
   return next.endsWith('-02-29') ? `${next.slice(0, 4)}-03-01` : next;
 }
 
-const earliest = <T>(items: readonly T[], by: (item: T) => string) =>
-  items.reduce<T | undefined>(
-    (best, x) => (best === undefined || by(x) < by(best) ? x : best),
-    undefined
-  );
-
-/** One visit, however many people and blocks of time are booked for it. */
+/**
+ * One visit, however many people and blocks of time are booked for it. One
+ * still to come is the next day booked. One that was done is the last day
+ * booked before the job was closed, which can be days after the visit.
+ */
 function toVisit(
   job: SimproJob,
-  booked: readonly SimproSchedule[]
+  booked: readonly SimproSchedule[],
+  today: IsoDate
 ): Visit | null {
-  const done = isDone(job);
-  const date = done
-    ? job.completed_date!
-    : earliest(booked, (s) => s.date)?.date;
+  const completedOn = doneBy(job, today) ? job.completed_date : null;
+  const days = booked.map((s) => s.date).sort();
+  const date = completedOn
+    ? (days.filter((d) => d <= completedOn).at(-1) ?? completedOn)
+    : (days.find((d) => d >= today) ?? days.at(-1));
   if (!date) return null;
   const that = booked.filter((s) => s.date === date);
   const blocks = that.flatMap((s) => s.blocks ?? []);
@@ -124,13 +124,18 @@ function toVisit(
         .at(-1) ?? null,
     kind: visitName(kindsOf(job.description)),
     technician: names.join(', ') || 'Not recorded',
-    stage: done ? 'Complete' : 'Scheduled',
+    stage: completedOn ? 'Complete' : 'Scheduled',
     dueDate: job.due_date ?? date,
-    completedOn: done ? job.completed_date : null,
+    completedOn,
   };
 }
 
 const OPEN_STAGES = ['Pending', 'Progress'];
+
+/** Done, as things stood on a day. With a fixed test date, work finished
+ * after it is still to come. */
+const doneBy = (job: SimproJob, day: IsoDate) =>
+  isDone(job) && job.completed_date! <= day;
 
 /** Each site's training, from the client's training jobs and the schedules.
  * A site with no done or open job is left out. */
@@ -146,10 +151,8 @@ export function trainingBySite(
 
   const bySite = new Map<number, SimproJob[]>();
   for (const job of jobs) {
-    const open = OPEN_STAGES.includes(job.stage ?? '');
-    if (!job.site || !(open || isDone(job))) continue;
-    // Beyond a fixed test date, what was done hasn't happened yet.
-    if (!open && job.completed_date! > today) continue;
+    if (!job.site) continue;
+    if (!OPEN_STAGES.includes(job.stage ?? '') && !isDone(job)) continue;
     bySite.set(job.site.id, [...(bySite.get(job.site.id) ?? []), job]);
   }
 
@@ -158,7 +161,9 @@ export function trainingBySite(
       const trainings = (['training', 'exercise'] as const).map((kind) => {
         const lastDone =
           list
-            .filter((j) => isDone(j) && kindsOf(j.description).includes(kind))
+            .filter(
+              (j) => doneBy(j, today) && kindsOf(j.description).includes(kind)
+            )
             .map((j) => j.completed_date!)
             .sort()
             .at(-1) ?? null;
@@ -170,7 +175,7 @@ export function trainingBySite(
         };
       });
       const visits = list
-        .map((job) => toVisit(job, booked.get(job.id) ?? []))
+        .map((job) => toVisit(job, booked.get(job.id) ?? [], today))
         .filter((v) => v !== null)
         .sort((a, b) => b.date.localeCompare(a.date));
       const due = trainings[0]!.nextDue;

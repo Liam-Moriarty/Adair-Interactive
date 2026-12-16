@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
+import { SampleMark } from '@/features/portal/data-mode';
 import { PageBar } from '@/features/portal/page-bar';
 import { formatDate } from '@/features/site/format';
 import { SearchField } from '@/features/sites/components/toolbar';
@@ -55,7 +56,8 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
           <p className="md:truncate">
             {query.trim()
               ? `Showing ${visible.length} of ${count(reports.length, 'report')}`
-              : count(reports.length, 'report')}
+              : count(reports.length, 'report')}{' '}
+            <SampleMark />
           </p>
         }
         search={

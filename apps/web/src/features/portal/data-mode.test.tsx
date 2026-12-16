@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { downloadName, withTestNote } from '@/lib/csv';
 import { DocumentsView } from '@/features/documents/components/documents-view';
 import { DocumentsProvider } from '@/features/documents/store';
 import {
@@ -27,6 +28,7 @@ describe('on invented data', () => {
 
 describe('on Simpro UAT', () => {
   it('says the source, the date and that it is read only', () => {
+    vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_TEST_DATE', '2024-11-30');
     render(
       <DataModeProvider uat>
@@ -71,5 +73,19 @@ describe('on Simpro UAT', () => {
         .getByRole('button', { name: 'Upload documents' })
         .getAttribute('aria-disabled')
     ).toBe('true');
+  });
+});
+
+describe('a downloaded file', () => {
+  it('says it is test data, in its name and its first line', () => {
+    expect(downloadName('sites.csv', true)).toBe('test-data-sites.csv');
+    expect(withTestNote('ID\r\n1\r\n', true)).toMatch(
+      /^"?Test data from Simpro UAT[^\r]*made up[^\r]*\r\nID\r\n1/
+    );
+  });
+
+  it('is unchanged on invented data', () => {
+    expect(downloadName('sites.csv', false)).toBe('sites.csv');
+    expect(withTestNote('ID', false)).toBe('ID');
   });
 });

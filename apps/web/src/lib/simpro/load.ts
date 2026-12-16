@@ -33,22 +33,48 @@ export type UatData = {
 const PAGE_SIZE = 100;
 /** Far more than one client needs. Stops a fault using up the daily limit,
  * which another project shares. */
-const MAX_PAGES = 20;
+const MAX_PAGES = 60;
+
+const TRIES = 5;
+
+/** A full load is about 65 requests, so one that fails in passing must not
+ * lose the rest. Waits 2, 4, 8, then 16 seconds, since UAT can be busy for
+ * a while. Safe to repeat: they only read. */
+async function readPatiently(
+  client: SimproClient,
+  wait: number,
+  ...request: Parameters<SimproClient['read']>
+) {
+  for (let tried = 1; ; tried++) {
+    try {
+      return await client.read(...request);
+    } catch (error) {
+      const final = error instanceof SimproError && error.final;
+      if (final || tried === TRIES) throw error;
+      await new Promise((done) => setTimeout(done, wait * 2 ** (tried - 1)));
+    }
+  }
+}
 
 async function readAll<T>(
   client: SimproClient,
+  wait: number,
   tool: ReadTool,
   list: string,
   args: Record<string, unknown>
 ): Promise<T[]> {
   const all: T[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const answer = await client.read(tool, {
+    const answer = await readPatiently(client, wait, tool, {
       ...args,
       page,
       page_size: PAGE_SIZE,
     });
-    const rows = Array.isArray(answer[list]) ? (answer[list] as T[]) : [];
+    const rows = answer[list];
+    // Such as a message about the daily limit. Taken for an empty list, every
+    // site would show its training missing.
+    if (!Array.isArray(rows))
+      throw new SimproError(`Simpro UAT answered without any ${list}.`);
     all.push(...rows);
     if (rows.length < PAGE_SIZE) return all;
   }
@@ -78,24 +104,26 @@ const sampleCheck = (random: () => number): CheckStatus =>
 export async function loadUat(
   client: SimproClient,
   customerId: number,
-  today: IsoDate
+  today: IsoDate,
+  /** Before asking again, in milliseconds. */
+  wait = 2000
 ): Promise<UatData> {
-  const jobs = (stages: string[], issued_from?: IsoDate) =>
-    readAll<SimproJob>(client, 'simprouat_search_jobs', 'jobs', {
+  const jobs = (stages: string[]) =>
+    readAll<SimproJob>(client, wait, 'simprouat_search_jobs', 'jobs', {
       customer_id: customerId,
       description: 'Training',
       stages,
-      ...(issued_from ? { issued_from } : {}),
     });
   const [found, done, open, ...schedules] = await Promise.all([
-    readAll<SimproSite>(client, 'simprouat_search_sites', 'sites', {
+    readAll<SimproSite>(client, wait, 'simprouat_search_sites', 'sites', {
       customer_ids: [customerId],
     }),
-    jobs(['Complete', 'Invoiced', 'Archived'], daysFrom(today, -730)),
+    jobs(['Complete', 'Invoiced', 'Archived']),
     jobs(['Pending', 'Progress']),
     ...scheduleWindows(today).map((window) =>
       readAll<SimproSchedule>(
         client,
+        wait,
         'simprouat_list_schedules',
         'schedules',
         window
@@ -141,13 +169,34 @@ export function keepFor<T>(
   };
 }
 
-const HOUR = 60 * 60 * 1000;
+/** UAT is an old copy that hardly changes, and its daily limit is shared. */
+const HALF_A_DAY = 12 * 60 * 60 * 1000;
 
 // Kept on globalThis, so a code change in development doesn't load it again.
 // In memory only: client data is never written to disk.
 const store = globalThis as typeof globalThis & {
   simproUat?: { for: string; get: () => Promise<UatData> };
+  simproQueue?: (() => void)[];
+  simproTimer?: ReturnType<typeof setInterval>;
 };
+
+/**
+ * Runs the loads, away from any page. In development React sends the browser
+ * whatever a page waited for, for its debugging tools, and a load started by a
+ * page would include Simpro's raw answers. Called once, as the server starts.
+ */
+export function startLoader() {
+  clearInterval(store.simproTimer);
+  const queue = (store.simproQueue ??= []);
+  store.simproTimer = setInterval(() => {
+    for (const run of queue.splice(0)) run();
+  }, 50);
+}
+
+const whenNoPageIsWaiting = <T>(load: () => Promise<T>) =>
+  new Promise<T>((resolve, reject) => {
+    store.simproQueue!.push(() => void load().then(resolve, reject));
+  });
 
 export const usesUat = () => uatSettings() !== null;
 
@@ -155,14 +204,22 @@ export const usesUat = () => uatSettings() !== null;
 export function uatData(): Promise<UatData> | null {
   const settings = uatSettings();
   if (!settings) return null;
+  if (!store.simproTimer)
+    return Promise.reject(
+      new SimproError(
+        'The Simpro UAT loader is not running. Restart `npm run dev`.'
+      )
+    );
   const today = toIso(todayInSydney());
-  const { companyId, customerId } = settings;
-  const key = [companyId, customerId, today].join('|');
+  // Every setting, so a corrected key is used straight away.
+  const key = JSON.stringify([settings, today]);
   if (store.simproUat?.for !== key)
     store.simproUat = {
       for: key,
-      get: keepFor(HOUR, () =>
-        loadUat(createClient(settings), customerId, today)
+      get: keepFor(HALF_A_DAY, () =>
+        whenNoPageIsWaiting(() =>
+          loadUat(createClient(settings), settings.customerId, today)
+        )
       ),
     };
   return store.simproUat.get();

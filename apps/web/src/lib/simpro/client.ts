@@ -14,6 +14,12 @@ export type ReadTool = (typeof READ_TOOLS)[number];
  * error can end up on a screen or in a log. */
 export class SimproError extends Error {
   override name = 'SimproError';
+  /** Asking again would give the same answer. */
+  readonly final: boolean;
+  constructor(message: string, { final = false } = {}) {
+    super(message);
+    this.final = final;
+  }
 }
 
 export type SimproClient = {
@@ -22,6 +28,9 @@ export type SimproClient = {
     args: Record<string, unknown>
   ) => Promise<Record<string, unknown>>;
 };
+
+/** A search of 100 jobs takes about 3 seconds. */
+const TIMEOUT = 60_000;
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -51,11 +60,15 @@ export function createClient(
     sessionId: string | null
   ): Promise<{ text: string; sessionId: string | null }> {
     let response: Response;
+    let text: string;
     try {
       response = await fetcher(settings.url, {
         method: 'POST',
         // Next.js would otherwise be free to keep the answer on disk.
         cache: 'no-store',
+        // Nothing may lead this key to another system.
+        redirect: 'error',
+        signal: AbortSignal.timeout(TIMEOUT),
         headers: {
           Authorization: `Bearer ${settings.key}`,
           'Content-Type': 'application/json',
@@ -64,15 +77,21 @@ export function createClient(
         },
         body: JSON.stringify({ jsonrpc: '2.0', ...body }),
       });
+      text = await response.text();
     } catch {
       throw new SimproError('Simpro UAT could not be reached.');
     }
+    if (response.status === 401)
+      throw new SimproError(
+        'Simpro UAT did not accept the key (401). Check that SIMPRO_UAT_MCP_KEY in .env.local is the whole key: it is one very long line.',
+        { final: true }
+      );
     if (!response.ok)
       throw new SimproError(
         `Simpro UAT refused the request (${response.status}).`
       );
     return {
-      text: await response.text(),
+      text,
       sessionId: response.headers.get('mcp-session-id') ?? sessionId,
     };
   }
@@ -97,7 +116,9 @@ export function createClient(
   return {
     async read(tool, args) {
       if (!READ_TOOLS.includes(tool))
-        throw new SimproError('That is not a read tool this app may use.');
+        throw new SimproError('That is not a read tool this app may use.', {
+          final: true,
+        });
       session ??= open();
       try {
         const { text } = await post(
@@ -126,15 +147,17 @@ function readResult(text: string, tool: ReadTool): Record<string, unknown> {
   try {
     const answer = parseAnswer(text);
     const result = isRecord(answer) ? answer.result : null;
-    if (!isRecord(result) || result.isError || !Array.isArray(result.content))
-      throw unreadable;
+    if (isRecord(result) && result.isError)
+      throw new SimproError(`Simpro UAT reported a problem with ${tool}.`);
+    if (!isRecord(result) || !Array.isArray(result.content)) throw unreadable;
     const first: unknown = result.content[0];
     const data: unknown = JSON.parse(
       isRecord(first) && typeof first.text === 'string' ? first.text : ''
     );
     if (!isRecord(data)) throw unreadable;
     return data;
-  } catch {
+  } catch (error) {
+    if (error instanceof SimproError) throw error;
     // Not passed on as the cause: it can quote the answer.
     throw unreadable;
   }

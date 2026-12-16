@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { PageBar } from '@/features/portal/page-bar';
 
-export default function SiteError({ reset }: { reset: () => void }) {
+export default function SiteError({ retry }: { retry: () => void }) {
   return (
     <>
       <PageBar title="We couldn’t load this page" />
@@ -14,7 +14,7 @@ export default function SiteError({ reset }: { reset: () => void }) {
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <button
             type="button"
-            onClick={reset}
+            onClick={retry}
             className="inline-flex h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 md:h-10"
           >
             Try again

@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { ReadTool, SimproClient } from './client';
-import { keepFor, loadUat } from './load';
+import { AsyncLocalStorage } from 'node:async_hooks';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SimproError, type ReadTool, type SimproClient } from './client';
+import { keepFor, loadUat, startLoader, uatData } from './load';
 
 const TODAY = '2024-11-30';
 
@@ -86,6 +87,44 @@ describe('loadUat', () => {
     expect(days(TODAY, windows.at(-1)![1])).toBeGreaterThanOrEqual(60);
   });
 
+  it('does not take an answer without a list for an empty one', async () => {
+    const client: SimproClient = {
+      read: async () => ({ error: 'daily limit reached' }),
+    };
+    await expect(loadUat(client, 42, TODAY, 0)).rejects.toThrow('without');
+  });
+
+  it('asks again when one request fails, but not for ever', async () => {
+    const { client } = fakeClient({ sites: 2 });
+    const failing = (times: number, error = new SimproError('busy')) => {
+      let left = times;
+      const read = vi.fn<SimproClient['read']>(async (tool, args) => {
+        if (tool === 'simprouat_search_sites' && left-- > 0) throw error;
+        return client.read(tool, args);
+      });
+      return { read };
+    };
+    const data = await loadUat(failing(4), 42, TODAY, 0);
+    expect(data.sites).toHaveLength(2);
+    await expect(loadUat(failing(5), 42, TODAY, 0)).rejects.toThrow('busy');
+  });
+
+  it('does not ask again with a key that was refused', async () => {
+    const read = vi
+      .fn<SimproClient['read']>()
+      .mockRejectedValue(new SimproError('no', { final: true }));
+    await expect(loadUat({ read }, 42, TODAY, 0)).rejects.toThrow('no');
+    // One for each of the six lists, none of them twice.
+    expect(read).toHaveBeenCalledTimes(6);
+  });
+
+  it('asks for all finished training, however old', async () => {
+    const { client, calls } = fakeClient({});
+    await loadUat(client, 42, TODAY);
+    for (const c of calls('simprouat_search_jobs'))
+      expect(c).not.toHaveProperty('issued_from');
+  });
+
   it('stops rather than read for ever', async () => {
     const client: SimproClient = {
       read: vi.fn(async () => ({
@@ -120,5 +159,56 @@ describe('keepFor', () => {
     const get = keepFor(1000, load);
     await expect(get()).rejects.toThrow('down');
     expect(await get()).toBe('ok');
+  });
+});
+
+describe('uatData', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('uses a corrected key straight away', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('SIMPRO_UAT_MCP_URL', 'https://mcp.example/simprouat/mcp');
+    vi.stubEnv('SIMPRO_UAT_COMPANY_ID', '7');
+    vi.stubEnv('SIMPRO_UAT_CUSTOMER_ID', '42');
+    vi.stubEnv('SIMPRO_UAT_MCP_KEY', 'first');
+    const sent: (string | null)[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit) => {
+        sent.push(new Headers(init.headers).get('authorization'));
+        return new Response('', { status: 401 });
+      })
+    );
+    await expect(uatData()).rejects.toThrow('not running');
+    startLoader();
+    for (const key of ['wrong', 'right']) {
+      vi.stubEnv('SIMPRO_UAT_MCP_KEY', key);
+      await expect(uatData()).rejects.toThrow('401');
+      expect(sent.at(-1)).toBe(`Bearer ${key}`);
+    }
+  });
+
+  it('never starts a request while a page is being drawn', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('SIMPRO_UAT_MCP_URL', 'https://mcp.example/simprouat/mcp');
+    vi.stubEnv('SIMPRO_UAT_COMPANY_ID', '7');
+    vi.stubEnv('SIMPRO_UAT_CUSTOMER_ID', '42');
+    vi.stubEnv('SIMPRO_UAT_MCP_KEY', 'another');
+    const page = new AsyncLocalStorage<string>();
+    const seen: (string | undefined)[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        seen.push(page.getStore());
+        return new Response('', { status: 401 });
+      })
+    );
+    startLoader();
+    await page.run('a page', () => expect(uatData()).rejects.toThrow('401'));
+    expect(seen.length).toBeGreaterThan(0);
+    expect(new Set(seen)).toEqual(new Set([undefined]));
   });
 });

@@ -1,3 +1,5 @@
+import type { ReportType } from '@/lib/data/reports';
+import { SampleMark } from '@/features/portal/data-mode';
 import Link from 'next/link';
 import { useId } from 'react';
 import { StatusMark } from '@/features/sites/components/marks';
@@ -56,13 +58,16 @@ function bySite(rows: readonly ReportRow[]): ReportRow[][] {
   return groups;
 }
 
+/** Not from Simpro, even in UAT mode. */
+const MADE_UP: readonly ReportType[] = ['site-managers', 'wardens', 'tenants'];
+
 export function ReportSectionTable({ section }: { section: ReportSection }) {
   const id = useId();
   const { head, rows, none } = section;
   return (
     <section className="mt-8">
       <h2 id={id} className="font-display text-headline font-semibold">
-        {section.name}
+        {section.name} {MADE_UP.includes(section.type) && <SampleMark />}
       </h2>
       {rows.length === 0 ? (
         <p className="mt-2 text-sm text-muted-foreground">{none}</p>

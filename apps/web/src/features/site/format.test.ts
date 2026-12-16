@@ -154,12 +154,20 @@ describe('todayIso with a test date', () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it('uses the test date only when no moment is given', () => {
+    vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_TEST_DATE', '2024-11-30');
     expect(todayIso()).toBe('2024-11-30');
     expect(todayIso(new Date('2026-12-17T03:00:00Z'))).toBe('2026-12-17');
   });
 
+  it('ignores a test date in a build', () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_TEST_DATE', '2024-11-30');
+    expect(todayIso()).toBe(todayIso(new Date()));
+  });
+
   it('ignores a test date that is not a date', () => {
+    vi.stubEnv('NODE_ENV', 'development');
     const real = todayIso(new Date());
     for (const bad of ['soon', '2024-13-45', '']) {
       vi.stubEnv('NEXT_PUBLIC_TEST_DATE', bad);

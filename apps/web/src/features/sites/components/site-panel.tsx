@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { SampleMark } from '@/features/portal/data-mode';
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import { CHECK_KEYS, type Site } from '@/lib/data/types';
@@ -116,7 +117,8 @@ export function SitePanel({ site, onBack, onClose }: SitePanelProps) {
 
       <h3 className="mt-5 mb-1.5 font-display text-key text-muted-foreground uppercase">
         Site managers ·{' '}
-        <span className="tabular-nums">{site.managers.length}</span>
+        <span className="tabular-nums">{site.managers.length}</span>{' '}
+        <SampleMark />
       </h3>
       {site.managers.length ? (
         <ul className="text-sm">

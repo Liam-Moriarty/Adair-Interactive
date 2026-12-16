@@ -25,7 +25,11 @@ export function uatSettings(
   const customerId = wholeNumber(env.SIMPRO_UAT_CUSTOMER_ID);
   if (!url || !key || companyId === null || customerId === null) return null;
   // The same key can open live systems. This keeps the app off them.
-  if (!url.startsWith('https://') || !url.includes('/simprouat/'))
+  const address = URL.canParse(url) ? new URL(url) : null;
+  if (
+    address?.protocol !== 'https:' ||
+    !address.pathname.startsWith('/simprouat/')
+  )
     throw new Error('SIMPRO_UAT_MCP_URL is not the Simpro UAT address.');
   return { url, key, companyId, customerId };
 }

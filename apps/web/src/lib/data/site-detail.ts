@@ -551,8 +551,10 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
 
 export { parseIso, toIso };
 
-/** A day to test with, when the test data is from another time. */
+/** A day to test with, when the test data is from another time. Never in a
+ * build, which has no such data. */
 function testDate(): Date | null {
+  if (process.env.NODE_ENV !== 'development') return null;
   // Written out in full, or Next.js can't put it in browser code.
   const iso = process.env.NEXT_PUBLIC_TEST_DATE ?? '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;

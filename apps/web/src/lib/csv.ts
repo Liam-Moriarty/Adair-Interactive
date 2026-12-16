@@ -20,3 +20,16 @@ export function downloadCsv(text: string, fileName: string) {
   // Safari needs the URL a moment after the click.
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/** A file leaves the app and its banner behind, so it says itself that it
+ * holds test data. */
+export const downloadName = (fileName: string, testData: boolean) =>
+  testData ? `test-data-${fileName}` : fileName;
+
+export function withTestNote(text: string, testData: boolean): string {
+  if (!testData) return text;
+  const mark = text.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const note =
+    '"Test data from Simpro UAT. Diagram and manual dates, managers, wardens and tenants are made up."';
+  return `${mark}${note}\r\n${text.slice(mark.length)}`;
+}

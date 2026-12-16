@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { OUTLINE } from '@/components/form';
 import type { Account } from '@/lib/data/account';
 import { fullName } from '@/features/managers/logic';
+import { SampleMark } from '@/features/portal/data-mode';
 import { PageBar } from '@/features/portal/page-bar';
 import { formatDate } from '@/features/site/format';
 import { checkPhoto, PHOTO_TYPES } from '../logic';
@@ -21,7 +22,14 @@ export function AccountView() {
   const [notice, setNotice] = useState('');
   return (
     <>
-      <PageBar title="My account" subtitle="Your details and password" />
+      <PageBar
+        title="My account"
+        subtitle={
+          <p>
+            Your details and password <SampleMark />
+          </p>
+        }
+      />
       <div className="max-w-3xl pt-3 pb-12">
         <p
           role="status"

@@ -44,6 +44,15 @@ describe('uatSettings', () => {
       SIMPRO_UAT_MCP_URL: 'https://mcp.example/simpro/mcp',
     };
     expect(() => uatSettings(live)).toThrow('not the Simpro UAT address');
+    for (const url of [
+      'https://mcp.example/simprouat/../simpro/mcp',
+      'https://mcp.example/simpro/mcp?x=/simprouat/',
+      'http://mcp.example/simprouat/mcp',
+      'nonsense',
+    ])
+      expect(() => uatSettings({ ...ENV, SIMPRO_UAT_MCP_URL: url })).toThrow(
+        'not the Simpro UAT address'
+      );
   });
 });
 
@@ -69,6 +78,8 @@ describe('the client', () => {
     expect(bodies.filter((b) => b.method === 'initialize')).toHaveLength(1);
     const [, init] = fetcher.mock.calls.at(-1)!;
     expect(init!.cache).toBe('no-store');
+    // A redirect could lead to another system with the same key.
+    expect(init!.redirect).toBe('error');
     expect(new Headers(init!.headers).get('mcp-session-id')).toBe('session-1');
     expect(bodies.at(-1).params).toEqual({
       name: 'simprouat_search_sites',
@@ -84,6 +95,15 @@ describe('the client', () => {
       }),
       fakeServer('secret-key at mcp.example', true),
       vi.fn(async () => new Response('<html>secret-key</html>')),
+      // The connection drops while the answer is being read.
+      vi.fn(
+        async () =>
+          new Response(
+            new ReadableStream({
+              start: (c) => c.error(new TypeError('mcp.example secret-key')),
+            })
+          )
+      ),
     ];
     for (const fetcher of broken) {
       const error = await createClient(settings, fetcher)

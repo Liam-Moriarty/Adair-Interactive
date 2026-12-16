@@ -95,9 +95,47 @@ describe('trainingBySite', () => {
     expect(at([job({ description: 'Evacuation exercise' })]).met).toBe(false);
   });
 
-  it('does not count what was done after the test date', () => {
-    const later = job({ completed_date: '2024-12-05' });
-    expect(trainingBySite([later], [], TODAY).size).toBe(0);
+  it('treats what was done after the test date as still planned', () => {
+    const later = job({ completed_date: '2024-12-11' });
+    const { trainings, visits, met } = at([later], [planned()]);
+    expect(trainings[0]!.lastDone).toBeNull();
+    expect(met).toBe(false);
+    expect(visits).toMatchObject([
+      { date: '2024-12-10', stage: 'Scheduled', completedOn: null },
+    ]);
+  });
+
+  it('shows the visit still to come when a job was booked again', () => {
+    const open = job({ stage: 'Progress', completed_date: null });
+    const { visits } = at(
+      [open],
+      [
+        planned({ date: '2024-11-05' }),
+        planned(),
+        planned({ date: '2025-01-09' }),
+      ]
+    );
+    expect(visits.map((v) => v.date)).toEqual(['2024-12-10']);
+  });
+
+  it('keeps the times of a visit whose job was closed days later', () => {
+    const closed = job({ completed_date: '2024-11-20' });
+    const { visits, trainings } = at(
+      [closed],
+      [planned({ date: '2024-11-18' })]
+    );
+    expect(visits[0]).toMatchObject({
+      date: '2024-11-18',
+      start: '08:00',
+      technician: 'Lee Fox',
+      completedOn: '2024-11-20',
+    });
+    expect(trainings[0]!.lastDone).toBe('2024-11-20');
+  });
+
+  it('moves 29 February to 1 March', () => {
+    const leap = job({ completed_date: '2024-02-29' });
+    expect(at([leap]).trainings[0]!.nextDue).toBe('2025-03-01');
   });
 
   it('ignores a declined job', () => {

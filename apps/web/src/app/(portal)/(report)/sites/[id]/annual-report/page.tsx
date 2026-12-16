@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { SampleMark } from '@/features/portal/data-mode';
 import { loadSiteDetail } from '@/features/site/load';
 import { formatDate, todayIso } from '@/features/site/format';
 import { fullAddress } from '@/features/sites/address';
@@ -57,7 +58,7 @@ export default async function AnnualReportPage({ params }: Props) {
         <article className="rounded-lg border border-border bg-surface px-6 py-8 print:border-0 print:p-0">
           <header className="flex items-start justify-between gap-6 border-b border-border pb-5">
             <h1 className="font-display text-display font-semibold">
-              Annual compliance report
+              Annual compliance report <SampleMark />
             </h1>
             <Image
               src="/brand/adair-interactive-logo.png"
@@ -146,7 +147,9 @@ export default async function AnnualReportPage({ params }: Props) {
           <dl className="mt-6 space-y-1 text-sm">
             <div className="flex gap-2">
               <dt className="font-medium">Reviewing officer:</dt>
-              <dd>{detail.reviewingOfficer}</dd>
+              <dd>
+                {detail.reviewingOfficer} <SampleMark />
+              </dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-medium">Date:</dt>
