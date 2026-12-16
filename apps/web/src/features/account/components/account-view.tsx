@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent, type ReactNode } from 'react';
+import { OUTLINE } from '@/components/form';
 import type { Account } from '@/lib/data/account';
 import { fullName } from '@/features/managers/logic';
 import { PageBar } from '@/features/portal/page-bar';
@@ -9,7 +10,7 @@ import { checkPhoto, PHOTO_TYPES } from '../logic';
 import { useAccount } from '../store';
 import { Avatar } from './avatar';
 import { DetailsForm } from './details-form';
-import { OUTLINE, useInPlaceForm } from './in-place-form';
+import { useInPlaceForm } from './in-place-form';
 import { PasswordForm } from './password-form';
 
 const CARD = 'rounded-lg border border-border bg-surface px-5 py-5 md:px-6';

@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { EQUIPMENT_GROUPS } from '@/lib/data/site-detail';
 import { loadSiteDetail } from '@/features/site/load';
+import { WardenCount } from '@/features/site/components/warden-count';
 import { Empty, Section, Table } from '@/features/site/components/section';
 
 type Props = { params: Promise<{ id: string }> };
@@ -10,11 +12,18 @@ export default async function BuildingPage({ params }: Props) {
   if (!detail) notFound();
   const { facility, equipment } = detail;
   const installed = new Set(equipment.installed);
-  const facts: Array<[string, number]> = [
+  const facts: Array<[string, ReactNode]> = [
     ['Staff on site', facility.staffOnSite],
     ['Levels or units', facility.levels],
     ['Non-standard levels or units', facility.nonStandardLevels],
-    ['Wardens', facility.wardens],
+    [
+      'Wardens',
+      <WardenCount
+        key="w"
+        siteId={detail.site.id}
+        initial={detail.wardens.length}
+      />,
+    ],
     ['Tenants', facility.tenants],
     ['Tenanted levels or units', facility.tenantedLevels],
   ];

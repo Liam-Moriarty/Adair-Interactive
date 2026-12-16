@@ -1,89 +1,22 @@
 import { notFound } from 'next/navigation';
-import type { Warden } from '@/lib/data/site-detail';
 import { loadSiteDetail } from '@/features/site/load';
-import { formatDate } from '@/features/site/format';
+import { EmailLink, PhoneLink } from '@/features/site/components/contact-links';
 import { Empty, Section, Table } from '@/features/site/components/section';
+import { WardensSection } from '@/features/site/components/wardens-section';
 
 type Props = { params: Promise<{ id: string }> };
-
-const Phone = ({ n }: { n: string }) => (
-  <a
-    href={`tel:${n.replace(/\s/g, '')}`}
-    className="whitespace-nowrap text-primary hover:underline"
-  >
-    {n}
-  </a>
-);
-const Email = ({ e }: { e: string }) => (
-  <a href={`mailto:${e}`} className="break-all text-primary hover:underline">
-    {e}
-  </a>
-);
-
-function WardenTable({ wardens }: { wardens: Warden[] }) {
-  return (
-    <Table
-      layout="stack"
-      head={[
-        'Position',
-        'Name',
-        'Tenancy',
-        'Level',
-        'Phone',
-        'Email',
-        'Training',
-      ]}
-      rows={wardens.map((w) => [
-        w.position,
-        <span key="n" className="font-medium">
-          {w.name}
-        </span>,
-        w.tenancy,
-        w.level,
-        <Phone key="p" n={w.phone} />,
-        <Email key="e" e={w.email} />,
-        <span key="t" className="whitespace-nowrap">
-          {w.trainingLevel}, {formatDate(w.trainedOn)}
-        </span>,
-      ])}
-    />
-  );
-}
 
 export default async function PeoplePage({ params }: Props) {
   const detail = await loadSiteDetail((await params).id);
   if (!detail) notFound();
-  const team = detail.wardens.filter(
-    (w) => w.group === 'emergency-management-team'
-  );
-  const eco = detail.wardens.filter(
-    (w) => w.group === 'emergency-control-organisation'
-  );
-  const tenancies = [...new Set(eco.map((w) => w.tenancy))].sort();
 
   return (
     <>
-      <Section title="Wardens">
-        <h3 className="mt-2 mb-1 font-medium">Emergency Management Team</h3>
-        {team.length ? (
-          <WardenTable wardens={team} />
-        ) : (
-          <Empty>No team members recorded.</Empty>
-        )}
-        <h3 className="mt-5 mb-1 font-medium">
-          Emergency Control Organisation
-        </h3>
-        {tenancies.length ? (
-          tenancies.map((t) => (
-            <div key={t} className="mt-3">
-              <h4 className="mb-1 text-sm text-muted-foreground">{t}</h4>
-              <WardenTable wardens={eco.filter((w) => w.tenancy === t)} />
-            </div>
-          ))
-        ) : (
-          <Empty>No wardens recorded.</Empty>
-        )}
-      </Section>
+      <WardensSection
+        siteId={detail.site.id}
+        initial={detail.wardens}
+        tenancies={detail.tenants.map(({ name, levels }) => ({ name, levels }))}
+      />
 
       <Section title="Tenants">
         {detail.tenants.length ? (
@@ -94,10 +27,10 @@ export default async function PeoplePage({ params }: Props) {
               <span key="n" className="font-medium">
                 {t.name}
               </span>,
-              t.level,
+              t.levels.join(', '),
               t.contactName,
-              <Phone key="p" n={t.phone} />,
-              <Email key="e" e={t.email} />,
+              <PhoneLink key="p" n={t.phone} />,
+              <EmailLink key="e" e={t.email} />,
             ])}
           />
         ) : (
@@ -116,8 +49,8 @@ export default async function PeoplePage({ params }: Props) {
               </span>,
               c.position,
               c.department,
-              <Phone key="p" n={c.phone} />,
-              <Email key="e" e={c.email} />,
+              <PhoneLink key="p" n={c.phone} />,
+              <EmailLink key="e" e={c.email} />,
             ])}
           />
         ) : (
