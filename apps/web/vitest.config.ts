@@ -12,5 +12,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
+    // GitHub's machines run these about three times slower than ours, and
+    // unevenly. A hung test still fails, just later.
+    testTimeout: 15_000,
   },
 });

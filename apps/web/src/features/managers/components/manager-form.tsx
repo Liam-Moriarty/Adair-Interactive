@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  useCallback,
   useEffect,
   useId,
   useRef,
@@ -187,6 +188,17 @@ function FormBody({
 
   const set = <K extends keyof ManagerDraft>(key: K, value: ManagerDraft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
+  // The same functions each time, so the long lists aren't drawn again for
+  // every letter typed in the fields above them.
+  const setSiteIds = useCallback(
+    (siteIds: ManagerDraft['siteIds']) => setDraft((d) => ({ ...d, siteIds })),
+    []
+  );
+  const setPermissions = useCallback(
+    (permissions: ManagerDraft['permissions']) =>
+      setDraft((d) => ({ ...d, permissions })),
+    []
+  );
 
   const fieldId = (f: keyof ManagerDraft) => `${id}-${f}`;
 
@@ -338,7 +350,7 @@ function FormBody({
             legend={LABELS.siteIds}
             sites={sites}
             value={draft.siteIds}
-            onChange={(ids) => set('siteIds', ids)}
+            onChange={setSiteIds}
             error={errors.siteIds}
             errorId={`${fieldId('siteIds')}-error`}
           />
@@ -347,7 +359,7 @@ function FormBody({
             <PermissionList
               id={fieldId('permissions')}
               value={draft.permissions}
-              onChange={(keys) => set('permissions', keys)}
+              onChange={setPermissions}
               error={errors.permissions}
               errorId={`${fieldId('permissions')}-error`}
             />
