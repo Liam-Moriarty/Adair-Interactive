@@ -129,24 +129,27 @@ const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-/** What only Adair can change. Shown the same while editing. */
-const LockedRows = ({ account }: { account: Account }) => (
-  <>
-    <Row label="Email">
-      {account.email}
-      <p className="text-sm text-muted-foreground">
-        To change it, call Adair on{' '}
-        <a
-          href="tel:1300213000"
-          className="font-medium whitespace-nowrap text-primary hover:underline"
-        >
-          1300 213 000
-        </a>
-        .
-      </p>
-    </Row>
-    <Row label="Customer ID">{account.customerId}</Row>
-  </>
+// What only Adair can change, shown the same while editing.
+const CustomerIdRow = ({ account }: { account: Account }) => (
+  <Row label="Customer ID">
+    <span className="font-medium">{account.customerId}</span>
+  </Row>
+);
+
+const EmailRow = ({ account }: { account: Account }) => (
+  <Row label="Email">
+    {account.email}
+    <p className="text-sm text-muted-foreground">
+      To change it, call Adair on{' '}
+      <a
+        href="tel:1300213000"
+        className="font-medium whitespace-nowrap text-primary hover:underline"
+      >
+        1300 213 000
+      </a>
+      .
+    </p>
+  </Row>
 );
 
 function DetailsCard({ onNotice }: CardProps) {
@@ -178,7 +181,8 @@ function DetailsCard({ onNotice }: CardProps) {
       </div>
       {editing ? (
         <DetailsForm
-          locked={<LockedRows account={account} />}
+          customerId={<CustomerIdRow account={account} />}
+          email={<EmailRow account={account} />}
           onClose={(saved) => {
             setEditing(false);
             if (saved) onNotice('Details saved.');
@@ -186,10 +190,11 @@ function DetailsCard({ onNotice }: CardProps) {
         />
       ) : (
         <dl className="mt-2 divide-y divide-border">
+          <CustomerIdRow account={account} />
           <Row label="Name">{fullName(account)}</Row>
           <Row label="Contact number">{account.phone ?? 'Not given'}</Row>
           <Row label="Username">{account.username}</Row>
-          <LockedRows account={account} />
+          <EmailRow account={account} />
         </dl>
       )}
       <p className="mt-2 border-t border-border pt-4 text-sm text-muted-foreground">

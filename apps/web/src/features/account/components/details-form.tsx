@@ -43,11 +43,13 @@ const FIELDS: {
 ];
 
 export function DetailsForm({
-  locked,
+  customerId,
+  email,
   onClose,
 }: {
-  /** The rows that can't be changed, for a dl. */
-  locked: ReactNode;
+  /** The rows that can't be changed, each for a dl. */
+  customerId: ReactNode;
+  email: ReactNode;
   onClose: (saved: boolean) => void;
 }) {
   const id = useId();
@@ -85,6 +87,7 @@ export function DetailsForm({
 
   return (
     <form ref={form} noValidate onSubmit={onSubmit} className="mt-2 mb-5">
+      <dl className="mb-2 border-b border-border">{customerId}</dl>
       <p className="text-sm text-muted-foreground">
         Fields marked * are required.
       </p>
@@ -115,7 +118,7 @@ export function DetailsForm({
           </Field>
         ))}
       </div>
-      <dl className="mt-4 mb-2 divide-y divide-border">{locked}</dl>
+      <dl className="mt-4 mb-2">{email}</dl>
       <FormButtons save="Save" onCancel={() => onClose(false)} />
     </form>
   );

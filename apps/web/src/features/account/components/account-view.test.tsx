@@ -32,6 +32,20 @@ describe('My account', () => {
     expect(details.textContent).toContain(SAMPLE_ACCOUNT.email);
   });
 
+  it('puts the customer ID first, also while editing', async () => {
+    const user = open();
+    const details = screen.getByRole('region', { name: 'Your details' });
+    expect(within(details).getAllByRole('term')[0]!.textContent).toBe(
+      'Customer ID'
+    );
+    await user.click(button('Edit details'));
+    const id = within(details).getByText('Customer ID');
+    expect(
+      id.compareDocumentPosition(screen.getByLabelText(/First name/)) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   it('saves a new name everywhere and returns to the button', async () => {
     const user = open();
     await user.click(button('Edit details'));
