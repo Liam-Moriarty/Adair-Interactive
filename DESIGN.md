@@ -654,6 +654,20 @@ what to do instead.
 - **On paper:** only the sheet prints, on white, without its frame. Table
   headings repeat on each page and a row is never split.
 
+### My account
+
+- Three cards in a 48rem column: the photo with the person's name and role,
+  their details, and their password.
+- **Details** are label and value rows, the customer ID first (owner, 16 Dec
+  2026). Edit swaps them for the form in the
+  same card, with Save and Cancel; what can't be changed stays as rows. Focus
+  goes into the first field, and back to the button after.
+- **Short forms** like these have no error list at the top: a failed Save moves
+  to the first field that needs fixing, with its error under it.
+- **Password rules** sit under the new password: a circle turns into a Green
+  tick as each one is met.
+- **Photo or initials** in a circle: 80px here, 32px in the page bar.
+
 ### Knowledge base
 
 - **Topic card:** a 44px Primary circle with the topic's icon, its name in

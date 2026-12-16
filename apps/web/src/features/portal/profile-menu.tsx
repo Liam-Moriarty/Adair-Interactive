@@ -8,24 +8,22 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Avatar } from '@/features/account/components/avatar';
+import { useAccount } from '@/features/account/store';
+import { fullName } from '@/features/managers/logic';
 import { ACCOUNT_HREF, LOG_OUT_HREF } from './links';
-
-// Sign-in isn't built, so this is an invented owner.
-const OWNER = { name: 'Robin Hale', initials: 'RH', role: 'Client owner' };
 
 const ITEM = 'min-h-11 gap-3 px-3 md:min-h-10';
 
 export function ProfileMenu() {
+  const { account } = useAccount();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-surface p-1 text-sm font-medium hover:bg-muted lg:pr-3">
-        <span
-          aria-hidden="true"
-          className="flex size-8 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground"
-        >
-          {OWNER.initials}
+        <Avatar account={account} className="size-8 text-xs" />
+        <span className="sr-only lg:not-sr-only lg:max-w-48 lg:truncate">
+          {fullName(account)}
         </span>
-        <span className="sr-only lg:not-sr-only">{OWNER.name}</span>
         <ChevronDown
           className="hidden size-4 text-muted-foreground lg:block"
           strokeWidth={1.75}
@@ -34,8 +32,8 @@ export function ProfileMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <div className="mb-1 border-b border-border px-3 py-2 text-sm">
-          <p className="font-medium">{OWNER.name}</p>
-          <p className="text-muted-foreground">{OWNER.role}</p>
+          <p className="font-medium">{fullName(account)}</p>
+          <p className="text-muted-foreground">{account.role}</p>
         </div>
         <DropdownMenuItem
           className={ITEM}

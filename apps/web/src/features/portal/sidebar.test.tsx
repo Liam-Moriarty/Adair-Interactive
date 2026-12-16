@@ -71,7 +71,7 @@ describe('Sidebar', () => {
     expect(slugs.length).toBeGreaterThanOrEqual(8);
     for (const slug of slugs) expect(comingSoonTitle(slug)).toBeDefined();
     expect(comingSoonTitle('log-out')).toBe('Log out');
-    expect(comingSoonTitle('my-account')).toBe('My account');
+    expect(comingSoonTitle('my-account')).toBeUndefined();
     expect(comingSoonTitle('nonsense')).toBeUndefined();
   });
 
