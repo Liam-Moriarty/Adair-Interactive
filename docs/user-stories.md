@@ -296,8 +296,8 @@ out: Description, hours, rates and cost centre.
 
 ## Not validated yet
 
-The remaining vault stories (US-01 to US-04, US-20, US-23 and US-38 to
-US-40) belong to other screens: sign-in and account, and help. The managers stories (US-31 to US-33) and the company
+The remaining vault stories (US-01, US-02, US-20, US-23 and US-38 to
+US-40) belong to other screens: sign-in and help. The managers stories (US-31 to US-33) and the company
 documents stories (US-29 and US-30) are checked in the sections below. Each of
 the rest is validated when its
 screen comes up.
@@ -439,8 +439,8 @@ The project owner said to start the page, so it follows the suggestions.
   could mark the client's messages as read. The new bell lists the soonest
   visits still to come on the sample sites. What the real system should notify
   about, and when, is still open.
-- **US-03, my account:** the person's menu has My account and Log out. Both
-  open the Coming soon page until sign-in is built.
+- **US-03, my account:** the person's menu has My account and Log out. Log
+  out opens the Coming soon page until sign-in is built; My account is below.
 
 # Reports page
 
@@ -509,3 +509,32 @@ search. The facts are the current portal's, **reworded in plain language, so
 Adair should check the articles before clients see them**. The places that
 needed interpreting are listed in
 `docs/superpowers/specs/2026-12-16-knowledge-base-design.md`.
+
+# My account page
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** approved by the
+project owner on 2026-12-16
+
+The client owner login's `/account` page was already open and was loaded once
+more to read its forms. Nothing was typed, sent or changed. Evidence:
+`ev_2a8771bf…`. Structure only.
+
+## Stories
+
+| ID    | Story                     | Status                                       | Evidence                                        | Notes                                                                                                                                                                                                                                                     |
+| ----- | ------------------------- | -------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US-03 | See and update my profile | **Validated (form)** · save **Unverifiable** | `/account`, tabs Profile and Update Information | Shows picture, customer ID, username, name, email, contact number, created and last updated. Can change username, first name, last name, contact number and the picture (Gravatar or an upload). **The email can't be changed there.** Update not pressed |
+| US-04 | Change my password        | **Validated (form)** · save **Unverifiable** | tab Change Password                             | Old password, new password, confirmation. Rules: 8 characters, a lowercase letter, an uppercase letter, a number. Update not pressed                                                                                                                      |
+
+## Built (16 Dec 2026)
+
+On sample data (`/my-account`): photo, details and password on one page.
+
+1. **No Gravatar.** It would send a code made from the person's email to
+   another company. Uploading a photo does the same job.
+2. **New passwords need 12 characters,** not 8, to match the manager form. The
+   other three rules stay.
+3. **The email and customer ID are shown but locked,** with Adair's number for
+   changing the email. Adair should confirm that is how it is done.
+4. **The current password is asked for but not checked,** because sign-in isn't
+   built. Passwords are never stored.
