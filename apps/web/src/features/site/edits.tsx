@@ -8,20 +8,23 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { SiteDetail, Warden } from '@/lib/data/site-detail';
+import type { SiteDetail } from '@/lib/data/site-detail';
 
-/** What the owner has changed, by site. A site not in here is as it was. */
-export type SiteEdits = Readonly<Record<number, { wardens: Warden[] }>>;
+/** The lists on a site that can be changed. */
+type Editable = Partial<Pick<SiteDetail, 'wardens' | 'tenants'>>;
+
+/** What the owner has changed, by site. A list not in here is as it was. */
+export type SiteEdits = Readonly<Record<number, Editable>>;
 
 type Store = {
   edits: SiteEdits;
-  setWardens: (siteId: number, wardens: Warden[]) => void;
+  editSite: (siteId: number, changes: Editable) => void;
 };
 
 // Pages that only read can do without a provider: nothing has been changed.
 const Context = createContext<Store>({
   edits: {},
-  setWardens: () => {
+  editSite: () => {
     throw new Error('Editing a site needs a SiteEditsProvider above it');
   },
 });
@@ -30,12 +33,12 @@ const Context = createContext<Store>({
  * reports agree with them. There is no backend yet: they are gone on reload. */
 export function SiteEditsProvider({ children }: { children: ReactNode }) {
   const [edits, setEdits] = useState<SiteEdits>({});
-  const setWardens = useCallback(
-    (siteId: number, wardens: Warden[]) =>
-      setEdits((all) => ({ ...all, [siteId]: { wardens } })),
+  const editSite = useCallback(
+    (siteId: number, changes: Editable) =>
+      setEdits((all) => ({ ...all, [siteId]: { ...all[siteId], ...changes } })),
     []
   );
-  const value = useMemo(() => ({ edits, setWardens }), [edits, setWardens]);
+  const value = useMemo(() => ({ edits, editSite }), [edits, editSite]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 

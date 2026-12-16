@@ -52,8 +52,6 @@ export type Facility = {
   staffOnSite: number;
   levels: number;
   nonStandardLevels: number;
-  tenants: number;
-  tenantedLevels: number;
   hours: OpeningHours[];
   systems: string[];
 };
@@ -95,12 +93,31 @@ export type Warden = {
   trainedOn: IsoDate | null;
 };
 
+/** What a tenant uses a level for: the current portal's list (read 16 Dec
+ * 2026). */
+export const TENANT_USES = [
+  'Warehouse',
+  'Retail',
+  'Office',
+  'Education',
+  'Health Care',
+  'Other',
+] as const;
+export type TenantUse = (typeof TENANT_USES)[number];
+
 export type Tenant = {
+  id: number;
   name: string;
-  levels: string[];
-  contactName: string;
-  phone: string;
+  /** Each level or unit they are on. At least one. */
+  floors: { level: string; use: TenantUse; location: string | null }[];
+  /** The main contact. */
+  firstName: string;
+  lastName: string;
   email: string;
+  phone: string | null;
+  otherContacts: { name: string; email: string | null; phone: string | null }[];
+  /** What they sign in with, or null when they can't. */
+  username: string | null;
 };
 
 export type Contact = {
@@ -244,15 +261,15 @@ const FAMILY = [
   'Patel',
   'Kaur',
 ];
-const BUSINESSES = [
-  'Coastline Freight',
-  'Northwind Logistics',
-  'Bluegum Packaging',
-  'Harbour Cold Chain',
-  'Meridian Office Supplies',
-  'Summit Medical Group',
-  'Ironbark Engineering',
-  'Pacific Retail Group',
+const BUSINESSES: { name: string; use: TenantUse }[] = [
+  { name: 'Coastline Freight', use: 'Warehouse' },
+  { name: 'Northwind Logistics', use: 'Warehouse' },
+  { name: 'Bluegum Packaging', use: 'Warehouse' },
+  { name: 'Harbour Cold Chain', use: 'Warehouse' },
+  { name: 'Meridian Office Supplies', use: 'Retail' },
+  { name: 'Summit Medical Group', use: 'Health Care' },
+  { name: 'Ironbark Engineering', use: 'Office' },
+  { name: 'Pacific Retail Group', use: 'Retail' },
 ];
 const SYSTEMS = [
   'Fire Indicator Panel',
@@ -387,18 +404,31 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
   const tenantCount = between(1, 4);
   const tenants: Tenant[] = shuffle([...BUSINESSES], random)
     .slice(0, tenantCount)
-    .map((name, i) => {
-      const contactName = person();
+    .map(({ name, use }, i) => {
+      const contact = person();
+      const [firstName, lastName] = contact.split(' ') as [string, string];
       return {
+        id: i + 1,
         name,
         // Every tenantCount-th level from their first, so none are left over.
-        levels: Array.from(
+        floors: Array.from(
           { length: Math.max(1, Math.ceil((levels - i) / tenantCount)) },
-          (_, n) => `Level ${((i + n * tenantCount) % levels) + 1}`
+          (_, n) => ({
+            level: `Level ${((i + n * tenantCount) % levels) + 1}`,
+            use,
+            location: null,
+          })
         ),
-        contactName,
+        firstName,
+        lastName,
         phone: phone(),
-        email: email(contactName),
+        email: email(contact),
+        otherContacts: [],
+        // The first tenant of some buildings can sign in.
+        username:
+          i === 0 && levels > 2
+            ? name.toLowerCase().replace(/[^a-z]+/g, '.')
+            : null,
       };
     });
 
@@ -427,7 +457,7 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
           ),
       name,
       tenancy: leads ? null : tenancy.name,
-      level: leads ? null : tenancy.levels[i % tenancy.levels.length]!,
+      level: leads ? null : tenancy.floors[i % tenancy.floors.length]!.level,
       phone: phone(),
       email: email(name),
       location: null,
@@ -441,8 +471,6 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
     staffOnSite: between(10, 250),
     levels,
     nonStandardLevels: between(0, 2),
-    tenants: tenantCount,
-    tenantedLevels: levels,
     hours: [
       ...['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((d) => ({
         day: d,

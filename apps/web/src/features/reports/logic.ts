@@ -9,6 +9,7 @@ import type { Manager } from '@/lib/data/types';
 import { toCsv } from '@/lib/csv';
 import { fullName } from '@/features/managers/logic';
 import { checkLines } from '@/features/site/components/check-list';
+import { contactName, levelsOf } from '@/features/site/tenants';
 import { formatDate } from '@/features/site/format';
 
 /** Newest first; on the same day, the last made first. */
@@ -119,7 +120,13 @@ function builders(
       bySite: true,
       rows: ({ tenants }) =>
         tenants.map((t) => ({
-          cells: [t.name, t.levels.join(', '), t.contactName, t.phone, t.email],
+          cells: [
+            t.name,
+            levelsOf(t).join(', '),
+            contactName(t),
+            t.phone ?? '',
+            t.email,
+          ],
         })),
     },
     training: {

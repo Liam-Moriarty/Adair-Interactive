@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { loadSiteDetail } from '@/features/site/load';
 import { EmailLink, PhoneLink } from '@/features/site/components/contact-links';
 import { Empty, Section, Table } from '@/features/site/components/section';
+import { TenantsSection } from '@/features/site/components/tenants-section';
 import { WardensSection } from '@/features/site/components/wardens-section';
 
 type Props = { params: Promise<{ id: string }> };
@@ -15,28 +16,18 @@ export default async function PeoplePage({ params }: Props) {
       <WardensSection
         siteId={detail.site.id}
         initial={detail.wardens}
-        tenancies={detail.tenants.map(({ name, levels }) => ({ name, levels }))}
+        tenants={detail.tenants}
       />
 
-      <Section title="Tenants">
-        {detail.tenants.length ? (
-          <Table
-            layout="stack"
-            head={['Business', 'Level or unit', 'Contact', 'Phone', 'Email']}
-            rows={detail.tenants.map((t) => [
-              <span key="n" className="font-medium">
-                {t.name}
-              </span>,
-              t.levels.join(', '),
-              t.contactName,
-              <PhoneLink key="p" n={t.phone} />,
-              <EmailLink key="e" e={t.email} />,
-            ])}
-          />
-        ) : (
-          <Empty>No tenants recorded.</Empty>
+      <TenantsSection
+        siteId={detail.site.id}
+        initial={detail.tenants}
+        wardens={detail.wardens}
+        levels={Array.from(
+          { length: detail.facility.levels },
+          (_, i) => `Level ${i + 1}`
         )}
-      </Section>
+      />
 
       <Section title="Site contacts">
         {detail.contacts.length ? (

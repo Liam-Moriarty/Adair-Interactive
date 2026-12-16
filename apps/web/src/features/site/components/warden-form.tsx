@@ -1,15 +1,11 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Field, INPUT } from '@/components/field';
 import { FormButtons, useFormFocus } from '@/components/form';
-import {
-  TRAINING_LEVELS,
-  WARDEN_POSITIONS,
-  type Tenant,
-} from '@/lib/data/site-detail';
+import { TRAINING_LEVELS, WARDEN_POSITIONS } from '@/lib/data/site-detail';
 import { todayIso } from '../format';
 import { needsTenancy, validateWarden, type WardenDraft } from '../wardens';
 
-export type Tenancy = Pick<Tenant, 'name' | 'levels'>;
+type Tenancy = { name: string; levels: string[] };
 
 export function WardenForm({
   start,
@@ -125,7 +121,7 @@ export function WardenForm({
               'tenancy',
               'Tenancy',
               true,
-              'Choose a tenancy',
+              tenancies.length ? 'Choose a tenancy' : 'Add a tenant first',
               tenancies.map((t) => t.name),
               (tenancy) => {
                 const its =
