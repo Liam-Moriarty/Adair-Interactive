@@ -185,6 +185,14 @@ generated file. When it reaches `main`, the release workflow opens a
 - Turborepo runs tasks in strict env mode. A variable that isn't `NEXT_PUBLIC_*` must
   be listed in `turbo.json` (`env` or `globalEnv`), or the build won't see it.
 
+### Simpro UAT test data (optional)
+
+The app runs on invented data. To show a client's sites and training from Simpro
+UAT instead, read only, copy `apps/web/.env.example` to `apps/web/.env.local`,
+fill it in and restart `npm run dev`. A banner says it is on. The first page
+takes up to a minute, then the answers stay in memory for an hour. Builds ignore
+these settings, because there is no sign-in yet.
+
 ## Dependency versions
 
 npm has no version catalog, so any dependency used by more than one package

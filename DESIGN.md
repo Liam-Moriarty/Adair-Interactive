@@ -690,6 +690,17 @@ what to do instead.
   tick as each one is met.
 - **Photo or initials** in a circle: 80px here, 32px in the page bar.
 
+### Test data and read only
+
+Only with Simpro UAT data:
+
+- **Banner:** a line on Attention Soft above the page bar, with an info icon:
+  where the data is from, its date, and that it is read only. It prints.
+- **Sample mark:** "Sample" in Orange Ink on Attention Soft, beside the title
+  of anything made up.
+- **Read-only button:** Muted with Subtle Ink, and "Read only: this comes from
+  Simpro" beside it. It can be reached by keyboard, and does nothing.
+
 ### Knowledge base
 
 - **Topic card:** a 44px Primary circle with the topic's icon, its name in
