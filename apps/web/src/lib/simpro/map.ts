@@ -88,6 +88,11 @@ const visitName = (kinds: ComplianceTraining['kind'][]) =>
       ? 'Evacuation exercise'
       : 'Warden training';
 
+/** Simpro writes a time with its date, "2024-12-10T08:00:00+11:00", already in
+ * the site's own time zone. */
+const clock = (time: string | null) =>
+  time?.match(/(?:^|T)(\d{2}:\d{2})/)?.[1] ?? [];
+
 /** 29 February goes to 1 March. */
 function yearLater(iso: IsoDate): IsoDate {
   const next = `${Number(iso.slice(0, 4)) + 1}${iso.slice(4)}`;
@@ -116,10 +121,10 @@ function toVisit(
   return {
     jobNumber: job.id,
     date,
-    start: blocks.map((b) => b.start).sort()[0] ?? null,
+    start: blocks.flatMap((b) => clock(b.start)).sort()[0] ?? null,
     end:
       blocks
-        .map((b) => b.end)
+        .flatMap((b) => clock(b.end))
         .sort()
         .at(-1) ?? null,
     kind: visitName(kindsOf(job.description)),

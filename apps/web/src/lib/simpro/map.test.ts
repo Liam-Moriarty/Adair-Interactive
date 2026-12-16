@@ -183,6 +183,24 @@ describe('trainingBySite', () => {
     ]);
   });
 
+  it('reads times that come with a date, as Simpro gives them', () => {
+    const { visits } = at(
+      [job({ stage: 'Pending', completed_date: null })],
+      [
+        planned({
+          blocks: [
+            {
+              start: '2024-12-10T08:30:00+11:00',
+              end: '2024-12-10T11:00:00+11:00',
+            },
+            { start: 'early', end: '' },
+          ],
+        }),
+      ]
+    );
+    expect(visits[0]).toMatchObject({ start: '08:30', end: '11:00' });
+  });
+
   it('makes one visit of two people on one job', () => {
     const { visits } = at(
       [job({ stage: 'Progress', completed_date: null })],

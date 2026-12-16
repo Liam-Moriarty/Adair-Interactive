@@ -32,6 +32,10 @@ export type SimproClient = {
 /** A search of 100 jobs takes about 3 seconds. */
 const TIMEOUT = 60_000;
 
+/** UAT takes at most 60 requests a minute and refuses the rest, so they are
+ * sent no closer together than this, in milliseconds. */
+const SPACING = 1100;
+
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
@@ -54,6 +58,14 @@ export function createClient(
 ): SimproClient {
   let nextId = 0;
   let session: Promise<string | null> | null = null;
+
+  let nextTurn = 0;
+  async function turn() {
+    const now = Date.now();
+    const mine = Math.max(now, nextTurn);
+    nextTurn = mine + SPACING;
+    if (mine > now) await new Promise((go) => setTimeout(go, mine - now));
+  }
 
   async function post(
     body: Record<string, unknown>,
@@ -119,6 +131,7 @@ export function createClient(
         throw new SimproError('That is not a read tool this app may use.', {
           final: true,
         });
+      await turn();
       session ??= open();
       try {
         const { text } = await post(
@@ -147,7 +160,8 @@ function readResult(text: string, tool: ReadTool): Record<string, unknown> {
   try {
     const answer = parseAnswer(text);
     const result = isRecord(answer) ? answer.result : null;
-    if (isRecord(result) && result.isError)
+    const refused = isRecord(answer) && answer.error;
+    if (refused || (isRecord(result) && result.isError))
       throw new SimproError(`Simpro UAT reported a problem with ${tool}.`);
     if (!isRecord(result) || !Array.isArray(result.content)) throw unreadable;
     const first: unknown = result.content[0];

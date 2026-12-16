@@ -116,6 +116,47 @@ describe('the client', () => {
     }
   });
 
+  it('keeps under the limit of requests a minute', async () => {
+    vi.useFakeTimers();
+    try {
+      const at: number[] = [];
+      const server = fakeServer({ sites: [] });
+      const client = createClient(settings, (async (u, i) => {
+        if (String(i?.body).includes('tools/call')) at.push(Date.now());
+        return server(u, i);
+      }) as typeof fetch);
+      const reads = Promise.all(
+        Array.from({ length: 70 }, () =>
+          client.read('simprouat_search_sites', {})
+        )
+      );
+      await vi.advanceTimersByTimeAsync(180_000);
+      await reads;
+      for (const start of at)
+        expect(
+          at.filter((t) => t >= start && t < start + 60_000).length
+        ).toBeLessThan(60);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('tells a refusal from an answer it cannot read', async () => {
+    const refuses = vi.fn(
+      async (_u: unknown, i?: RequestInit) =>
+        new Response(
+          JSON.stringify(
+            String(i?.body).includes('tools/call')
+              ? { error: { code: -1, message: 'Too many tool calls' } }
+              : { result: {} }
+          )
+        )
+    );
+    await expect(
+      createClient(settings, refuses).read('simprouat_search_sites', {})
+    ).rejects.toThrow('reported a problem');
+  });
+
   it('opens a new session after a failure', async () => {
     const good = fakeServer({ sites: [1] });
     let down = true;
