@@ -105,11 +105,11 @@ function builders(
           cells: [
             w.position,
             w.name,
-            w.level,
-            w.phone,
-            w.email,
-            w.trainingLevel,
-            formatDate(w.trainedOn),
+            w.level ?? '',
+            w.phone ?? '',
+            w.email ?? '',
+            w.trainingLevel ?? '',
+            w.trainedOn ? formatDate(w.trainedOn) : '',
           ],
         })),
     },
@@ -119,7 +119,7 @@ function builders(
       bySite: true,
       rows: ({ tenants }) =>
         tenants.map((t) => ({
-          cells: [t.name, t.level, t.contactName, t.phone, t.email],
+          cells: [t.name, t.levels.join(', '), t.contactName, t.phone, t.email],
         })),
     },
     training: {

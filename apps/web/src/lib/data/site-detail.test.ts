@@ -44,9 +44,25 @@ describe('buildSiteDetail', () => {
     expect(d.wardens.length).toBeGreaterThan(0);
   });
 
-  it('has as many wardens as the facility says', () => {
+  it('puts wardens on a level of their tenancy, and leaders on none', () => {
+    const leads = [
+      'Chief Warden',
+      'Deputy Chief Warden',
+      'Communications Officer',
+    ];
+    for (const d of details)
+      for (const w of d.wardens) {
+        if (leads.includes(w.position))
+          expect([w.tenancy, w.level]).toEqual([null, null]);
+        else
+          expect(d.tenants.find((t) => t.name === w.tenancy)!.levels).toContain(
+            w.level
+          );
+      }
+  });
+
+  it('has as many tenants as the facility says', () => {
     for (const d of details) {
-      expect(d.wardens).toHaveLength(d.facility.wardens);
       expect(d.tenants).toHaveLength(d.facility.tenants);
     }
   });

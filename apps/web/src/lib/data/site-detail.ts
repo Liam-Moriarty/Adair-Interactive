@@ -52,28 +52,52 @@ export type Facility = {
   staffOnSite: number;
   levels: number;
   nonStandardLevels: number;
-  wardens: number;
   tenants: number;
   tenantedLevels: number;
   hours: OpeningHours[];
   systems: string[];
 };
 
+/** The current portal's positions, most senior first (read 16 Dec 2026). */
+export const WARDEN_POSITIONS = [
+  'Chief Warden',
+  'Deputy Chief Warden',
+  'Communications Officer',
+  'Emergency Response Team',
+  'Zone Warden',
+  'Area Warden',
+  'Floor Warden',
+  'Warden',
+  'Stair Warden',
+  'First Aid Officer',
+  'Escorts',
+] as const;
+export type WardenPosition = (typeof WARDEN_POSITIONS)[number];
+
+export const TRAINING_LEVELS = [
+  'Basic',
+  'Initial',
+  'Intermediate',
+  'Advanced',
+] as const;
+
 export type Warden = {
-  group: 'emergency-management-team' | 'emergency-control-organisation';
-  position: string;
+  id: number;
+  position: WardenPosition;
   name: string;
-  tenancy: string;
-  level: string;
-  phone: string;
-  email: string;
-  trainingLevel: 'Basic' | 'Initial' | 'Intermediate' | 'Advanced';
-  trainedOn: IsoDate;
+  /** Null for the three roles that cover the whole building. */
+  tenancy: string | null;
+  level: string | null;
+  phone: string | null;
+  email: string | null;
+  location: string | null;
+  trainingLevel: (typeof TRAINING_LEVELS)[number] | null;
+  trainedOn: IsoDate | null;
 };
 
 export type Tenant = {
   name: string;
-  level: string;
+  levels: string[];
   contactName: string;
   phone: string;
   email: string;
@@ -367,7 +391,11 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
       const contactName = person();
       return {
         name,
-        level: `Level ${(i % levels) + 1}`,
+        // Every tenantCount-th level from their first, so none are left over.
+        levels: Array.from(
+          { length: Math.max(1, Math.ceil((levels - i) / tenantCount)) },
+          (_, n) => `Level ${((i + n * tenantCount) % levels) + 1}`
+        ),
         contactName,
         phone: phone(),
         email: email(contactName),
@@ -377,32 +405,33 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
   const wardenCount = between(3, 14);
   const wardens: Warden[] = Array.from({ length: wardenCount }, (_, i) => {
     const name = person();
-    const lead = [
+    const lead: WardenPosition[] = [
       'Chief Warden',
       'Deputy Chief Warden',
       'Communications Officer',
     ];
-    const inTeam = i < Math.min(3, wardenCount - 1);
+    const leads = i < Math.min(3, wardenCount - 1);
     const tenancy = tenants[i % tenants.length]!;
     return {
-      group: inTeam
-        ? 'emergency-management-team'
-        : 'emergency-control-organisation',
-      position: inTeam
+      id: i + 1,
+      position: leads
         ? lead[i]!
         : pick(
-            ['Floor Warden', 'Area Warden', 'Warden', 'First Aid Officer'],
+            [
+              'Floor Warden',
+              'Area Warden',
+              'Warden',
+              'First Aid Officer',
+            ] as const,
             random
           ),
       name,
-      tenancy: tenancy.name,
-      level: tenancy.level,
+      tenancy: leads ? null : tenancy.name,
+      level: leads ? null : tenancy.levels[i % tenancy.levels.length]!,
       phone: phone(),
       email: email(name),
-      trainingLevel: pick(
-        ['Basic', 'Initial', 'Intermediate', 'Advanced'] as const,
-        random
-      ),
+      location: null,
+      trainingLevel: pick(TRAINING_LEVELS, random),
       trainedOn: toIso(addDays(day, -between(20, 700))),
     };
   });
@@ -412,9 +441,8 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
     staffOnSite: between(10, 250),
     levels,
     nonStandardLevels: between(0, 2),
-    wardens: wardenCount,
     tenants: tenantCount,
-    tenantedLevels: Math.min(levels, tenantCount),
+    tenantedLevels: levels,
     hours: [
       ...['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((d) => ({
         day: d,

@@ -11,6 +11,7 @@ import type { SiteDetail } from '@/lib/data/site-detail';
 import { useManagers } from '@/features/managers/store';
 import { PageBar } from '@/features/portal/page-bar';
 import { PrintButton } from '@/features/site/components/print-button';
+import { useSiteEdits, withEdits } from '@/features/site/edits';
 import { formatDate, todayIso } from '@/features/site/format';
 import { buildSections, reportCsv, reportFileName } from '../logic';
 import { loadReportSites } from '../export';
@@ -73,6 +74,7 @@ function Sheet({
   onDelete: () => void;
 }) {
   const { managers } = useManagers();
+  const { edits } = useSiteEdits();
   const [details, setDetails] = useState<SiteDetail[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -87,8 +89,15 @@ function Sheet({
   }, [report]);
 
   const sections = useMemo(
-    () => details && buildSections(report.types, details, managers, todayIso()),
-    [report.types, details, managers]
+    () =>
+      details &&
+      buildSections(
+        report.types,
+        details.map((d) => withEdits(d, edits)),
+        managers,
+        todayIso()
+      ),
+    [report.types, details, managers, edits]
   );
   const printed = useRef(false);
   const ready = sections !== null;

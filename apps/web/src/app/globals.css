@@ -207,6 +207,11 @@
   }
 }
 
+/* The list stays readable beside a panel that edits it. */
+[data-slot='sheet-overlay'] {
+  backdrop-filter: none;
+}
+
 /* An article with the rest of its topic beside it. */
 @utility article-layout {
   grid-template-columns: minmax(0, 1fr) 20rem;

@@ -10,10 +10,11 @@ import { getReports } from '@/lib/data/reports';
 import { getSites } from '@/lib/data/sites';
 import { AccountProvider } from '@/features/account/store';
 import { DocumentsProvider } from '@/features/documents/store';
+import { SiteEditsProvider } from '@/features/site/edits';
 import { ReportsProvider } from '@/features/reports/store';
 import { ManagersProvider } from '@/features/managers/store';
 
-// The account, managers, documents, reports and notifications sit here, above every page, so changes
+// The account, managers, site changes, documents, reports and notifications sit here, above every page, so changes
 // last while the owner visits another page and comes back. They are still lost
 // on reload: there is no backend yet (owner, 15 Dec).
 export default async function PortalLayout({
@@ -39,20 +40,22 @@ export default async function PortalLayout({
         <ReportsProvider initial={reports}>
           <NotificationsProvider notifications={notifications}>
             <AccountProvider initial={account}>
-              <div className="md:flex">
-                <ScrollToTop />
-                <Sidebar />
-                {/* min-w-0 lets wide tables scroll inside it, not push it wider. */}
-                <div className="min-w-0 flex-1">
-                  <main
-                    id="main"
-                    tabIndex={-1}
-                    className="page-frame focus:outline-none"
-                  >
-                    {children}
-                  </main>
+              <SiteEditsProvider>
+                <div className="md:flex">
+                  <ScrollToTop />
+                  <Sidebar />
+                  {/* min-w-0 lets wide tables scroll inside it, not push it wider. */}
+                  <div className="min-w-0 flex-1">
+                    <main
+                      id="main"
+                      tabIndex={-1}
+                      className="page-frame focus:outline-none"
+                    >
+                      {children}
+                    </main>
+                  </div>
                 </div>
-              </div>
+              </SiteEditsProvider>
             </AccountProvider>
           </NotificationsProvider>
         </ReportsProvider>

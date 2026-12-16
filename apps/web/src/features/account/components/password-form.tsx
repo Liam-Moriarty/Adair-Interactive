@@ -2,9 +2,9 @@ import { useId, useState, type FormEvent } from 'react';
 import { Check, Circle } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Field, INPUT } from '@/components/field';
+import { FormButtons, useFormFocus } from '@/components/form';
 import { passwordRules, validatePassword, type PasswordChange } from '../logic';
 import { useAccount } from '../store';
-import { FormButtons, useFormFocus } from './in-place-form';
 
 const FIELDS: {
   name: keyof PasswordChange;

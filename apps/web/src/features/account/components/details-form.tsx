@@ -1,9 +1,9 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { Field, INPUT } from '@/components/field';
+import { FormButtons, useFormFocus } from '@/components/form';
 import { useManagers } from '@/features/managers/store';
 import { validateDetails, type Details } from '../logic';
 import { useAccount } from '../store';
-import { FormButtons, useFormFocus } from './in-place-form';
 
 const FIELDS: {
   name: keyof Details;
