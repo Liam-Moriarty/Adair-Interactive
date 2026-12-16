@@ -248,7 +248,8 @@ the Sites page.
 
 ## Answers (15 Dec 2026)
 
-**1. Editing.** The project owner agreed: the prototype shows tenants,
+**1. Editing.** (Replaced on 16 Dec, see "Updating a site" below.) The project
+owner agreed: the prototype shows tenants,
 wardens, equipment, contacts and documents read only. (This is about the new
 portal; the live portal is never changed.)
 
@@ -538,3 +539,35 @@ On sample data (`/my-account`): photo, details and password on one page.
    changing the email. Adair should confirm that is how it is done.
 4. **The current password is asked for but not checked,** because sign-in isn't
    built. Passwords are never stored.
+
+# Updating a site
+
+The project owner decided on 2026-12-16 to finish the client owner's stories
+first. This replaces the 15 Dec answer that site pages are read only. It is
+about the new portal and its sample data; the live portal is never changed.
+
+## Wardens
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** approved by the
+project owner on 2026-12-16
+
+One site's warden page was loaded once and its hidden form was read. Create,
+Edit and Delete were not pressed. Evidence: `ev_dcf3a077…`. Structure only.
+
+| ID             | Story                          | Status                                       | Notes                                                                                                                                     |
+| -------------- | ------------------------------ | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| US-22 (OWN-19) | Add, change or remove a warden | **Validated (form)** · save **Unverifiable** | One form for Create and Edit. Required: position, tenancy, level or unit, name. Optional: email, phone, location, training, training date |
+
+- **Positions (11):** Chief Warden, Deputy Chief Warden, Communications
+  Officer, Emergency Response Team, Zone Warden, Area Warden, Floor Warden,
+  Warden, Stair Warden, First Aid Officer, Escorts.
+- The first three make up the Emergency Management Team and have no tenancy or
+  level. Everyone else belongs to a tenancy, and the levels offered are that
+  tenancy's.
+- **Training:** Basic, Initial, Intermediate, Advanced.
+- Delete asks first and says it can't be undone.
+
+**Built (16 Dec 2026)** on sample data, on a site's People tab. The warden
+counts and the Warden List report follow the changes. One addition: when
+nobody holds one of the three main roles, the list says so and offers to add
+one. The sample leaders no longer show a tenancy or level.

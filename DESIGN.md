@@ -610,6 +610,21 @@ login badge. The badge is a word on a soft fill, never colour alone: "Login
 on" in Green on Green Soft, "Login off" in Ink Muted on Muted. A removed
 manager shows "Removed" in Ink Muted instead.
 
+### Edit panel
+
+For adding to or changing a list on a site, such as its wardens. A panel from
+the right, 28rem wide, over a dimmed but readable page; it fills the screen on
+phones. The title says what is being done ("Edit Jane Citizen"), the fields
+scroll, and Save and Cancel stay at the bottom. A field shows only when it
+applies. Closing with unsaved changes asks first. After a save, focus goes to
+the line in Green that says what changed; after Cancel, back to the button.
+
+Rows end in a ⋮ button under "Actions", with Edit, and Remove in Critical.
+Remove asks first.
+
+**Missing role:** an orange mark, "No Communications Officer." in Orange Ink,
+and Add one.
+
 ### Permission list
 
 The current portal's list, kept because the owners know it: its 43 full names
