@@ -1,6 +1,6 @@
 # Reports page design
 
-**Status:** draft, waiting for the project owner's approval · **Date:**
+**Status:** approved by the project owner and built, 16 Dec 2026 · **Date:**
 2026-12-16 · **Stories:** US-34, US-35, US-36 (see `docs/user-stories.md`,
 "Reports page")
 
@@ -30,7 +30,7 @@ back to it later.
 | B. Everything on one page, the report under the form | Fewer steps, but past reports are pushed away and can't be linked to |
 | C. The current table with every site name in the row | Nothing to open to see the sites; ruled out, too long to scan        |
 
-**Proposed:** A.
+**Chosen (project owner, 16 Dec 2026):** A.
 
 ## Pages
 
@@ -68,11 +68,13 @@ Delete sit above it and don't print.
 - **Upcoming compliance report:** what runs out in the next 90 days or already
   has, soonest first: site, item, date (my call; see Open questions).
 - A site with nothing to show says so ("No wardens recorded").
-- CSV: one file; each row starts with the report type and the site.
+- CSV: one file; each row starts with the report type and the site. Types have
+  different columns, so each starts with its own headings.
 
 ### Delete
 
-Asks first: "Delete this report? You can make it again from the same sites."
+Asks first: "Delete this report? You can't undo this, but you can make the same
+report again."
 It is then gone, as on the current portal.
 
 ## Data
@@ -82,6 +84,8 @@ from the same sample data as the site pages, so the two always agree. About 8
 sample reports.
 
 ## Open questions (not blocking)
+
+The owner accepted both as they are for the prototype (16 Dec 2026).
 
 1. How far ahead "upcoming" looks. 90 days until Adair says otherwise.
 2. Whether a past report should stay as it was on the day, or show today's

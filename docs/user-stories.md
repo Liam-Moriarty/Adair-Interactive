@@ -478,3 +478,13 @@ read from the page's own code. Evidence: `ev_570bfaf7…` (the list) and
   few reports fit on a screen.
 - **No search,** and titles repeat, so past reports are hard to tell apart.
 - **One date format here has the time but not the time zone.**
+
+## Answers (16 Dec 2026)
+
+The project owner approved the design. **Built 16 Dec 2026** on sample data
+(`/reports`).
+
+1. **"Upcoming" looks 90 days ahead** and includes what is overdue, until Adair
+   says otherwise.
+2. **A past report shows today's data.** If clients keep reports as a record,
+   the real system should store what each one said on the day.
