@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { StatusMark } from '@/features/sites/components/marks';
 
 /** A titled sheet: the building block of every tab. */
@@ -11,10 +11,16 @@ export function Section({
   action?: ReactNode;
   children: ReactNode;
 }) {
+  const id = useId();
   return (
-    <section className="rounded-lg border border-border bg-surface px-5 pt-4 pb-5">
+    <section
+      aria-labelledby={id}
+      className="rounded-lg border border-border bg-surface px-5 pt-4 pb-5"
+    >
       <div className="mb-2 flex items-baseline justify-between gap-4">
-        <h2 className="font-display text-headline font-semibold">{title}</h2>
+        <h2 id={id} className="font-display text-headline font-semibold">
+          {title}
+        </h2>
         {action}
       </div>
       {children}

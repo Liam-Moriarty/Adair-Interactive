@@ -571,3 +571,38 @@ Edit and Delete were not pressed. Evidence: `ev_dcf3a077…`. Structure only.
 counts and the Warden List report follow the changes. One addition: when
 nobody holds one of the three main roles, the list says so and offers to add
 one. The sample leaders no longer show a tenancy or level.
+
+## Tenants
+
+**Checked:** 2026-12-16, live portal, read only · **Decision:** approved by the
+project owner on 2026-12-16
+
+One site's tenant page was loaded once and its hidden form was read. Create,
+Edit and Delete were not pressed. Evidence: `ev_fc8fecf1…`. Structure only.
+
+| ID             | Story                          | Status                                                     | Notes                                                                                            |
+| -------------- | ------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| US-19 (OWN-17) | Add, change or remove a tenant | **Validated (form)** · save **Unverifiable**               | One form for Create and Edit, with the floors, the main contact and other contacts               |
+| US-20 (OWN-18) | Give a tenant a login          | **Validated (form)** · what a tenant sees **Unverifiable** | Username, password and "Allow Login Access". Both are marked required even when the login is off |
+
+- **Required:** business name; a classification and a level or unit for each
+  floor; the main contact's first name, last name and email; username;
+  password.
+- **Optional:** location for each floor, contact number, and up to 3 other
+  contacts with a name, email and number.
+- **Classifications:** Warehouse, Retail, Office, Education, Health Care,
+  Other.
+- **Not known:** what happens to a tenant's wardens when it is deleted.
+
+**Built (16 Dec 2026)** on sample data, on a site's People tab. The tenant
+counts and the Tenant List report follow the changes.
+
+1. **Username and password are asked for only when "Can sign in" is on.**
+   Passwords are checked and never stored.
+2. **Wardens go by their tenant.** They follow a new name, and a level can't be
+   taken away while wardens are on it.
+3. **Removing a tenant removes its wardens,** and the question says how many.
+   Adair should confirm this.
+4. **Two tenants on one site can't share a name.**
+
+What a tenant sees after signing in is still open.

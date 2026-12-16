@@ -55,16 +55,20 @@ describe('buildSiteDetail', () => {
         if (leads.includes(w.position))
           expect([w.tenancy, w.level]).toEqual([null, null]);
         else
-          expect(d.tenants.find((t) => t.name === w.tenancy)!.levels).toContain(
-            w.level
-          );
+          expect(
+            d.tenants
+              .find((t) => t.name === w.tenancy)!
+              .floors.map((f) => f.level)
+          ).toContain(w.level);
       }
   });
 
-  it('has as many tenants as the facility says', () => {
-    for (const d of details) {
-      expect(d.tenants).toHaveLength(d.facility.tenants);
-    }
+  it('keeps tenants on levels the building has', () => {
+    for (const d of details)
+      for (const f of d.tenants.flatMap((t) => t.floors))
+        expect(Number(f.level.replace('Level ', ''))).toBeLessThanOrEqual(
+          d.facility.levels
+        );
   });
 
   it('only installs equipment from the known groups', async () => {

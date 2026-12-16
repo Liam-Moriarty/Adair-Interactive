@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { loadSiteDetail } from '@/features/site/load';
 import { formatDate, nextVisit, todayIso } from '@/features/site/format';
 import { CheckList } from '@/features/site/components/check-list';
-import { WardenCount } from '@/features/site/components/warden-count';
+import { SiteCount } from '@/features/site/components/site-count';
 import { Empty, Section } from '@/features/site/components/section';
 
 type Props = { params: Promise<{ id: string }> };
@@ -18,12 +18,22 @@ export default async function OverviewPage({ params }: Props) {
   const { facility } = detail;
   const glance: Array<[string, ReactNode, string]> = [
     ['Levels and units', facility.levels, `${base}/building`],
-    ['Tenants', facility.tenants, `${base}/people`],
+    [
+      'Tenants',
+      <SiteCount
+        key="tenants"
+        siteId={detail.site.id}
+        of="tenants"
+        initial={detail.tenants.length}
+      />,
+      `${base}/people`,
+    ],
     [
       'Wardens',
-      <WardenCount
-        key="w"
+      <SiteCount
+        key="wardens"
         siteId={detail.site.id}
+        of="wardens"
         initial={detail.wardens.length}
       />,
       `${base}/people`,

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { Warden } from '@/lib/data/site-detail';
+import type { Tenant, Warden } from '@/lib/data/site-detail';
 import { SiteEditsProvider } from '../edits';
-import { WardenCount } from './warden-count';
+import { SiteCount } from './site-count';
 import { WardensSection } from './wardens-section';
 
 const base = {
@@ -39,18 +39,29 @@ const WARDENS: Warden[] = [
     level: 'Level 1',
   },
 ];
-const TENANCIES = [
-  { name: 'Acacia', levels: ['Level 1', 'Level 3'] },
-  { name: 'Bluegum', levels: ['Level 2'] },
+const tenant = (id: number, name: string, levels: string[]): Tenant => ({
+  id,
+  name,
+  floors: levels.map((level) => ({ level, use: 'Office', location: null })),
+  firstName: 'Sam',
+  lastName: 'Roe',
+  email: 'sam@example.com',
+  phone: null,
+  otherContacts: [],
+  username: null,
+});
+const TENANTS = [
+  tenant(1, 'Acacia', ['Level 1', 'Level 3']),
+  tenant(2, 'Bluegum', ['Level 2']),
 ];
 
 const open = () => {
   render(
     <SiteEditsProvider>
       <p data-testid="count">
-        <WardenCount siteId={7} initial={WARDENS.length} />
+        <SiteCount siteId={7} of="wardens" initial={WARDENS.length} />
       </p>
-      <WardensSection siteId={7} initial={WARDENS} tenancies={TENANCIES} />
+      <WardensSection siteId={7} initial={WARDENS} tenants={TENANTS} />
     </SiteEditsProvider>
   );
   return userEvent.setup();

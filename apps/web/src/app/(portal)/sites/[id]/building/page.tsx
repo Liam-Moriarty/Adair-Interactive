@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { EQUIPMENT_GROUPS } from '@/lib/data/site-detail';
 import { loadSiteDetail } from '@/features/site/load';
-import { WardenCount } from '@/features/site/components/warden-count';
+import { levelsOf } from '@/features/site/tenants';
+import { SiteCount } from '@/features/site/components/site-count';
 import { Empty, Section, Table } from '@/features/site/components/section';
 
 type Props = { params: Promise<{ id: string }> };
@@ -18,14 +19,31 @@ export default async function BuildingPage({ params }: Props) {
     ['Non-standard levels or units', facility.nonStandardLevels],
     [
       'Wardens',
-      <WardenCount
-        key="w"
+      <SiteCount
+        key="wardens"
         siteId={detail.site.id}
+        of="wardens"
         initial={detail.wardens.length}
       />,
     ],
-    ['Tenants', facility.tenants],
-    ['Tenanted levels or units', facility.tenantedLevels],
+    [
+      'Tenants',
+      <SiteCount
+        key="tenants"
+        siteId={detail.site.id}
+        of="tenants"
+        initial={detail.tenants.length}
+      />,
+    ],
+    [
+      'Tenanted levels or units',
+      <SiteCount
+        key="tenantedLevels"
+        siteId={detail.site.id}
+        of="tenantedLevels"
+        initial={new Set(detail.tenants.flatMap(levelsOf)).size}
+      />,
+    ],
   ];
 
   return (

@@ -6,14 +6,15 @@ export const OUTLINE =
   'inline-flex h-11 items-center rounded-md border border-input bg-surface px-4 text-sm font-medium hover:bg-muted md:h-10';
 
 /** For a short form: starts in its first field, and after each failed save
- * moves to the first field that needs fixing. */
+ * moves to the first field that needs fixing, or a problem marked
+ * data-invalid that belongs to no one field. */
 export function useFormFocus(failedSaves: number) {
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
     form.current
       ?.querySelector<HTMLElement>(
         failedSaves
-          ? '[aria-invalid="true"]'
+          ? '[aria-invalid="true"], [data-invalid]'
           : ':is(input, select):not([hidden])'
       )
       ?.focus();
