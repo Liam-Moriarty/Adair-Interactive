@@ -622,6 +622,13 @@ the line in Green that says what changed; after Cancel, back to the button.
 Rows end in a ⋮ button under "Actions", with Edit, and Remove in Critical.
 Remove asks first.
 
+**Repeated parts of a form**, such as a tenant's levels: each is a group
+between hairlines, with "Remove level 2" in Critical under it and "Add another
+level" in Purple after the last. The cursor goes into the part just added.
+
+**A problem that belongs to no one field** sits under its group's heading in
+Critical, and takes focus after a failed save.
+
 **Missing role:** an orange mark, "No Communications Officer." in Orange Ink,
 and Add one.
 
