@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { downloadCsv } from '@/lib/csv';
@@ -13,11 +13,20 @@ import { PageBar } from '@/features/portal/page-bar';
 import { PrintButton } from '@/features/site/components/print-button';
 import { formatDate, todayIso } from '@/features/site/format';
 import { buildSections, reportCsv, reportFileName } from '../logic';
+import { loadReportSites } from '../export';
 import { useReports } from '../store';
+import { DELETE_REPORT } from './delete-words';
 import { BackToReports } from './report-form';
 import { ReportSectionTable } from './report-section';
 
-export function ReportView({ id }: { id: number }) {
+export function ReportView({
+  id,
+  printOnOpen = false,
+}: {
+  id: number;
+  /** Opens the print window once, when the contents are ready. */
+  printOnOpen?: boolean;
+}) {
   const { reports, remove, clearNotice } = useReports();
   const router = useRouter();
   const report = reports.find((r) => r.id === id);
@@ -44,6 +53,7 @@ export function ReportView({ id }: { id: number }) {
     <Sheet
       key={report.id}
       report={report}
+      printOnOpen={printOnOpen}
       onDelete={() => {
         setDeleted(true);
         remove(report.id);
@@ -53,27 +63,48 @@ export function ReportView({ id }: { id: number }) {
   );
 }
 
-function Sheet({ report, onDelete }: { report: Report; onDelete: () => void }) {
+function Sheet({
+  report,
+  printOnOpen,
+  onDelete,
+}: {
+  report: Report;
+  printOnOpen: boolean;
+  onDelete: () => void;
+}) {
   const { managers } = useManagers();
   const [details, setDetails] = useState<SiteDetail[] | null>(null);
   const [failed, setFailed] = useState(false);
 
-  // Loaded when a report is opened, as it would be from a real system.
   useEffect(() => {
     let current = true;
-    import('@/lib/data/sites')
-      .then(({ getSiteDetails }) => getSiteDetails(report.siteIds))
+    loadReportSites(report)
       .then((found) => current && setDetails(found))
       .catch(() => current && setFailed(true));
     return () => {
       current = false;
     };
-  }, [report.siteIds]);
+  }, [report]);
 
   const sections = useMemo(
     () => details && buildSections(report.types, details, managers, todayIso()),
     [report.types, details, managers]
   );
+  const printed = useRef(false);
+  const ready = sections !== null;
+
+  useEffect(() => {
+    if (!printOnOpen || !ready || printed.current) return;
+    // A moment later, so the contents are drawn first.
+    const start = setTimeout(() => {
+      printed.current = true;
+      // Without ?print=1, so a reload doesn't print again.
+      window.history.replaceState(null, '', window.location.pathname);
+      window.print();
+    }, 200);
+    return () => clearTimeout(start);
+  }, [printOnOpen, ready]);
+
   const sites = report.siteIds.length;
 
   return (
@@ -84,8 +115,7 @@ function Sheet({ report, onDelete }: { report: Report; onDelete: () => void }) {
           <ConfirmDialog
             trigger="Delete"
             title="Delete this report?"
-            description="You can't undo this, but you can make the same report again."
-            action="Delete report"
+            {...DELETE_REPORT}
             onConfirm={onDelete}
           />
           <button

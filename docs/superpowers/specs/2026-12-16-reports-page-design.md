@@ -46,6 +46,11 @@ A row: title, then its contents ("Warden list, Tenant list"), the number of
 sites, the date made. Pressing the row opens it. Search by title in the page
 bar. The date shows no time.
 
+A ⋮ menu ends each row: Print or save as PDF, Download CSV, Delete (owner, 16
+Dec 2026). Print opens the report and then the print window, since only an open
+page can be printed. Delete names the report and its date, because titles
+repeat.
+
 ### The form
 
 1. **What to include:** the six types as tick boxes, each with a line saying

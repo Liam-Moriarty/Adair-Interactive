@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { PageBar } from '@/features/portal/page-bar';
 import { formatDate } from '@/features/site/format';
 import { SearchField } from '@/features/sites/components/toolbar';
 import { filterReports, typeNames } from '../logic';
 import { useReports } from '../store';
+import { ReportActions } from './report-actions';
 
 const count = (n: number, word: string) =>
   `${n} ${n === 1 ? word : `${word}s`}`;
@@ -16,6 +17,7 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
   const { reports, notice } = useReports();
   const [query, setQuery] = useState(initialQuery);
   const [shown, setShown] = useState('');
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const visible = filterReports(reports, query);
 
   // Keep the search in the address, so it survives a reload or a bookmark.
@@ -29,12 +31,20 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
       );
   }, [query]);
 
-  // Filled a moment after the page appears: screen readers announce a change
-  // to the status line, not words it already had.
+  // Emptied, then filled a moment later: screen readers announce a change to
+  // the status line, not words it already had. Focus goes to it too, since
+  // what was pressed is gone with the report.
   useEffect(() => {
     if (!notice) return;
-    const fill = setTimeout(() => setShown(notice), 60);
-    return () => clearTimeout(fill);
+    const empty = setTimeout(() => setShown(''), 0);
+    const fill = setTimeout(() => {
+      setShown(notice.text);
+      statusRef.current?.focus();
+    }, 60);
+    return () => {
+      clearTimeout(empty);
+      clearTimeout(fill);
+    };
   }, [notice]);
 
   return (
@@ -62,8 +72,10 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
       <div className="pt-6 pb-12">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <p
+            ref={statusRef}
             role="status"
-            className="min-w-0 flex-1 text-sm font-medium wrap-break-word text-positive"
+            tabIndex={-1}
+            className="min-w-0 flex-1 focus:outline-none text-sm font-medium wrap-break-word text-positive"
           >
             {shown}
           </p>
@@ -103,7 +115,7 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
                 key={r.id}
                 className="relative flex flex-col gap-1 border-b border-border px-4 py-3 last:border-b-0 hover:bg-background md:flex-row md:items-center md:gap-6"
               >
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 pr-12 md:pr-0">
                   <Link
                     href={`/reports/${r.id}`}
                     className="font-medium wrap-break-word after:absolute after:inset-0 hover:underline"
@@ -122,6 +134,10 @@ export function ReportsView({ initialQuery }: { initialQuery: string }) {
                     {formatDate(r.createdOn)}
                   </span>
                 </p>
+                {/* Above the row's link, which covers the whole row. */}
+                <div className="absolute top-1.5 right-1.5 z-10 md:static md:-mx-2">
+                  <ReportActions report={r} />
+                </div>
               </li>
             ))}
           </ul>

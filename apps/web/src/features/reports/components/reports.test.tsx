@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import * as csv from '@/lib/csv';
 import { mockManagers } from '@/lib/data/mock-managers';
 import { mockSites } from '@/lib/data/mock-sites';
 import type { Report } from '@/lib/data/reports';
@@ -160,7 +161,7 @@ describe('a report', () => {
     expect(store.reports).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: 'Delete report' }));
     expect(store.reports.map((r) => r.id)).toEqual([1]);
-    expect(store.notice).toBe('Board pack deleted.');
+    expect(store.notice?.text).toBe('Board pack deleted.');
     expect(push).toHaveBeenCalledWith('/reports');
   });
 
@@ -169,5 +170,82 @@ describe('a report', () => {
     expect(
       screen.getByRole('heading', { name: 'Report not found' })
     ).toBeDefined();
+  });
+});
+
+describe('the actions menu on a row', () => {
+  const open = async (user: ReturnType<typeof setup>, title: string) => {
+    await user.click(
+      screen.getByRole('button', { name: new RegExp(`^Actions for ${title}`) })
+    );
+    return screen.findByRole('menu');
+  };
+  const choose = async (
+    user: ReturnType<typeof setup>,
+    title: string,
+    action: string
+  ) =>
+    user.click(
+      within(await open(user, title)).getByRole('menuitem', { name: action })
+    );
+
+  it('prints by opening the report ready to print', async () => {
+    const user = setup(<ReportsView initialQuery="" />);
+    await choose(user, 'Board pack', 'Print or save as PDF');
+    expect(push).toHaveBeenCalledWith('/reports/2?print=1');
+  });
+
+  it('downloads the same file as the report page', async () => {
+    const user = setup(<ReportsView initialQuery="" />);
+    const download = vi.spyOn(csv, 'downloadCsv').mockReturnValue();
+    await choose(user, 'Old wardens', 'Download CSV');
+    await vi.waitFor(() => expect(download).toHaveBeenCalledOnce());
+    const [text, name] = download.mock.calls[0]!;
+    expect(name).toBe('old-wardens.csv');
+    expect(text).toContain('Report,Site,Position,Name');
+    expect(text).toContain('Warden List,');
+  });
+
+  it('asks before deleting, then says so and takes focus to the message', async () => {
+    const user = setup(<ReportsView initialQuery="" />);
+    await choose(user, 'Board pack', 'Delete');
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog.textContent).toContain(
+      'Delete “Board pack” from 03 Feb 2026?'
+    );
+    expect(store.reports).toHaveLength(2);
+    await user.click(
+      within(dialog).getByRole('button', { name: 'Delete report' })
+    );
+    expect(store.reports.map((r) => r.id)).toEqual([1]);
+    const status = await screen.findByText('Board pack deleted.');
+    await vi.waitFor(() => expect(document.activeElement).toBe(status));
+  });
+
+  it('keeps the report when the question is cancelled', async () => {
+    const user = setup(<ReportsView initialQuery="" />);
+    await choose(user, 'Board pack', 'Delete');
+    await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+    expect(store.reports).toHaveLength(2);
+    await vi.waitFor(() =>
+      expect(document.activeElement?.getAttribute('aria-label')).toMatch(
+        /^Actions for Board pack/
+      )
+    );
+  });
+});
+
+describe('a report opened to print', () => {
+  it('prints once, when its contents are ready', async () => {
+    window.history.replaceState(null, '', '/reports/2?print=1');
+    const print = vi.fn();
+    vi.stubGlobal('print', print);
+    setup(<ReportView id={2} printOnOpen />);
+    expect(print).not.toHaveBeenCalled();
+    await screen.findByRole('heading', { name: 'Tenant List' });
+    await vi.waitFor(() => expect(print).toHaveBeenCalledOnce());
+    // A reload must not print again.
+    expect(window.location.search).toBe('');
+    vi.unstubAllGlobals();
   });
 });

@@ -17,8 +17,9 @@ type ReportsStore = {
   /** Adds a report made today and returns it. */
   add: (draft: ReportDraft) => Report;
   remove: (id: number) => void;
-  /** The last deletion in words, for the list's status line. */
-  notice: string | null;
+  /** The last deletion in words, for the list's status line. A new object
+   * each time, since two reports can have the same title. */
+  notice: { text: string } | null;
   clearNotice: () => void;
 };
 
@@ -34,7 +35,7 @@ export function ReportsProvider({
   children: ReactNode;
 }) {
   const [reports, setReports] = useState(initial);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ text: string } | null>(null);
 
   const add = useCallback(
     (draft: ReportDraft) => {
@@ -55,7 +56,7 @@ export function ReportsProvider({
       const report = reports.find((r) => r.id === id);
       if (!report) return;
       setReports((list) => list.filter((r) => r.id !== id));
-      setNotice(`${report.title} deleted.`);
+      setNotice({ text: `${report.title} deleted.` });
     },
     [reports]
   );
