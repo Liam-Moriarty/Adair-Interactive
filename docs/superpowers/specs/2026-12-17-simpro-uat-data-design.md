@@ -71,6 +71,7 @@ accepts four named read tools and refuses any other.
 - **Planned visits** come from the schedules, matched to the client's training
   jobs, for the month before and the two months after today.
 - **Past visits** outside that window show a date without times.
+- **As at the test date:** work finished after it is still to come.
 - **Only chosen fields are kept.** Descriptions, notes and prices are read on
   the server to work out the above and then dropped. They never reach the
   browser.
@@ -90,9 +91,13 @@ says so on every page.
 - The key, the address and the client's ID sit in `apps/web/.env.local`, which
   Git ignores. They are read on the server only.
 - The connection refuses an address that isn't the UAT one.
-- Answers are kept in memory for an hour and never written to disk. This also
+- Answers are kept in memory for 12 hours and never written to disk. This also
   protects the daily call limit, which another project shares. A full load is
-  about 30 calls.
+  about 65 calls and takes over a minute, because all past training is read:
+  a site last trained years ago must not show as never trained.
+- Loads run away from any page. In development React sends the browser whatever
+  a page waited for, and that would include Simpro's raw answers.
+- A downloaded file says in its name and first line that it is test data.
 - Errors say what failed, never what was sent or received.
 - Tests use invented records. No screenshots of UAT mode are saved or shared.
 

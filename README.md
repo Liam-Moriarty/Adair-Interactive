@@ -189,8 +189,8 @@ generated file. When it reaches `main`, the release workflow opens a
 
 The app runs on invented data. To show a client's sites and training from Simpro
 UAT instead, read only, copy `apps/web/.env.example` to `apps/web/.env.local`,
-fill it in and restart `npm run dev`. A banner says it is on. The first page
-takes up to a minute, then the answers stay in memory for an hour. Builds ignore
+fill it in and restart `npm run dev`. A banner says it is on. The first load
+takes a minute or two, then the answers stay in memory for 12 hours. Builds ignore
 these settings, because there is no sign-in yet.
 
 ## Dependency versions
