@@ -1,13 +1,17 @@
 import { useId, type ReactNode } from 'react';
+import { SampleMark } from '@/features/portal/data-mode';
 import { StatusMark } from '@/features/sites/components/marks';
 
 /** A titled sheet: the building block of every tab. */
 export function Section({
   title,
   action,
+  sample = false,
   children,
 }: {
   title: string;
+  /** Made up, even when the rest is from Simpro. */
+  sample?: boolean;
   action?: ReactNode;
   children: ReactNode;
 }) {
@@ -18,9 +22,12 @@ export function Section({
       className="rounded-lg border border-border bg-surface px-5 pt-4 pb-5"
     >
       <div className="mb-2 flex items-baseline justify-between gap-4">
-        <h2 id={id} className="font-display text-headline font-semibold">
-          {title}
-        </h2>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h2 id={id} className="font-display text-headline font-semibold">
+            {title}
+          </h2>
+          {sample && <SampleMark />}
+        </div>
         {action}
       </div>
       {children}

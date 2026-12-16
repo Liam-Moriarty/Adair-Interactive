@@ -29,7 +29,7 @@ export default async function CompliancePage({ params }: Props) {
 
   return (
     <>
-      <Section title="Diagram and manual">
+      <Section sample title="Diagram and manual">
         {documents.length ? (
           <Table
             head={['Type', 'File name', 'Uploaded', 'Valid until', 'Status']}

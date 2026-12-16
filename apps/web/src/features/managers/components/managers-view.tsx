@@ -22,6 +22,7 @@ import {
 import { ManagerList } from './manager-list';
 import { ManagerPanel } from './manager-panel';
 import { ADD_BUTTON, ManagersEmpty } from './managers-states';
+import { SampleMark } from '@/features/portal/data-mode';
 import { PageBar } from '@/features/portal/page-bar';
 
 const people = (n: number) => `${n} ${n === 1 ? 'manager' : 'managers'}`;
@@ -152,7 +153,11 @@ export function ManagersView({ initial }: { initial: ManagersUrlState }) {
     <>
       <PageBar
         title="Managers"
-        subtitle={<p className="md:truncate">{sentence}</p>}
+        subtitle={
+          <p className="md:truncate">
+            {sentence} <SampleMark />
+          </p>
+        }
         search={
           managers.length > 0 && !panelOnly ? (
             <SearchField

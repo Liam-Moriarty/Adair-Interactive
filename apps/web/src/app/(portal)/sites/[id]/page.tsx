@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { NotAvailableYet } from '@/features/portal/data-mode';
 import { loadSiteDetail } from '@/features/site/load';
 import { formatDate, nextVisit, todayIso } from '@/features/site/format';
 import { CheckList } from '@/features/site/components/check-list';
@@ -60,7 +61,8 @@ export default async function OverviewPage({ params }: Props) {
             <dl className="grid grid-label-value gap-x-6 gap-y-1.5 text-sm">
               <dt className="text-muted-foreground">Date</dt>
               <dd className="font-medium">
-                {formatDate(visit.date)}, {visit.start}–{visit.end}
+                {formatDate(visit.date)}
+                {visit.start && `, ${visit.start}–${visit.end}`}
               </dd>
               <dt className="text-muted-foreground">Visit</dt>
               <dd>{visit.kind}</dd>
@@ -74,7 +76,7 @@ export default async function OverviewPage({ params }: Props) {
           )}
         </Section>
 
-        <Section title="Building at a glance">
+        <Section sample title="Building at a glance">
           <ul className="grid grid-cols-2 gap-4">
             {glance.map(([label, value, href]) => (
               <li key={label}>
@@ -103,7 +105,9 @@ export default async function OverviewPage({ params }: Props) {
           </Link>
         }
       >
-        {detail.contacts.length ? (
+        {detail.contacts === null ? (
+          <NotAvailableYet change="Add contact" />
+        ) : detail.contacts.length ? (
           <ul className="divide-y divide-border">
             {detail.contacts.slice(0, 2).map((c, i) => (
               // Two contacts can share an inbox, so the email is no key.

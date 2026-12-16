@@ -7,6 +7,10 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      // It throws outside Next.js, which is its whole job.
+      'server-only': fileURLToPath(
+        new URL('../../node_modules/server-only/empty.js', import.meta.url)
+      ),
     },
   },
   test: {

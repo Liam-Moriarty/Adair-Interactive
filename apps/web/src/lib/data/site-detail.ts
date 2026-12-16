@@ -25,8 +25,8 @@ export type ComplianceTraining = {
 export type Visit = {
   jobNumber: number;
   date: IsoDate;
-  start: string; // 08:00
-  end: string;
+  start: string | null; // 08:00, or null when not recorded
+  end: string | null;
   kind: string;
   technician: string;
   stage: 'Scheduled' | 'Complete';
@@ -148,8 +148,9 @@ export type SiteDetail = {
   equipment: { installed: string[]; other: string };
   wardens: Warden[];
   tenants: Tenant[];
-  contacts: Contact[];
-  documents: SiteDocument[];
+  /** Null when they can't be read yet. */
+  contacts: Contact[] | null;
+  documents: SiteDocument[] | null;
   reviewingOfficer: string;
 };
 
@@ -550,13 +551,25 @@ export function buildSiteDetail(site: Site, today: Date): SiteDetail {
 
 export { parseIso, toIso };
 
+/** A day to test with, when the test data is from another time. */
+function testDate(): Date | null {
+  // Written out in full, or Next.js can't put it in browser code.
+  const iso = process.env.NEXT_PUBLIC_TEST_DATE ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const day = parseIso(iso);
+  return toIso(day) === iso ? day : null;
+}
+
 /** Today's date in Sydney, as a local midnight Date. The portal's clients are
- * in New South Wales, so the server's own time zone must not decide the day. */
-export function todayInSydney(now: Date = new Date()): Date {
+ * in New South Wales, so the server's own time zone must not decide the day.
+ * Asked about no moment in particular, it gives the test date if one is set. */
+export function todayInSydney(now?: Date): Date {
+  const fixed = now ? null : testDate();
+  if (fixed) return fixed;
   const [y, m, d] = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Australia/Sydney',
   })
-    .format(now)
+    .format(now ?? new Date())
     .split('-')
     .map(Number);
   return new Date(y!, m! - 1, d!);

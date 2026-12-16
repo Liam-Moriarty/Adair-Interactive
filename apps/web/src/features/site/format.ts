@@ -29,7 +29,7 @@ export function formatDate(iso: IsoDate): string {
 }
 
 /** Today in Sydney as YYYY-MM-DD. */
-export function todayIso(now: Date = new Date()): IsoDate {
+export function todayIso(now?: Date): IsoDate {
   return toIso(todayInSydney(now));
 }
 

@@ -4,13 +4,13 @@ import type { SiteDetail } from '@/lib/data/site-detail';
 import type { Manager } from '@/lib/data/types';
 import { withEdits, type SiteEdits } from '@/features/site/edits';
 import { todayIso } from '@/features/site/format';
+import { reportSites } from './actions';
 import { buildSections, reportCsv, reportFileName } from './logic';
 
 /** Loaded only when a report is opened or exported, as it would be from a
  * real system. */
 export async function loadReportSites(report: Report): Promise<SiteDetail[]> {
-  const { getSiteDetails } = await import('@/lib/data/sites');
-  return getSiteDetails(report.siteIds);
+  return reportSites(report.siteIds);
 }
 
 export async function exportReport(
