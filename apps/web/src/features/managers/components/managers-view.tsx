@@ -23,13 +23,17 @@ import { ManagerList } from './manager-list';
 import { ManagerPanel } from './manager-panel';
 import { ADD_BUTTON, ManagersEmpty } from './managers-states';
 import { SampleMark } from '@/features/portal/data-mode';
+import { useAddress } from '@/features/portal/use-address';
 import { PageBar } from '@/features/portal/page-bar';
 
 const people = (n: number) => `${n} ${n === 1 ? 'manager' : 'managers'}`;
 
 export function ManagersView({ initial }: { initial: ManagersUrlState }) {
   const { managers, sites, notice, remove, restore } = useManagers();
-  const [state, setState] = useState(initial);
+  const address = useAddress();
+  const [state, setState] = useState(() =>
+    address ? parseManagersUrl(address) : initial
+  );
   const wide = useWideScreen();
   const listRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);

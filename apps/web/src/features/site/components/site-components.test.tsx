@@ -14,7 +14,8 @@ import { SiteTabs } from './site-tabs';
 import { Table } from './section';
 
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/sites/9107/training',
+  useSearchParams: () => null,
+  usePathname: () => '/sites/8409/training',
 }));
 
 afterEach(() => {
@@ -53,7 +54,7 @@ describe('Back to Sites', () => {
 
 describe('SiteTabs', () => {
   it('marks the current tab', () => {
-    render(<SiteTabs siteId={9107} />);
+    render(<SiteTabs siteId={8409} />);
     expect(
       screen
         .getByRole('link', { name: 'Training' })

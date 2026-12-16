@@ -10,7 +10,10 @@ import {
   SampleMark,
 } from './data-mode';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/documents' }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/documents',
+  useSearchParams: () => null,
+}));
 afterEach(() => vi.unstubAllEnvs());
 
 describe('on invented data', () => {

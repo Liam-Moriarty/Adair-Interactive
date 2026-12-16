@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { SampleMark } from '@/features/portal/data-mode';
+import { useAddress } from '@/features/portal/use-address';
 import { PageBar } from '@/features/portal/page-bar';
 import { formatDate } from '@/features/site/format';
 import { SearchField } from '@/features/sites/components/toolbar';
@@ -16,7 +17,8 @@ const count = (n: number, word: string) =>
 
 export function ReportsView({ initialQuery }: { initialQuery: string }) {
   const { reports, notice } = useReports();
-  const [query, setQuery] = useState(initialQuery);
+  const address = useAddress();
+  const [query, setQuery] = useState(address?.get('q') ?? initialQuery);
   const [shown, setShown] = useState('');
   const statusRef = useRef<HTMLParagraphElement>(null);
   const visible = filterReports(reports, query);

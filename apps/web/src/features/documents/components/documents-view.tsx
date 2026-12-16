@@ -24,6 +24,7 @@ import { SearchField } from '@/features/sites/components/toolbar';
 import { ACCEPT, checkFiles, fileKind, filterDocuments } from '../logic';
 import { useDocuments } from '../store';
 import { NotAvailableYet, useUat } from '@/features/portal/data-mode';
+import { useAddress } from '@/features/portal/use-address';
 import { PageBar } from '@/features/portal/page-bar';
 
 const ICONS = {
@@ -54,7 +55,8 @@ export function DocumentsView({ initialQuery }: { initialQuery: string }) {
 
 function Documents({ initialQuery }: { initialQuery: string }) {
   const { documents, add } = useDocuments();
-  const [query, setQuery] = useState(initialQuery);
+  const address = useAddress();
+  const [query, setQuery] = useState(address?.get('q') ?? initialQuery);
   const [status, setStatus] = useState('');
   const [problems, setProblems] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);

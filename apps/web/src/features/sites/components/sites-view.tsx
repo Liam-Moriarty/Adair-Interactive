@@ -5,6 +5,7 @@ import type { CheckKey, Site } from '@/lib/data/types';
 import { SITES_ADDRESS_KEY } from '@/features/site/components/back-to-sites';
 import { downloadCsv, downloadName, withTestNote } from '@/lib/csv';
 import { todayInSydney } from '@/lib/data/site-detail';
+import { useAddress } from '@/features/portal/use-address';
 import { useUat } from '@/features/portal/data-mode';
 import { csvFileName, sitesToCsv } from '../csv';
 import {
@@ -39,7 +40,10 @@ type SitesViewProps = { sites: Site[]; initial: SitesUrlState };
 
 export function SitesView({ sites, initial }: SitesViewProps) {
   const uat = useUat();
-  const [state, setState] = useState(initial);
+  const address = useAddress();
+  const [state, setState] = useState(() =>
+    address ? parseSitesUrl(address) : initial
+  );
   const [exported, setExported] = useState<number | null>(null);
   const wide = useWideScreen();
   const listRef = useRef<HTMLDivElement>(null);
