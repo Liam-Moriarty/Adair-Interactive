@@ -95,6 +95,8 @@ says so on every page.
   protects the daily call limit, which another project shares. A full load is
   about 65 calls and takes over a minute, because all past training is read:
   a site last trained years ago must not show as never trained.
+- UAT takes at most 60 requests a minute and refuses the rest, so they are sent
+  a little over a second apart, and one that fails is sent again.
 - Loads run away from any page. In development React sends the browser whatever
   a page waited for, and that would include Simpro's raw answers.
 - A downloaded file says in its name and first line that it is test data.
