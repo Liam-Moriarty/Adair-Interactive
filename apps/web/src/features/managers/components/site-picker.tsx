@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { memo, useId, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { SiteName } from '../store';
 import { Tick } from './tick';
@@ -8,7 +8,9 @@ import { Tick } from './tick';
 const LINK_BUTTON =
   'h-11 rounded-sm px-1 text-sm font-medium text-primary hover:underline md:h-8';
 
-export function SitePicker({
+/** Drawn again only when its own values change: with hundreds of sites, doing
+ * it for every letter typed elsewhere in the form is slow. */
+export const SitePicker = memo(function SitePicker({
   id,
   legend,
   sites,
@@ -111,4 +113,4 @@ export function SitePicker({
       </div>
     </fieldset>
   );
-}
+});

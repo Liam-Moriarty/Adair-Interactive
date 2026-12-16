@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import {
   PERMISSIONS,
   PRESET_LABELS,
@@ -11,8 +12,9 @@ import { toggle } from '../logic';
 import { Tick } from './tick';
 
 /** The current portal's permission list: its names, its order, two columns
- * read across (one on phones). The owners asked to keep it (16 Dec 2026). */
-export function PermissionList({
+ * read across (one on phones). The owners asked to keep it (16 Dec 2026).
+ * Drawn again only when its own values change, like SitePicker. */
+export const PermissionList = memo(function PermissionList({
   id,
   value,
   onChange,
@@ -68,4 +70,4 @@ export function PermissionList({
       </div>
     </fieldset>
   );
-}
+});
