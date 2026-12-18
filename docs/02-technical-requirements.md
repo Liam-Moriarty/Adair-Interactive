@@ -12,16 +12,16 @@ this document first.
 The template already makes these choices. Confirm each one, or record why
 you're changing it in the decision log at the end.
 
-| Area              | Choice                             | Notes                                                        |
-| ----------------- | ---------------------------------- | ------------------------------------------------------------ |
-| Frontend          | React 19, Next.js 16, TypeScript 7 | App Router app in `apps/web`; shadcn/ui components           |
-| Styling           | Tailwind CSS 4                     | Configured in `apps/web/src/app/globals.css`, no config file |
-| Monorepo          | npm workspaces, Turborepo 2        |                                                              |
-| Runtime           | Node.js 26                         | Pinned in `.nvmrc`                                           |
-| Testing           | Vitest 5, Testing Library          |                                                              |
-| Database and auth | Supabase                           | TODO: confirm, or write "not needed"                         |
-| Hosting           | Vercel                             | PR previews are wired up. TODO: confirm production host      |
-| Server code       | None yet                           | TODO: only if something needs a server (webhooks, keys)      |
+| Area              | Choice                             | Notes                                                          |
+| ----------------- | ---------------------------------- | -------------------------------------------------------------- |
+| Frontend          | React 19, Next.js 16, TypeScript 7 | App Router app in `apps/web`; shadcn/ui components             |
+| Styling           | Tailwind CSS 4                     | Configured in `apps/web/src/app/globals.css`, no config file   |
+| Monorepo          | npm workspaces, Turborepo 2        |                                                                |
+| Runtime           | Node.js 26                         | Pinned in `.nvmrc`                                             |
+| Testing           | Vitest 5, Testing Library          |                                                                |
+| Database and auth | Supabase                           | TODO: confirm, or write "not needed"                           |
+| Hosting           | Google Cloud Run                   | `australia-southeast1`, Terraform in `infra/`; replaces Vercel |
+| Server code       | None yet                           | TODO: only if something needs a server (webhooks, keys)        |
 
 ## Project stage
 

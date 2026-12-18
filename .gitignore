@@ -15,3 +15,10 @@ next-env.d.ts
 
 # Network captures hold real customer data. Never commit them.
 *.har
+
+# Terraform: provider downloads and state. State lives in a GCS bucket and can
+# hold secrets, so never commit it.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
