@@ -38,8 +38,8 @@
     "eslint": "^10.13.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.9.10",
-    "turbo": "^2.11.10"
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17"
   },
   "packageManager": "npm@11.20.0",
   "name": "with-vite-react",
